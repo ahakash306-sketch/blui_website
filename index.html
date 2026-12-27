@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ZPhFJvSu29Yw3a+eOVXDvw3otf3UgZit0X5OkfdlLic='; script-src-attr 'none'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta content="width=device-width,initial-scale=1" name="viewport"/><title>blui. — Design system</title>
+<style>
+
+*{box-sizing:border-box}html{--bg:white;--ink:#101010;--mut:#596071;--line:#e4e6ed;--soft:#f6f7fa;--blue:#2348d9;--ice:#eaf0ff;--dot:#cdd6f1;scroll-behavior:smooth;scroll-padding-top:88px}
+html.dark{color-scheme:dark;--bg:#101114;--ink:#fafafa;--mut:#b1b6c5;--line:#303239;--soft:#191b21;--blue:#97afff;--ice:#202e53;--dot:#394366}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,Arial,sans-serif;transition:background .24s,color .24s}
+.wrap{width:min(1184px,90%);margin:auto}header{border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(18px);position:sticky;top:0;z-index:5}
+.row,nav,.tools,button,a,.tabs{display:flex;align-items:center;gap:10px}header .wrap{height:76px;gap:44px}
+.logo svg{width:68px;height:auto}nav{gap:30px}a,button{font:600 14px Figtree,Arial,sans-serif;text-decoration:none;color:inherit;cursor:pointer;justify-content:center}button,.btn,select,input{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:0 15px;height:40px;color:inherit}button,a,.ic{transition:all .18s}button:hover,.btn:hover{background:var(--soft);border-color:var(--dot)}button:active,.btn:active{transform:scale(.96)}nav a:hover,footer a:hover{color:var(--blue)}
+.tools{margin-left:auto}
+.ic{width:19px;height:19px;flex:none}
+.square{width:40px;padding:0}
+.plain{border:0;background:transparent}
+.search{color:var(--mut);background:var(--soft);font-weight:500}kbd{font:12px Arial;background:var(--bg);padding:3px 6px;border:1px solid var(--line);border-radius:5px;margin-left:30px}#menu{display:none}
+h1,h2,h3{font-family:"Google Sans Flex",Figtree,Arial,sans-serif;letter-spacing:-.05em;line-height:1.07;margin:0;font-weight:600}h1{font-size:clamp(46px,5.4vw,76px)}h2{font-size:clamp(32px,3.3vw,46px)}h3{font-size:24px;letter-spacing:-.03em}p{color:var(--mut);margin:14px 0 24px;max-width:56ch}em{color:var(--blue);font-style:normal}
+.primary,.primary:hover{background:#2348d9;color:white;border-color:#2348d9}
+.primary:hover{background:#1737be;box-shadow:0 5px 16px #2348d932}
+.row{flex-wrap:wrap}
+.stage{background-image:radial-gradient(var(--dot) .85px,transparent 1px);background-size:18px 18px}
+section{padding:60px 0;border-top:1px solid var(--line)}
+.tabs{gap:6px;flex-wrap:wrap;margin:26px 0 20px}
+.tabs button{background:none;border:0;color:var(--mut);height:42px;font-size:15px}
+.tabs button:hover{background:var(--soft)}button[aria-pressed=true],.tabs button[aria-pressed=true]{color:var(--blue);background:var(--ice);border-color:transparent}
+.lab{border:1px solid var(--line);border-radius:20px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) 320px}
+.stage{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:340px;padding:36px;gap:22px;background-color:color-mix(in srgb,var(--soft) 55%,var(--bg));text-align:center;min-width:0}
+.panel{padding:26px;border-left:1px solid var(--line);min-width:0}
+.panel p,small{font-size:14px;color:var(--mut)}label{display:block;font-size:14px;font-weight:600;margin:16px 0 0}select,input{display:block;margin-top:6px;width:100%;font:400 16px Figtree,Arial;accent-color:#2348d9;min-width:0}select{appearance:none;padding-right:30px;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 6l5 5 5-5' fill='none' stroke='%23848999' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 12px center/16px}
+.palette{display:grid;grid-template-columns:repeat(4,1fr);width:100%;gap:10px}
+.sw{height:186px;flex-direction:column;align-items:start;justify-content:end;padding:16px;border:1px solid #80808030;border-radius:14px;gap:4px;font-size:16px}
+.sw:hover{transform:translateY(-6px)}code{font:13px monospace;overflow-wrap:anywhere}
+.sample{max-width:100%;overflow-wrap:anywhere}
+.stage small{background:var(--bg);padding:4px 8px;border-radius:6px}
+.glyphs{display:grid;gap:8px;width:min(520px,100%)}
+.glyphs button{height:54px;padding:0}
+.rail{background:var(--ice);border-radius:40px;padding:6px;width:90%}
+.ball{height:40px;width:40px;background:#2348d9;border-radius:50%;position:relative;left:0}
+.columns{height:190px;display:grid}
+.columns i{background:#466cff30;border:1px solid #6286ff77;border-radius:4px}details{border-bottom:1px solid var(--line);padding:20px 0}summary{cursor:pointer;font-weight:600;font-size:19px}footer{padding:32px 0;border-top:1px solid var(--line)}footer .row{justify-content:space-between}dialog{color:inherit;background:var(--bg);width:min(92%,520px);border:1px solid var(--line);padding:20px;border-radius:20px}dialog::backdrop{background:#080e2466;backdrop-filter:blur(5px)}dialog input{flex:1;margin:0}dialog a{justify-content:start;padding:12px;border-radius:8px}dialog a:hover{background:var(--ice)}#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:12px;padding:12px 20px;z-index:8}#toast:empty{display:none}:focus-visible{outline:2px solid var(--blue);outline-offset:2px}select:focus{outline:none;box-shadow:none;border-color:var(--line)}html.keyboard select:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+@media(max-width:1000px){header .wrap{gap:24px}nav{gap:16px}
+.search span,kbd{display:none}
+.search{width:40px;padding:0}
+.lab{grid-template-columns:minmax(0,1fr) 260px}
+.stage{padding:22px}
+.sw{padding:8px}
+.palette{grid-template-columns:repeat(2,1fr)}
+.sw{height:106px}}
+@media(max-width:800px){.lab{grid-template-columns:1fr}
+.panel{border:0;border-top:1px solid var(--line)}header .wrap{height:64px}
+.logo svg{width:58px}nav{display:none}nav.open{display:grid;position:absolute;top:100%;left:0;width:100%;background:var(--bg);padding:22px;border-bottom:1px solid var(--line)}#menu{display:flex}section{padding:36px 0}
+.tabs button{font-size:14px;padding:0 10px;gap:6px}
+.stage{min-height:280px}
+.tools{gap:4px}h1{font-size:clamp(36px,9vw,58px)}
+.sw{height:110px;padding:12px}
+.palette{grid-template-columns:repeat(2,1fr)}
+.stage{padding:20px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+header .wrap{gap:28px}nav{gap:22px}
+.under{margin-top:28px}
+.under .row,.devicebar,.member,.asset{justify-content:space-between}
+.under p{max-width:75ch}pre{font:14px/1.7 monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--soft);padding:20px;border-radius:12px}#parts{margin:10px 0 26px}#parts div{display:flex;gap:10px;align-items:center;padding:9px 0;color:var(--mut);border-bottom:1px solid var(--line);font-size:15px}
+.screen{border:1px solid var(--line);border-radius:20px}
+.inner,.piece{min-width:0;padding:clamp(16px,3vw,36px)}
+.piece,#workspace{container-type:inline-size;width:min(100%,820px);border:1px solid var(--line);border-radius:16px;background:var(--bg);text-align:left;box-shadow:0 4px 14px #1010100a;transition:width .3s}
+.project{padding:18px 24px;border-bottom:1px solid var(--line);font-size:14px;font-weight:600}
+.project span{color:var(--mut)}
+.project svg{color:var(--blue)}
+.invite{display:flex;align-items:end;flex-wrap:wrap;gap:12px}
+.invite label{margin:0;flex:1;min-width:116px}
+.invite label:first-child{flex:2;min-width:min(100%,172px)}
+.invite input,.invite select,.member select{border-color:var(--mut)}
+.member{flex-wrap:nowrap;gap:12px;padding:15px 0;border-top:1px solid var(--line)}
+.member select{width:112px;margin:0;font-size:14px;height:36px}
+.member div{flex:1;min-width:0;overflow-wrap:anywhere}
+.member small{display:block}
+.avatar{border-radius:50%;display:grid;place-items:center;width:40px;height:40px;background:var(--ice);color:var(--blue);font-size:14px;font-weight:600}
+.member:nth-child(3n) .avatar{background:#e1f8ed;color:#176446}
+.member:nth-child(3n+1) .avatar{background:#f3eaff;color:#6c3caa}
+.member button:hover{color:#cf2948}
+.stage .member small{padding:0;background:none}
+.feedback{font-size:14px;margin:10px 0 16px;overflow-wrap:anywhere;color:var(--blue)}
+.error{color:#bc213d}
+.dark .error{color:#ffa8b4}
+.count{font-size:14px;margin:18px 0 10px;color:var(--mut)}
+.piece h3{margin-bottom:18px}
+.asset{padding:18px 0;border-bottom:1px solid var(--line)}
+.asset small{display:block;margin-top:4px}
+.asset button{padding:0 12px}#files{min-width:0}#files pre{max-height:280px;overflow:auto}summary{overflow-wrap:anywhere}
+.lab>*{min-width:0}
+.screen .inner p{margin-bottom:22px}
+.devicebar{margin-bottom:16px}
+.devicebar .tabs{margin:0}
+@container(max-width:480px){.member{flex-wrap:wrap;gap:8px}
+.member div{flex-basis:calc(100% - 52px)}
+.member select{margin-left:48px;flex:1}
+.invite label,.invite button{flex-basis:100%}
+.invite button,.invite input,.invite select{height:48px}
+.project{padding:14px;font-size:13px}
+.inner{padding:16px}
+.member select{height:44px}}
+@media(max-width:1110px){.search span,kbd{display:none}
+.search{width:40px;padding:0}nav{gap:15px}header .wrap{gap:16px}}
+@media(min-width:801px) and (max-width:900px){nav{gap:10px}nav a{font-size:13px}}
+@media(max-width:650px){.screen,#patternStage{padding:9px}
+.piece{padding:16px}
+.devicebar .tabs{gap:0}
+.devicebar .tabs button{padding:0 7px}
+.devicebar .tabs svg{display:none}
+.under button{font-size:14px}}
+.tokenhero{border:1px solid var(--line);border-radius:24px;padding:clamp(18px,3vw,32px);background:var(--soft);min-width:0}
+.tokenhero h3{margin:20px 0}
+.tokenhero small{letter-spacing:.04em}#heroChain{display:grid;gap:8px;margin:18px 0}#heroChain>div{display:grid;gap:5px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 16px}#heroSample{padding:22px;border-radius:12px;margin:12px 0;transition:background .2s,color .2s}
+.maprow{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding:16px 0;border-bottom:1px solid var(--line)}
+.maprow span{display:flex;align-items:center;gap:8px}
+.maprow i{width:22px;height:22px;border:1px solid var(--line);border-radius:5px}  
+.intro{isolation:isolate;position:relative;overflow:hidden;text-align:center;display:grid;place-items:center;background:var(--bg)}
+.headline{width:100%;min-width:0}
+.intro h1{line-height:1.04;font-weight:600;text-wrap:balance}
+.intro em{display:block}
+.intro p{font-size:clamp(17px,1.5vw,21px);line-height:1.5;margin:26px auto 32px;text-wrap:balance}
+.intro .btn{width:fit-content;margin:auto;height:50px;border-radius:12px;padding:0 24px;font-size:16px;box-shadow:0 5px 14px #2348d925}
+.intro .btn:hover{transform:translateY(-2px);background:#183abe}
+.intro .btn:active{transform:scale(.97)}
+#foundations{border:none}#semantics{scroll-margin-top:96px;margin-top:64px}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.compare .tokenhero{border-radius:18px}
+.compare h3{margin-top:12px}
+.maprow{overflow-wrap:anywhere}
+summary{display:flex;justify-content:space-between;align-items:center;gap:12px}summary::-webkit-details-marker{display:none}summary svg{transition:transform .2s}details[open]>summary svg{transform:rotate(180deg)}svg[data-icon]{overflow:visible}svg[data-icon]>*{transform-box:fill-box;transform-origin:center}
+@media(max-width:800px){.compare{grid-template-columns:1fr}
+.headline{max-width:580px}
+.maprow{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.intro .btn:hover{transform:none}}
+
+#example:hover:enabled{filter:brightness(.88);box-shadow:0 2px 6px #0002}#example:disabled{cursor:default}#example:disabled svg:first-child{animation:spin 1s linear infinite}#example:disabled[style*="0.45"] svg{animation:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.index{padding:64px 0 88px}
+.index-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.index-tile{display:flex;position:relative;flex-direction:column;align-items:stretch;justify-content:flex-start;text-align:left;min-width:0;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--bg);padding:0;text-decoration:none}
+.tile-art{aspect-ratio:1.12;display:grid;place-items:center;overflow:hidden}
+.tile-art svg{width:76%;height:76%;display:block}
+.tile-label{padding:24px 42px 24px 24px}
+.tile-label h3{font-size:24px;margin:0}
+.tile-label p{font-size:15px;margin:8px 0 0;color:var(--mut)}
+.tile-arrow{position:absolute;right:20px;bottom:24px}
+.index-tile:hover{border-color:var(--blue)}
+.doclayout{display:block;max-width:1120px;padding-top:40px;padding-bottom:64px}
+.docbody{width:100%;min-width:0}
+.docbody>section{padding-top:0}
+.catalog-mode .doclayout{display:none}
+.detail-mode .intro,.detail-mode .index{display:none}
+.detail-mode .docbody>section:not(.current){display:none}
+.detail-mode .docbody>section.current{display:block}
+.principle-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:32px}
+.principle{border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--bg)}
+.principle-art{display:grid;place-items:center;min-height:170px;font-size:88px;line-height:1;background:var(--ice);color:var(--blue)}
+.principle-copy{padding:24px}
+.principle-copy h3{margin:8px 0;font-size:25px}
+.principle-copy .example{border-top:1px solid var(--line);padding-top:16px}
+.principle-copy small{color:var(--mut)}
+@media(max-width:900px){.index-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){.index-grid,.principle-grid{grid-template-columns:1fr}
+.index{padding:32px 0}
+.tile-label{padding:20px 36px 20px 20px}}
+header .wrap{display:grid;grid-template-columns:1fr auto 1fr}
+.logo{justify-self:start}header nav{gap:32px}header nav a{position:relative;min-height:40px;font-size:15px}
+.brew span{pointer-events:none;position:absolute;top:100%;left:50%;transform:translate(-50%,5px);background:var(--ink);color:var(--bg);padding:7px 12px;font-size:13px;border-radius:8px;opacity:0;transition:.16s;z-index:2}
+.brew:is(:hover,:focus-visible) span{opacity:1;transform:translate(-50%,0)}
+.intro{padding:72px 4% 76px;min-height:0}
+.hero-kicker,.eyebrow{display:block;color:var(--blue);font-size:13px;letter-spacing:.08em;font-weight:700;text-transform:uppercase;margin-bottom:20px}
+.intro h1{font-size:clamp(40px,6.1vw,88px);letter-spacing:-.062em}
+.intro p{max-width:58ch}
+.index{padding-top:0;border:0;scroll-margin-top:100px}
+.index-grid{gap:18px}
+.index-tile{gap:0;color:var(--ink);border-radius:22px}
+.tile-art{height:176px;aspect-ratio:auto;position:relative;background:#dce5ff;color:#2348d9;isolation:isolate}
+.tile-art:before,.tile-art:after{content:'';position:absolute;width:195px;height:195px;border:1px solid currentColor;opacity:.21;transform:rotate(45deg);border-radius:44px;transition:transform .4s}
+.tile-art:after{width:248px;height:248px}
+.tile-art span{display:grid;place-items:center;border-radius:26px;background:#2348d9;color:white;width:90px;height:90px;z-index:1;box-shadow:0 8px 16px #10101014}
+.tile-art span svg{height:46px;width:46px;stroke-width:1.5}
+.index-tile:is(:nth-child(2),:nth-child(4),:nth-child(6)) .tile-art{background:#2348d9;color:white}
+.index-tile:is(:nth-child(2),:nth-child(4),:nth-child(6)) .tile-art span{color:#2348d9;background:#fff}
+.index-tile:nth-child(3n+1) .tile-art:before,.index-tile:nth-child(3n+1) .tile-art:after{border-radius:50%}
+.index-tile:nth-child(3n) .tile-art:before,.index-tile:nth-child(3n) .tile-art:after{width:78%;height:105px;border-radius:60px;transform:rotate(-22deg)}
+.index-tile:nth-child(3n) .tile-art:after{transform:rotate(22deg)}
+.index-tile:is(:hover,:focus-visible) .tile-art:before{transform:scale(1.2) rotate(60deg)}
+.index-tile:is(:hover,:focus-visible) .tile-art:after{transform:scale(.85) rotate(-40deg)}
+.tile-label{font-weight:400;flex:1}
+.tile-arrow{bottom:auto;top:197px;font-size:22px;color:var(--blue)}
+.tile-label p{line-height:1.45}
+.index-tile:hover{box-shadow:0 8px 24px #2348d910}
+.doclayout{max-width:1240px}
+.detail-mode .doclayout{display:grid;grid-template-columns:204px minmax(0,1fr);gap:48px}
+.docnav{align-self:start;position:sticky;top:96px;max-height:calc(100svh - 108px);overflow:auto;padding:4px}
+.docnav a{justify-content:start;padding:8px 12px;border-radius:8px;color:var(--mut);font-size:15px;font-weight:500}
+.docnav a:is(:hover,[aria-current="page"]){background:var(--ice);color:var(--blue)}
+.docnav>a:first-child,.next{color:var(--blue)}
+.next{justify-content:end;margin:24px 0}
+.docbody>section{border:0;margin:0!important;overflow-wrap:anywhere}
+.docbody h2{margin-bottom:22px}
+.docbody p{max-width:70ch}
+.explain{display:grid;grid-template-columns:1fr 1fr;gap:32px;border-top:1px solid var(--line);padding:26px 0;margin-top:30px}
+.explain h3{font-size:21px}
+.notice{background:var(--ice);padding:22px;border-radius:16px;margin-top:32px;color:var(--ink)}
+.notice b{display:block;margin-bottom:6px}
+.steps li{padding:6px 0;max-width:65ch}
+.steps li::marker{color:var(--blue);font-weight:700}#files{margin-bottom:36px}#files pre{max-height:380px;overflow:auto}
+.nest,.glass{width:min(90%,270px);height:156px;background:#dce5ff}
+.nest div{background:#2348d9;height:100%}
+.glass{position:relative;border-radius:18px;overflow:hidden}
+.glass:before,.glass i{position:absolute;inset:0 50% 0 0;background:#2348d9;content:''}
+.glass i{inset:24px;border-radius:14px}
+.glyphs{grid-template-columns:repeat(auto-fit,minmax(52px,1fr));max-height:390px;overflow:auto;padding:5px}
+.sample{max-width:100%}
+.under .row,.asset{flex-wrap:wrap}
+.asset .row{flex-wrap:nowrap}#results{max-height:52vh;overflow:auto}
+.tokenhero,.explain>*{min-width:0}
+
+@media(max-width:1190px){.lab{grid-template-columns:1fr}
+.panel{border:0;border-top:1px solid var(--line)}
+.compare{grid-template-columns:1fr}}
+@media(max-width:900px){.detail-mode .doclayout{grid-template-columns:1fr;gap:20px;padding-top:14px}
+.docnav{position:static;max-height:none}
+.explain{grid-template-columns:1fr;gap:8px}header nav{gap:16px}}
+@media(max-width:800px){header .wrap{display:flex}
+.brew span{position:static;opacity:1;transform:none!important;color:var(--blue);background:var(--ice)}
+.intro{padding:56px 5%}
+.intro h1{font-size:clamp(34px,7.6vw,56px)}
+.intro p{font-size:17px}
+.tile-art{height:144px}
+.tile-arrow{top:164px}
+.intro .btn{height:48px}
+.docbody .stage{padding:18px}
+.asset{gap:12px}}
+@media(prefers-reduced-motion:reduce){*::before,*::after{transition:none!important}
+.tile-art:before,.tile-art:after{transform:none!important}}
+
+
+.docnav{display:flex;flex-direction:column;gap:3px}
+.docnav-label{font-size:12px;font-weight:650;color:var(--mut);padding:12px 12px 4px}
+.docnav>a{display:flex;align-items:center;min-height:40px;box-sizing:border-box;text-decoration:none}
+.docnav>a[aria-current="page"]{font-weight:650}
+.docnav>a:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+.docnav>a[href="#primitives"]{margin-top:12px}
+@media(max-width:900px){.docnav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 8px;padding:12px;border:1px solid var(--line);border-radius:12px}
+.docnav-label,.docnav>a:first-child{grid-column:1/-1}
+.docnav>a:not(:first-child){display:flex;min-height:44px;padding:10px 12px;font-size:14px;white-space:normal;overflow-wrap:anywhere}
+.docnav>a[href="#primitives"]{margin-top:0}}
+@media(max-width:360px){.docnav{grid-template-columns:1fr}}
+
+@media(max-width:900px){.docnav a{min-width:0}}
+</style>
+</head>
+<body id="home" class="catalog-mode">
+<header><div class="wrap row"><a aria-label="Blui home" class="logo" href="#home"><svg fill="none" height="278" viewbox="50 30 464 218" width="621" xmlns="http://www.w3.org/2000/svg">
+<path d="M138.342 248C124.72 248 112.4 245.346 101.382 240.037C90.3648 234.629 82.3019 227.267 77.1937 217.952H70.8835L79.1468 211.041V245.145H50V30H80.499V110.98L78.3956 112.482C83.3035 103.869 91.0659 97.0076 101.683 91.8994C112.3 86.7912 124.069 84.2371 136.99 84.2371C158.524 84.2371 176.954 91.8994 192.278 107.224C207.703 122.549 215.416 142.23 215.416 166.269C215.416 189.807 207.853 209.338 192.729 224.863C177.705 240.288 159.576 248 138.342 248ZM131.13 220.205C146.455 220.205 159.075 215.348 168.991 205.632C179.007 195.916 184.015 182.795 184.015 166.269C184.015 149.842 179.057 136.721 169.141 126.906C159.225 116.99 146.555 112.032 131.13 112.032C116.206 112.032 103.836 117.09 94.0207 127.206C84.3051 137.222 79.3471 150.243 79.1468 166.269C78.9465 181.493 83.7041 194.314 93.4197 204.731C103.135 215.047 115.705 220.205 131.13 220.205Z" fill="currentColor"></path>
+<path d="M221.533 245.145V30H252.032V245.145H221.533Z" fill="currentColor"></path>
+<path d="M320.195 248C302.967 248 289.495 242.792 279.78 232.375C270.064 221.858 265.206 207.836 265.206 190.307V87.0917H295.705V181.443C295.705 193.963 298.51 203.579 304.119 210.289C309.728 216.9 318.191 220.205 329.51 220.205C341.729 220.205 351.495 216.049 358.807 207.735C366.219 199.322 369.925 188.655 369.925 175.734V87.0917H400.273V245.145H370.526V206.083L385.55 220.957H370.526C365.518 229.57 358.757 236.231 350.243 240.939C341.829 245.646 331.813 248 320.195 248Z" fill="currentColor"></path>
+<path d="M421.22 245.145V87.0917H451.719V245.145H421.22ZM436.395 70.5651C430.986 70.5651 426.328 68.6621 422.422 64.856C418.616 60.9497 416.713 56.2421 416.713 50.7333C416.713 45.2244 418.616 40.617 422.422 36.9111C426.328 33.2051 430.986 31.3522 436.395 31.3522C442.104 31.3522 446.861 33.2051 450.667 36.9111C454.474 40.617 456.377 45.2244 456.377 50.7333C456.377 56.2421 454.474 60.9497 450.667 64.856C446.861 68.6621 442.104 70.5651 436.395 70.5651Z" fill="currentColor"></path>
+<path d="M490.96 246.498C484.55 246.498 479.191 244.444 474.884 240.338C470.678 236.231 468.574 230.973 468.574 224.562C468.574 218.252 470.678 213.094 474.884 209.088C479.191 204.981 484.55 202.928 490.96 202.928C497.471 202.928 502.829 204.981 507.036 209.088C511.243 213.094 513.346 218.252 513.346 224.562C513.346 230.973 511.243 236.231 507.036 240.338C502.829 244.444 497.471 246.498 490.96 246.498Z" fill="currentColor"></path>
+</svg>
+</a><nav><a href="#principles">Design</a><a href="#primitives" class="brew">Develop<span>Brewing…</span></a><a href="#agents" class="brew">Agents<span>Brewing…</span></a><a href="#about">About</a></nav><div class="tools"><button aria-label="Search Blui" class="search" id="find">@Search <span>Search</span><kbd>⌘ K</kbd></button><button aria-label="Switch theme" class="square plain" id="theme">@Moon</button><button aria-expanded="false" aria-label="Navigation" class="square plain" id="menu">@Menu</button></div></div></header>
+<main><div class="intro"><div class="headline"><span class="hero-kicker">Blui Design System</span><h1>One design language <em>for humans and agents.</em></h1><p>Blui gives designers, developers and AI agents a shared set of tokens and rules for building accessible interfaces.</p><a class="btn primary" href="#primitives">@Shapes Explore Components</a></div></div><section class="wrap index" id="catalog"><div class="index-grid"><a class="index-tile" href="#principles"><div class="tile-art"><span>@Compass</span></div><div class="tile-label"><h3>Principles</h3><p>How we make design decisions.</p></div><span class="tile-arrow" aria-hidden="true">↗</span></a><a class="index-tile" href="#foundations"><div class="tile-art"><span>@Layers</span></div><div class="tile-label"><h3>Foundations</h3><p>Explore color, type, space and motion.</p></div><span class="tile-arrow" aria-hidden="true">↗</span></a><a class="index-tile" href="#semantics"><div class="tile-art"><span>@SlidersHorizontal</span></div><div class="tile-label"><h3>Design tokens</h3><p>Trace a value from palette to interface.</p></div><span class="tile-arrow" aria-hidden="true">↗</span></a><a class="index-tile" href="#primitives"><div class="tile-art"><span>@Shapes</span></div><div class="tile-label"><h3>Components</h3><p>Try button and input states.</p></div><span class="tile-arrow" aria-hidden="true">↗</span></a><a class="index-tile" href="#components"><div class="tile-art"><span>@LayoutGrid</span></div><div class="tile-label"><h3>Patterns</h3><p>See how controls work together.</p></div><span class="tile-arrow" aria-hidden="true">↗</span></a><a class="index-tile" href="#agents"><div class="tile-art"><span>@Sparkles</span></div><div class="tile-label"><h3>Agents</h3><p>Read the system in Markdown and JSON.</p></div><span class="tile-arrow" aria-hidden="true">↗</span></a></div></section><div class="wrap doclayout"><aside class="docnav"><a href="#catalog">← Explore Blui</a><div class="docnav-label">Design language</div><a href="#principles">Design principles</a><a href="#color">Color</a><a href="#elevation">Elevation</a><a href="#iconography">Iconography</a><a href="#layout">Layout</a><a href="#material">Material</a><a href="#motion">Motion</a><a href="#shapes">Shapes</a><a href="#typography">Typography</a><a href="#spacing">Spacing and sizing</a><a href="#semantics">Semantic tokens</a><a href="#primitives">Components</a><a href="#components">Patterns</a><a href="#screens">Screens</a><a href="#agents">For agents</a><a href="#about">About</a><a href="#roadmap">Roadmap</a></aside><div class="docbody"><section id="principles"><small class="eyebrow">DESIGN LANGUAGE / PRINCIPLES</small><h2>Foundations for what comes next.</h2><p>Five principles guide how Blui brings human understanding and agent-readable structure together.</p><div class="principle-grid"><article class="principle"><div class="principle-art"><span aria-hidden="true">◎</span></div><div class="principle-copy"><small>01 / PRINCIPLE</small><h3>Human-centered, agent-ready</h3><p>Make intent clear to people and machines.</p><p class="example"><strong>In practice</strong><br/>Use descriptive labels and explicit semantic roles.</p></div></article><article class="principle"><div class="principle-art"><span aria-hidden="true">▦</span></div><div class="principle-copy"><small>02 / PRINCIPLE</small><h3>Consistency by design</h3><p>Build from shared rules rather than isolated decisions.</p><p class="example"><strong>In practice</strong><br/>Map primary actions to the same semantic token across screens.</p></div></article><article class="principle"><div class="principle-art"><span aria-hidden="true">◈</span></div><div class="principle-copy"><small>03 / PRINCIPLE</small><h3>Clarity with purpose</h3><p>Give every element a meaningful role.</p><p class="example"><strong>In practice</strong><br/>Use hierarchy to distinguish the primary action from supporting actions.</p></div></article><article class="principle"><div class="principle-art"><span aria-hidden="true">⊕</span></div><div class="principle-copy"><small>04 / PRINCIPLE</small><h3>Accessible by default</h3><p>Make inclusion part of every design decision.</p><p class="example"><strong>In practice</strong><br/>Support keyboard navigation, visible focus and sufficient contrast.</p></div></article><article class="principle"><div class="principle-art"><span aria-hidden="true">↗</span></div><div class="principle-copy"><small>05 / PRINCIPLE</small><h3>Built to evolve</h3><p>Create foundations that can grow without losing coherence.</p><p class="example"><strong>In practice</strong><br/>Extend semantic aliases before introducing one-off values.</p></div></article></div></section><section id="foundations"><small class="eyebrow">FOUNDATIONS</small><h2 id="subject">Color</h2><p id="lead"></p><div class="lab"><div class="stage" id="fs"></div><div class="panel" id="fp"></div></div>
+<div id="guide"></div></section><section id="semantics"><small class="eyebrow">DESIGN TOKENS</small><h2>Semantic architecture</h2><p>Primitive values define the vocabulary. Semantic aliases describe intent. Component aliases are introduced only when shared roles are insufficient.</p><div class="compare"><div class="tokenhero"><div class="row" style="justify-content:space-between"><small>ROLE MAPPING</small><button id="heroTheme">Switch theme</button></div><h3>From value to meaning.</h3><label>Semantic role<select id="heroRole"><option>Primary action</option><option>Default surface</option><option>Primary foreground</option><option>Selected surface</option></select></label><div aria-live="polite" id="heroChain"></div><div id="heroSample"></div><small>Semantic role mappings</small></div><div class="tokenhero"><h3>Theme mappings</h3><div class="row"><button id="mapLight">Light</button><button id="mapDark">Dark</button></div><div id="mapTable"></div><small>Switch modes to compare values. The role names stay the same.</small></div></div><div id="rules"></div></section>
+<section id="primitives"><h2>Component previews</h2><p>Explore component anatomy, variants, states and accessibility. Blui’s React component library is being built progressively.</p><div class="tabs" id="ct"></div><div class="lab"><div class="stage" id="cs"></div><div class="panel" id="cp"></div></div>
+<div class="under"><div class="row"><h3 id="refName"></h3><button id="md">@Download Reference.md</button></div><p id="usage"></p><details><summary>Implementation guidance</summary><p id="notes"></p><pre id="code"></pre><button id="copyCode">@Copy Copy example</button></details></div>
+<p class="notice"><b>More components are taking shape.</b> We’re adding controls one by one, with React implementations coming to GitHub.</p></section><section id="components"><h2>Interaction patterns</h2><p>Combine the same controls into a form or an editable list. Changes stay in this preview.</p>
+<div class="tabs" id="patterns"></div><div class="lab"><div class="stage" id="patternStage"></div><div class="panel"><h3 id="patternTitle"></h3><p id="patternHelp"></p><strong>Built with</strong><div id="parts"></div><a class="btn primary" href="#screens">Try the complete screen</a></div></div><p class="notice">We’re building more patterns for everyday tasks, from filling out forms to managing access.</p></section>
+<section id="screens"><h2>Screens</h2><p>Try managing access to a design project. Add a sample member, change their role or remove them. No email is sent.</p>
+<div class="row devicebar"><div class="tabs" id="devices"></div><button id="reset">@RefreshCw Reset demo</button></div>
+<div class="stage screen"><div id="workspace"><div class="row project">@Folder Design workspace <span>/</span> Project settings</div><div class="inner"><h3>Team access</h3><p>Choose who can view and edit this project.</p><div id="formSlot"></div><div id="listSlot"></div></div></div></div></section>
+<section id="agents"><div><h2>For agents</h2><p>Use structured references to understand component intent, supported states and interaction rules.</p></div><h3>Reference files</h3><p>Start with llms.txt. The manifest lists dependencies and sizes. Each Component Reference Document (CRD) describes when to use a control, which states it supports and how it should behave.</p><div id="files"></div>
+<h3>Example task</h3><p>“Let a project owner invite a viewer by email.”</p>
+<ol class="steps"><li><b>Find a matching pattern.</b> Look up Invite form in the manifest. Reuse its email input, role selector and action button.</li><li><b>Apply the roles.</b> Use action.primary.background for Add member. Keep Viewer selected until the owner chooses a different role.</li><li><b>Check the result.</b> Try an invalid address and an existing member. Keep the error beside the field and return focus to it. Verify keyboard order, contrast and mobile sizing.</li><li><b>Request review.</b> Show the proposed screen and flag any missing state or token. A person approves changes before release.</li></ol><a class="btn primary" style="width:fit-content" href="#components">Try the invite pattern</a>
+<p class="notice"><b>Something intelligent is brewing.</b> The command-line tools, component registry and MCP connection are planned. We’ll share an update here soon.</p></section>
+<section id="about"><div><h2>About Blui</h2><p>Design once. Compose often. Evolve continuously.</p></div><div>
+<details open=""><summary>How does the system fit together?</summary><p>A primitive stores a value such as Cobalt. A semantic token assigns it a role, such as a primary action. A button uses the role, so its appearance can adapt when the theme changes. Teams combine buttons and fields into forms, then reuse those forms across screens.</p></details>
+<details><summary>Who uses Blui?</summary><p>Designers explore states in Figma. Developers use the same names and measurements in code. A Component Reference Document gives AI agents the purpose, allowed variants and behavior of each control.</p></details>
+<details><summary>Who approves changes?</summary><p>People review proposed changes to tokens and components before release. Reviews cover keyboard use, contrast, responsive behavior and agreement between design and code. The accessibility target is WCAG 2.2 AA.</p></details></div></section>
+<section id="roadmap"><h2>Roadmap</h2><div><h3>In development</h3><p>Validate the foundations and expand the button and input families into reusable patterns.</p><h3>Next</h3><p>Package the controls for React. A component registry, CLI and MCP integration are planned for later releases.</p></div></section></div></div></main>
+<footer><div class="wrap row"><small>Blui Design System</small><a href="#home">Back to top</a></div></footer>
+<dialog aria-label="Search Blui" id="dialog"><div class="row"><input aria-label="Search Blui" id="query" placeholder="Search Blui" type="search"/><button aria-label="Close search" class="square plain" id="closeSearch">@X</button></div><div id="results"></div></dialog><div id="toast" role="status"></div>
+<!-- ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+---
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+ --> <script>(()=>{
+'use strict';
+window.addEventListener("keydown",e=>{if(e.key==="Tab")document.documentElement.classList.add("keyboard")},true);window.addEventListener("pointerdown",()=>document.documentElement.classList.remove("keyboard"),true);
+const icons={"Layers":"<path d=\"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z\"/><path d=\"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12\"/><path d=\"M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17\"/>","Search":"<path d=\"m21 21-4.34-4.34\"/><circle cx=\"11\" cy=\"11\" r=\"8\"/>","Sun":"<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2\"/><path d=\"M12 20v2\"/><path d=\"m4.93 4.93 1.41 1.41\"/><path d=\"m17.66 17.66 1.41 1.41\"/><path d=\"M2 12h2\"/><path d=\"M20 12h2\"/><path d=\"m6.34 17.66-1.41 1.41\"/><path d=\"m19.07 4.93-1.41 1.41\"/>","Moon":"<path d=\"M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401\"/>","Menu":"<path d=\"M4 5h16\"/><path d=\"M4 12h16\"/><path d=\"M4 19h16\"/>","X":"<path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/>","Palette":"<path d=\"M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z\"/><circle cx=\"13.5\" cy=\"6.5\" r=\".5\" fill=\"currentColor\"/><circle cx=\"17.5\" cy=\"10.5\" r=\".5\" fill=\"currentColor\"/><circle cx=\"6.5\" cy=\"12.5\" r=\".5\" fill=\"currentColor\"/><circle cx=\"8.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\"/>","Type":"<path d=\"M12 4v16\"/><path d=\"M4 7V5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v2\"/><path d=\"M9 20h6\"/>","Grid3X3":"<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/><path d=\"M3 9h18\"/><path d=\"M3 15h18\"/><path d=\"M9 3v18\"/><path d=\"M15 3v18\"/>","Box":"<path d=\"M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z\"/><path d=\"m3.3 7 8.7 5 8.7-5\"/><path d=\"M12 22V12\"/>","Shapes":"<path d=\"M8.3 10a.7.7 0 0 1-.626-1.079L11.4 3a.7.7 0 0 1 1.198-.043L16.3 8.9a.7.7 0 0 1-.572 1.1Z\"/><rect x=\"3\" y=\"14\" width=\"7\" height=\"7\" rx=\"1\"/><circle cx=\"17.5\" cy=\"17.5\" r=\"3.5\"/>","Activity":"<path d=\"M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2\"/>","Copy":"<rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\"/><path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\"/>","Check":"<path d=\"M20 6 9 17l-5-5\"/>","Monitor":"<rect width=\"20\" height=\"14\" x=\"2\" y=\"3\" rx=\"2\"/><line x1=\"8\" x2=\"16\" y1=\"21\" y2=\"21\"/><line x1=\"12\" x2=\"12\" y1=\"17\" y2=\"21\"/>","Laptop":"<path d=\"M18 5a2 2 0 0 1 2 2v8.526a2 2 0 0 0 .212.897l1.068 2.127a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45l1.068-2.127A2 2 0 0 0 4 15.526V7a2 2 0 0 1 2-2z\"/><path d=\"M20.054 15.987H3.946\"/>","Tablet":"<rect width=\"16\" height=\"20\" x=\"4\" y=\"2\" rx=\"2\" ry=\"2\"/><line x1=\"12\" x2=\"12.01\" y1=\"18\" y2=\"18\"/>","Smartphone":"<rect width=\"14\" height=\"20\" x=\"5\" y=\"2\" rx=\"2\" ry=\"2\"/><path d=\"M12 18h.01\"/>","Plus":"<path d=\"M5 12h14\"/><path d=\"M12 5v14\"/>","Heart":"<path d=\"M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5\"/>","Bell":"<path d=\"M10.268 21a2 2 0 0 0 3.464 0\"/><path d=\"M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326\"/>","Star":"<path d=\"M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z\"/>","Bookmark":"<path d=\"M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z\"/>","Settings":"<path d=\"M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>","RefreshCw":"<path d=\"M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8\"/><path d=\"M21 3v5h-5\"/><path d=\"M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16\"/><path d=\"M8 16H3v5\"/>","Mail":"<path d=\"m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7\"/><rect x=\"2\" y=\"4\" width=\"20\" height=\"16\" rx=\"2\"/>","Play":"<path d=\"M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z\"/>","MousePointer2":"<path d=\"M4.037 4.688a.495.495 0 0 1 .651-.651l16 6.5a.5.5 0 0 1-.063.947l-6.124 1.58a2 2 0 0 0-1.438 1.435l-1.579 6.126a.5.5 0 0 1-.947.063z\"/>","TextCursorInput":"<path d=\"M12 20h-1a2 2 0 0 1-2-2 2 2 0 0 1-2 2H6\"/><path d=\"M13 8h7a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-7\"/><path d=\"M5 16H4a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h1\"/><path d=\"M6 4h1a2 2 0 0 1 2 2 2 2 0 0 1 2-2h1\"/><path d=\"M9 6v12\"/>","CircleCheck":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m9 12 2 2 4-4\"/>","CircleAlert":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><line x1=\"12\" x2=\"12\" y1=\"8\" y2=\"12\"/><line x1=\"12\" x2=\"12.01\" y1=\"16\" y2=\"16\"/>","TriangleAlert":"<path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\"/><path d=\"M12 9v4\"/><path d=\"M12 17h.01\"/>","Info":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 16v-4\"/><path d=\"M12 8h.01\"/>","CodeXml":"<path d=\"m18 16 4-4-4-4\"/><path d=\"m6 8-4 4 4 4\"/><path d=\"m14.5 4-5 16\"/>","SlidersHorizontal":"<path d=\"M10 5H3\"/><path d=\"M12 19H3\"/><path d=\"M14 3v4\"/><path d=\"M16 17v4\"/><path d=\"M21 12h-9\"/><path d=\"M21 19h-5\"/><path d=\"M21 5h-7\"/><path d=\"M8 10v4\"/><path d=\"M8 12H3\"/>","Sparkles":"<path d=\"M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z\"/><path d=\"M20 2v4\"/><path d=\"M22 4h-4\"/><circle cx=\"4\" cy=\"20\" r=\"2\"/>","Zap":"<path d=\"M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z\"/>","Pencil":"<path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\"/><path d=\"m15 5 4 4\"/>","Trash2":"<path d=\"M10 11v6\"/><path d=\"M14 11v6\"/><path d=\"M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6\"/><path d=\"M3 6h18\"/><path d=\"M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2\"/>","Eye":"<path d=\"M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>","Home":"<path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\"/><path d=\"M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/>","Lock":"<rect width=\"18\" height=\"11\" x=\"3\" y=\"11\" rx=\"2\" ry=\"2\"/><path d=\"M7 11V7a5 5 0 0 1 10 0v4\"/>","Calendar":"<path d=\"M8 2v4\"/><path d=\"M16 2v4\"/><rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\"/><path d=\"M3 10h18\"/>","Download":"<path d=\"M12 15V3\"/><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><path d=\"m7 10 5 5 5-5\"/>","Globe":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20\"/><path d=\"M2 12h20\"/>","Camera":"<path d=\"M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z\"/><circle cx=\"12\" cy=\"13\" r=\"3\"/>","Send":"<path d=\"M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z\"/><path d=\"m21.854 2.147-10.94 10.939\"/>","Music":"<path d=\"M9 18V5l12-2v13\"/><circle cx=\"6\" cy=\"18\" r=\"3\"/><circle cx=\"18\" cy=\"16\" r=\"3\"/>","Headphones":"<path d=\"M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3\"/>","Compass":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z\"/>","Clock":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 6v6l4 2\"/>","Cloud":"<path d=\"M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z\"/>","Folder":"<path d=\"M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z\"/>","User":"<path d=\"M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2\"/><circle cx=\"12\" cy=\"7\" r=\"4\"/>","Link":"<path d=\"M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71\"/><path d=\"M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71\"/>","Share2":"<circle cx=\"18\" cy=\"5\" r=\"3\"/><circle cx=\"6\" cy=\"12\" r=\"3\"/><circle cx=\"18\" cy=\"19\" r=\"3\"/><line x1=\"8.59\" x2=\"15.42\" y1=\"13.51\" y2=\"17.49\"/><line x1=\"15.41\" x2=\"8.59\" y1=\"6.51\" y2=\"10.49\"/>","ShoppingBag":"<path d=\"M16 10a4 4 0 0 1-8 0\"/><path d=\"M3.103 6.034h17.794\"/><path d=\"M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z\"/>","MessageCircle":"<path d=\"M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719\"/>","MapPin":"<path d=\"M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0\"/><circle cx=\"12\" cy=\"10\" r=\"3\"/>","Feather":"<path d=\"M12.67 19a2 2 0 0 0 1.416-.588l6.154-6.172a6 6 0 0 0-8.49-8.49L5.586 9.914A2 2 0 0 0 5 11.328V18a1 1 0 0 0 1 1z\"/><path d=\"M16 8 2 22\"/><path d=\"M17.5 15H9\"/>","Gift":"<path d=\"M12 7v14\"/><path d=\"M20 11v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8\"/><path d=\"M7.5 7a1 1 0 0 1 0-5A4.8 8 0 0 1 12 7a4.8 8 0 0 1 4.5-5 1 1 0 0 1 0 5\"/><rect x=\"3\" y=\"7\" width=\"18\" height=\"4\" rx=\"1\"/>","Shield":"<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"/>","Wifi":"<path d=\"M12 20h.01\"/><path d=\"M2 8.82a15 15 0 0 1 20 0\"/><path d=\"M5 12.859a10 10 0 0 1 14 0\"/><path d=\"M8.5 16.429a5 5 0 0 1 7 0\"/>","Volume2":"<path d=\"M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z\"/><path d=\"M16 9a5 5 0 0 1 0 6\"/><path d=\"M19.364 18.364a9 9 0 0 0 0-12.728\"/>","Move":"<path d=\"M12 2v20\"/><path d=\"m15 19-3 3-3-3\"/><path d=\"m19 9 3 3-3 3\"/><path d=\"M2 12h20\"/><path d=\"m5 9-3 3 3 3\"/><path d=\"m9 5 3-3 3 3\"/>","LayoutGrid":"<rect width=\"7\" height=\"7\" x=\"3\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"7\" x=\"14\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"7\" x=\"14\" y=\"14\" rx=\"1\"/><rect width=\"7\" height=\"7\" x=\"3\" y=\"14\" rx=\"1\"/>","ChevronDown":"<path d=\"m6 9 6 6 6-6\"/>"},$=id=>document.getElementById(id),ic=n=>'<svg data-icon="'+n+'" class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+icons[n]+'</svg>'
+document.querySelectorAll('button,a,.project').forEach(b=>{if(b.innerHTML.includes('@'))b.innerHTML=b.innerHTML.replace(/@(\w+)/g,(_,n)=>ic(n))})
+let timer
+function tell(t){$('toast').textContent=t;clearTimeout(timer);timer=setTimeout(()=>$('toast').textContent='',1900)}
+async function copy(t){try{await navigator.clipboard.writeText(t);tell('Copied '+t)}catch{prompt('Copy this value',t)}}
+const dark=()=>document.documentElement.classList.contains('dark')
+$('theme').onclick=()=>{document.documentElement.classList.toggle('dark');$('theme').innerHTML=ic(dark()?'Sun':'Moon');paint();component();tokenRender()}
+const roles=['Primary action','Default surface','Primary foreground','Selected surface'];
+const aliases=['action.primary.background','surface.default','foreground.primary','surface.selected'];
+const maps=[['Cobalt','#2348D9','Cobalt','#2348D9'],['Cloud','#F5F5F5','Carbon','#101010'],['Carbon','#101010','Cloud','#F5F5F5'],['Ice','#DCE5FF','Blue tint','#202E53']];
+function tokenRender(){let d=dark()?2:0,i=$('heroRole').selectedIndex,m=maps[i],hex=m[d+1];$('heroChain').innerHTML='<div><small>01 · Primitive</small><strong>'+m[d]+' · '+hex+'</strong></div><div><small>02 · Semantic</small><code>'+aliases[i]+'</code></div><div><small>03 · Component example</small><code>'+['button.primary.background','card.background','label.foreground','option.selected.background'][i]+'</code></div>';$('heroSample').style.background=hex;$('heroSample').style.color=[0,1,2,3].includes(i)&&((i===0)||(i===1&&d)||(i===2&&!d)||(i===3&&d))?'#fff':'#101010';$('heroSample').textContent=roles[i]+' · live sample';$('mapTable').innerHTML=maps.map((x,j)=>'<div class="maprow"><code>'+aliases[j]+'</code><span><i style="background:'+x[d+1]+'"></i>'+x[d]+' · '+x[d+1]+'</span></div>').join('');$('mapLight').setAttribute('aria-pressed',!d);$('mapDark').setAttribute('aria-pressed',!!d)}
+$('heroRole').onchange=tokenRender;$('heroTheme').onclick=()=>$('theme').click();$('mapLight').onclick=()=>{if(dark())$('theme').click()};$('mapDark').onclick=()=>{if(!dark())$('theme').click()};tokenRender();
+const nav=document.querySelector('nav')
+$('menu').onclick=()=>$('menu').setAttribute('aria-expanded',nav.classList.toggle('open'))
+nav.onclick=()=>{nav.classList.remove('open');$('menu').setAttribute('aria-expanded',false)}
+let fi=0,ci=0
+const ids=['color', 'typography', 'layout', 'elevation', 'iconography', 'motion', 'material', 'shapes', 'spacing'],f=['Color', 'Typography', 'Layout', 'Elevation', 'Iconography', 'Motion', 'Material', 'Shapes', 'Spacing and sizing'],c=['Button','Input'],devices=['Desktop','Laptop','Tablet','Mobile']
+function tabs(id,names,ico,i,fn){$(id).innerHTML=names.map((n,j)=>'<button aria-pressed="'+(i===j)+'">'+ic(ico[j])+n+'</button>').join('');[...$(id).children].forEach((b,j)=>b.onclick=()=>{fn(j);$(id).children[j].focus({preventScroll:true})})}
+function sel(id,title,list,i=0){return '<label>'+title+'<select id="'+id+'">'+list.map((s,j)=>'<option '+(i===j?'selected':'')+'>'+s+'</option>').join('')+'</select></label>'}
+const ix=id=>$(id).selectedIndex,v=id=>$(id).value
+const type=['Display XL','Display L','Display M','Heading 1','Title L','Body M','Label M'],elev=['Flat','Subtle','Raised','Floating','Modal','Overlay'],colors=['#2348D9','#101010','#DCE5FF','#F5F5F5'],shadows=[[1,2,4,12,2,4,8,16],[1,4,8,16,4,8,12,24],[2,8,8,16,8,16,16,32],[4,12,12,24,12,24,16,40],[8,16,12,24,20,40,24,48]]
+const notes=[
+['Use Cobalt for the main action, Carbon for text and Ice for a selected surface.','Contrast','White on Cobalt works for normal text. Cobalt on Carbon falls below 4.5∶1. Use a lighter foreground on a dark surface.','State and meaning','Pair a status color with a label or symbol. A red border alone cannot explain why an email address failed validation.'],
+['Try the same phrase at different widths. The display scale changes while body text stays steady.','Headings','Use Google Sans Flex for the main heading. Heading 1 moves from 40/48 px on desktop to 28/36 px on mobile. Keep one page title.','Reading and input','Figtree Body M uses 16/24 px. Keep mobile fields at 16 px and allow labels to wrap when a reader increases text size.'],
+['Choose a viewport to compare columns, gutters and margins. The preview scales each grid to fit.','Breakpoints','Start with four columns below 768 px. Use eight at 768 px, then twelve from 1024 px. Desktop margins widen at 1440 px.','Reflow','On narrow screens, put form actions after the fields. Keep the reading order intact when moving from two columns to one.'],
+['Use shadows to explain which surface sits above another. Compare all six levels in both modes.','In the page','Flat surfaces share a plane. Subtle and raised shadows separate a card from the page without drawing attention away from its content.','Above the page','Floating works for a menu. Use modal or overlay depth when the underlying task pauses. Keep a visible edge when shadows lose contrast.'],
+['Choose a size, search by name and select an icon to copy its SVG.','Anatomy','Lucide icons sit on a 24 × 24 grid with a 1.5 unit stroke and rounded ends. Choose 16 px beside a compact label or 24 px for a standalone action.','Interaction','Give an icon-only action a name such as Remove member. Aim for a 44 px touch area even when the glyph is smaller.'],
+['Compare easing curves and durations. The same distance can feel very different as timing changes.','Local feedback','Use 80 ms for a press, 120 ms for hover and 160 ms for a toggle. Give users immediate feedback on the action they just took.','Entering and leaving','Try 200 ms for a popover and 240 ms for a dialog. Exit the dialog in 160 ms. Respect reduced motion by skipping decorative movement.'],
+['Compare the opacity of a surface against Cobalt and Ice. Change the theme to see the paired value.','Transparency','The material tint is 92% in light mode and 88% in dark mode. Apply opacity to the surface layer so its text stays fully opaque.','Fallback','A scrim dims the page behind a dialog at 56% or 72%. Use a solid surface when blur is unavailable or the background interferes with reading.'],
+['Change the outer corner and inset together to keep nested shapes aligned.','Nested corners','Subtract the inset from the outer radius and stop at zero. A 24 px container with 8 px padding holds a 16 px inner corner. Use 9999 for a pill.','Borders and focus','Use 1 px for a standard border and 2 px for strong selection or error states. Leave a 2 px gap around a 2 px keyboard focus ring.'],
+['Compare control heights across devices and adjust the space between related actions.','Rhythm','Use 4 px steps for most spacing and 2 px for optical adjustments. Try 4 px between a caption and its value, or 8 px between an icon and label.','Touch sizing','A medium control grows from 40 px on desktop to 44 px on tablet and 48 px on mobile. Large controls stay at 48 px.']]
+function explain(a){return '<div class="explain"><div><h3>'+a[1]+'</h3><p>'+a[2]+'</p></div><div><h3>'+a[3]+'</h3><p>'+a[4]+'</p></div></div>'}
+$('rules').innerHTML=explain(['','Naming by purpose','A primitive such as color.blue.600 stores a value. A role such as action.primary.background gives it a job. A button can reference that role through button.primary.background.','When to add an alias','Use border.focus across controls. Add input.border.focus only if the field needs an independent rule. That keeps a theme change consistent across the rest of the interface.'])+'<h3>Beyond color</h3>'+explain(['','Typography','Body M combines Figtree, a 16 px font size and a 24 px line height. An instruction under a field can reuse that reading style.','Dimensions','An 8 px primitive can serve as space/inline/sm. A button uses that role between its icon and label, even when the button height changes.'])
+function foundation(i){fi=i
+$('subject').textContent=f[i];$('lead').textContent=notes[i][0];$('guide').innerHTML=explain(notes[i])+'<a class="next" href="#'+(ids[i+1]||'semantics')+'">Next · '+(f[i+1]||'Semantic tokens')+' →</a>'
+$('fp').innerHTML=['<h3>Brand palette</h3><p>Select a swatch to copy its hex value. Compare the text contrast for each pairing.</p>'+sel('pair','Foreground on background',['White on Cobalt','Cobalt on Ice','Cobalt on Cloud','Cobalt on Carbon'])+'<p id=ratio></p>',sel('type','Text style',type,1)+sel('device','Viewport',devices)+sel('weight','Weight',[400,500,600,700],3)+'<label>Sample text<input id=words value="Design once."></label>',sel('device','Viewport',devices)+sel('gap','Spacing step',[2,4,8,12,16,24,32,48],4)+'<p>Columns adapt to the viewport. Spacing follows a 4 px rhythm with a 2 px step for fine adjustments.</p>',sel('depth','Elevation',elev,3)+sel('radius','Corner radius',[0,2,4,6,8,12,16,24,32],6)+'<p>Use depth for active layers such as popovers. Keep static content flat.</p>',sel('size','Icon size',[12,16,20,24,32,48],3)+'<p>Lucide outlines use a 24 × 24 viewBox and 1.5 stroke. Select an icon to copy its SVG.</p><label>Filter icons<input id=filter type=search placeholder="Search icons"></label>',sel('duration','Duration in ms',[0,80,120,160,200,240,300,400],6)+sel('ease','Easing',['Standard','Enter','Exit','Linear'])+'<p>Replay the transition to compare timing. Your system’s reduced motion preference takes priority.</p>',sel('material','Layer',['Tint','Scrim','Muted decoration','Disabled','Loading','Drag','Solid fallback'])+sel('blur','Blur in px',[0,12,24],1),sel('corner','Outer radius',[0,2,4,6,8,12,16,24,32,9999],7)+sel('inset','Inset',[2,4,8,12,16],2),sel('device','Viewport',devices)+sel('scale','Control size',['Small','Medium','Large'],1)+sel('space','Gap in px',[2,4,8,12,16,24,32,48],2)][i];$('fp').oninput=paint;paint()}
+let side=false
+function paint(){const s=$('fs'),d=$('device')?ix('device'):0
+if(fi===6){let a=[[92,88],[56,72],[56,64],[40,48],[64,64],[80,80],[100,100]][ix('material')][+dark()]
+s.innerHTML='<div class="glass"><i style="background:color-mix(in srgb,'+(ix('material')===1?'#101010':'var(--bg)')+' '+a+'%,transparent);backdrop-filter:blur('+v('blur')+'px)"></i></div><small>'+v('material')+' · '+a+'% opacity</small>'}
+if(fi===7){let r=+v('corner'),g=+v('inset'),k=Math.max(0,r-g);s.innerHTML='<div class="nest" style="border-radius:'+r+'px;padding:'+g+'px"><div style="border-radius:'+k+'px"></div></div><small>Outer '+r+' px · inner '+k+' px</small>'}
+if(fi===8){let h=manifest.heightsPx[v('scale').toLowerCase()][d];s.innerHTML='<div style="display:grid;width:75%;gap:'+v('space')+'px">'+('<div style="height:'+h+'px;background:var(--blue);border-radius:8px"></div>').repeat(3)+'</div><small>'+h+' px high · '+v('space')+' px apart</small>'}
+if(fi===0){let i=ix('pair');s.innerHTML='<div class=palette>'+colors.map((x,j)=>'<button class=sw style="background:'+x+';color:'+(j<2?'white':'#101010')+'">'+['Cobalt','Carbon','Ice','Cloud'][j]+'<code>'+x+'</code></button>').join('')+'</div><div style="padding:10px 20px;border-radius:9px;background:'+colors[[0,2,3,1][i]]+';color:'+(i?colors[0]:'white')+'">Primary action</div>';[...s.querySelectorAll('button')].forEach((b,j)=>b.onclick=()=>copy(colors[j]));$('ratio').textContent=[7,5.56,6.42,2.72][i].toFixed(2)+':1 · '+(i===3?'Fails AA for normal text':'Passes AA for normal text')}
+if(fi===1){let i=ix('type'),size=[[72,64,56,44],[56,48,44,36],[48,44,36,32],[40,36,32,28],[20,20,20,20],[16,16,16,16],[14,14,14,14]][i][d],lh=size+(i===6?6:8),family=i<4?'Google Sans Flex':'Figtree';s.innerHTML='<div class=sample></div><small>'+family+' · '+size+' / '+lh+' px · '+v('weight')+'</small>';s.firstChild.style.cssText='font:'+v('weight')+' '+size+'px/'+lh+'px "'+family+'",Arial;letter-spacing:-.035em';s.firstChild.textContent=v('words')||'Aa'}
+if(fi===2){let n=[12,12,8,4][d],g=[32,24,24,16][d];s.innerHTML='<div class=columns style="width:'+ [100,89,70,48][d]+'%;grid-template-columns:repeat('+n+',1fr);gap:'+g/4+'px">'+'<i></i>'.repeat(n)+'</div><small>'+n+' columns · '+g+' px gutter · '+[64,48,32,16][d]+' px margin</small><div class=row style="gap:'+v('gap')+'px">'+[1,2,3].map(()=>'<span style="background:var(--blue);width:28px;height:28px;border-radius:6px"></span>').join('')+'</div>'}
+if(fi===3){let i=ix('depth'),a=shadows[i-1],shadow=i?[0,4].map(k=>'0 '+a[k]+'px '+a[k+1]+'px rgb(0 0 0 / '+a[k+(dark()?3:2)]+'%)').join(','):'none';s.innerHTML='<div style="background:'+(dark()?'#292b32':'white')+';border:1px solid var(--line);padding:42px 32px;border-radius:'+v('radius')+'px;box-shadow:'+shadow+'">'+ic('Layers')+'<h3>'+v('depth')+'</h3><small>'+v('radius')+' px radius</small></div>'}
+if(fi===4){let names=Object.keys(icons).filter(n=>n.toLowerCase().includes(v('filter').toLowerCase()));s.innerHTML=names.length?'<div class=glyphs>'+names.map(n=>'<button aria-label="'+n+'" title="'+n+'">'+ic(n).replace('class="ic"','xmlns="http://www.w3.org/2000/svg" width="'+v('size')+'" height="'+v('size')+'"').replace('1.7','1.5')+'</button>').join('')+'</div>':'No matching icons';s.querySelectorAll('button').forEach(b=>b.onclick=()=>copySvg(b))}
+if(fi===5){let ease=['cubic-bezier(.2,0,0,1)','cubic-bezier(0,0,.2,1)','cubic-bezier(.4,0,1,1)','linear'][ix('ease')];s.innerHTML='<div class=rail><div class=ball></div></div><small>'+v('duration')+' ms · '+ease+'</small><button id=play>'+ic('Play')+' Replay</button>';$('play').onclick=()=>{side=!side;let b=s.querySelector('.ball');b.style.transition='left '+v('duration')+'ms '+ease;b.style.left=side?'calc(100% - 40px)':'0'};side=false;requestAnimationFrame(()=>$('play')?.click())}}
+async function copySvg(b){try{await navigator.clipboard.writeText(b.firstChild.outerHTML);tell(b.title+' SVG copied')}catch{prompt('Copy SVG',b.firstChild.outerHTML)}}
+function controls(i){ci=i;tabs('ct',c,['MousePointer2','TextCursorInput'],i,controls);$('cp').innerHTML=sel('variant','Variant',i?['Primary','Secondary','Underlined · Blui']:['Primary','Secondary','Tertiary','Outline','Ghost','Danger','Danger soft'])+sel('sz','Size',['Small','Medium','Large'],1)+sel('view','Viewport',devices)+sel('state','State',i?['Default','Error','Disabled','Read only']:['Default','Disabled','Loading'])+(i?'':sel('slot','Content',['Label','Prefix','Suffix','Both','Icon only'],1));$('cp').oninput=component;component()}
+function component(){renderControl();reference()} function renderControl(){let s=$('cs'),h=[[32,32,40,44],[40,40,44,48],[48,48,48,48]][ix('sz')][ix('view')],i=ix('variant'),j=ix('state'),red=dark()?'#ffabb7':'#b61335'
+if(ci){let value=$('email')?.value||'';s.innerHTML='<label style="text-align:left;width:min(100%,320px)">Email address<input id=email type=email placeholder="you@example.com" aria-describedby=note '+(j===2?'disabled':j===3?'readonly':'')+'></label><small id=note></small>';let b=$('email');b.value=j===3?'alex@example.com':value;b.style.cssText='height:'+h+'px;border-color:var(--mut);'+['','background:var(--soft)','border-width:0 0 1px;border-radius:0'][i];function validate(){let error=j===1||b.validity.typeMismatch;b.setAttribute('aria-invalid',error);b.style.borderColor=error?red:'var(--mut)';$('note').style.color=error?red:'var(--mut)';$('note').textContent=error?'Enter a valid email address.':h+' px · '+v('state')}b.oninput=validate;validate();return}
+let slot=ix('slot'),label=i>4?'Delete':'Add item',bg=['#2348d9','var(--ink)','var(--ice)','var(--bg)','transparent','#ba1736',dark()?'#49212d':'#ffe9ef'][i],fg=['white','var(--bg)','var(--blue)','var(--ink)','var(--blue)','white',red][i]
+s.innerHTML='<button id=example aria-label="'+label+'" '+(j?'disabled':'')+' style="background:'+bg+';color:'+fg+';height:'+h+'px;border-radius:8px;border-color:'+(i===3?'var(--mut)':'transparent')+';opacity:'+(j===1?.45:1)+';'+(slot===4?'width:'+h+'px;padding:0':'')+'">'+(j===2?ic('RefreshCw')+(slot===4?'':'Loading'):([1,3,4].includes(slot)?ic(i>4?'Trash2':'Plus'):'')+(slot===4?'':label)+([2,3].includes(slot)?ic('ChevronDown'):''))+'</button><small>'+v('variant')+' · '+h+' px · '+v('view')+'</small>';$('example').onclick=()=>tell(label+' · Preview only')}
+const specs=[{name:'Button',purpose:'Trigger a single action. Use a primary button for the main task and a danger button for a destructive action.',variants:['primary','secondary','tertiary','outline','ghost','danger','danger-soft'],states:['default','disabled','loading'],content:['label','prefix','suffix','both','icon only'],accessibility:'Give every icon-only button an accessible name. Preserve keyboard focus and prevent repeated submissions while pending.'},{name:'Input',purpose:'Collect one email address. Keep the label visible and explain how to correct invalid input.',variants:['primary','secondary','underlined (Blui extension)'],states:['default','error','disabled','read only'],accessibility:'Connect help and error messages with aria-describedby. Set aria-invalid when validation fails.'}]
+const manifest={name:'Blui',status:'HTML preview',foundations:f,devices,heightsPx:{small:[32,32,40,44],medium:[40,40,44,48],large:[48,48,48,48]},primitives:specs,components:[{name:'Invite form',uses:['Input','Role selector','Button']},{name:'Access list',uses:['Avatar','Role selector','Button']}],screens:[{name:'Team access',uses:['Invite form','Access list']}],supportingElements:['Avatar','Role selector'],brandColors:Object.fromEntries(['Cobalt','Carbon','Ice','Cloud'].map((n,i)=>[n,colors[i]]))}
+function md(o){return '# '+o.name+'\n\n'+o.purpose+'\n\n'+Object.entries(o).slice(2).map(([k,val])=>'## '+k[0].toUpperCase()+k.slice(1)+'\n\n'+(Array.isArray(val)?val.join(', '):val)).join('\n\n')+'\n\n## Sizing\n\n'+devices.map((d,j)=>'- '+d+' (small, medium, large in px) — '+Object.values(manifest.heightsPx).map(a=>a[j]).join(', ')).join('\n')+'\n'}
+manifest.semanticColors=Object.fromEntries(aliases.map((name,i)=>[name,{light:maps[i][1],dark:maps[i][3]}]))
+manifest.motionMs=[0,80,120,160,200,240,300,400]
+manifest.radiusPx=[0,2,4,6,8,12,16,24,32,9999]
+const downloads={'llms.txt':'# Blui\n\nA design language for humans and agents. Download the companion files into the same directory.\n\n- [Catalog](./manifest.json)\n- [Control reference](./components.md)\n\nReact packages will be published as they become available.','manifest.json':JSON.stringify(manifest,null,2),'components.md':specs.map(md).join('\n---\n\n')}
+function save(name,body){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([body],{type:'text/plain;charset=utf-8'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)}
+Object.entries(downloads).forEach(([name,body],i)=>{let node=document.createElement('div');node.innerHTML='<div class="row asset"><div><strong>'+name+'</strong><small>'+['Reading guide for AI tools','Catalog, dependencies and sizes','Button and input references'][i]+'</small></div><div class=row><button>View</button><button aria-label="Download '+name+'">'+ic('Download')+'</button></div></div><pre hidden></pre>';const [show,download]=node.querySelectorAll('button'),pre=node.lastChild;pre.textContent=body;show.onclick=()=>{pre.hidden=!pre.hidden;show.textContent=pre.hidden?'View':'Hide'};download.onclick=()=>save(name,body);$('files').append(node)})
+function reference(){let o=specs[ci],i=ix('variant'),state=ix('state');$('refName').textContent=o.name+' reference';$('usage').textContent=o.purpose+' '+o.accessibility;$('md').onclick=()=>save(o.name.toLowerCase()+'.md',md(o));$('notes').textContent='Illustrative native HTML markup. Apply the documented Blui tokens and states; React packages are forthcoming.';let snippet=ci ? '<label for="email">Email address</label>\\n<input id="email" type="email" placeholder="you@example.com">' : '<button type="button"'+(state===1?' disabled':state===2?' aria-busy="true" disabled':'')+'>'+ (state===2?'Loading':i>4?'Delete':'Add item')+'</button>';
+$('code').textContent=snippet;$('copyCode').onclick=()=>copy(snippet)}
+const initial=()=>[['Maya Chen','maya@example.com','Editor'],['Noah Patel','noah@example.com','Viewer']]
+let members=initial(),pi=0
+function form(host){host.innerHTML='<form class=invite><label>Email address<input name=email type=email required maxlength=120 placeholder="name@example.com" autocomplete=off></label><label>Role<select name=role><option>Viewer</option><option>Editor</option></select></label><button class=primary>'+ic('Plus')+' Add member</button></form><div class=feedback role=status>Demo only. Use a sample address.</div>';const form=host.firstChild,field=form.elements.email,note=host.lastChild;note.id=host.id+'Feedback';field.setAttribute('aria-describedby',note.id);field.oninput=()=>{note.classList.remove('error');note.textContent='';field.removeAttribute('aria-invalid')};form.onsubmit=e=>{e.preventDefault();let email=field.value.trim().toLowerCase();if(members.some(m=>m[1]===email)){note.textContent='This address already has access.';field.setAttribute('aria-invalid','true');note.classList.add('error');field.focus();return}members.push([email.split('@')[0],email,form.elements.role.value]);form.reset();note.textContent='Added '+email+' to the demo.';refreshLists();field.focus()}}
+function list(host){host.innerHTML='<div class=count>'+members.length+' '+(members.length===1?'member':'members')+'</div>';if(!members.length)host.append('No members yet. Add someone using the invite form.');members.forEach(([name,email,role],j)=>{let item=document.createElement('div');item.className='row member';item.innerHTML='<span class=avatar aria-hidden=true></span><div><strong></strong><small></small></div><select><option>Viewer</option><option>Editor</option></select><button class="square plain">'+ic('Trash2')+'</button>';item.firstChild.textContent=name.split(' ').map(n=>n[0]).join('').slice(0,2).toUpperCase();item.querySelector('strong').textContent=name;item.querySelector('small').textContent=email;const pick=item.querySelector('select'),del=item.lastChild;pick.value=role;pick.setAttribute('aria-label','Role for '+email);pick.onchange=()=>{members[j][2]=pick.value;refreshLists(host);tell('Role changed to '+pick.value)};del.setAttribute('aria-label','Remove '+email);del.onclick=()=>{members.splice(j,1);refreshLists();tell('Removed '+name);(host.querySelectorAll('button')[Math.max(0,j-1)]||$('reset')).focus({preventScroll:true})};host.append(item)})}
+function refreshLists(skip){for(const id of ['listSlot','pieceList'])if($(id)&&$(id)!==skip)list($(id))}
+function pattern(i){pi=i;const o=manifest.components[i];tabs('patterns',['Invite form','Access list'],['Mail','User'],i,pattern);$('patternStage').innerHTML='<div class=piece><h3>'+['Add a teammate','Project members'][i]+'</h3><div id="'+(i?'pieceList':'pieceForm')+'"></div></div>';if(i)list($('pieceList'));else form($('pieceForm'));$('patternTitle').textContent=o.name;$('patternHelp').textContent=i?'Change a role or remove a member. The screen below shares this list.':'Add a sample email, then open the access list to see the new member. Duplicate addresses trigger a field error.';$('parts').innerHTML=o.uses.map((n,j)=>'<div>'+ic(['Layers','SlidersHorizontal','MousePointer2'][j])+n+'</div>').join('')}
+function viewport(i){tabs('devices',['Desktop','Tablet','Mobile'],['Monitor','Tablet','Smartphone'],i,viewport);$('workspace').style.width='min(100%, '+[820,640,360][i]+'px)'}
+function resetDemo(){members=initial();form($('formSlot'));list($('listSlot'));pattern(pi)}
+$('reset').onclick=()=>{resetDemo();tell('Demo reset')};resetDemo();viewport(0)
+
+foundation(0);controls(0)
+const targets=[...ids,'primitives','primitives','components','components','screens','agents','about','roadmap','semantics','principles','foundations']
+function search(){$('results').innerHTML='';[...f,...c,'Invite form','Access list','Screens','For agents','About','Roadmap','Design tokens · Semantic architecture','Design principles','Foundations'].forEach((n,i)=>{if(!(n+' '+(['palette','fonts','grid','shadows','icons','duration','surfaces','radius','dimensions'][i]||'')).toLowerCase().includes(v('query').toLowerCase()))return;let a=document.createElement('a');a.href='#'+targets[i];a.textContent=n;a.onclick=()=>{$('dialog').close();if(i===9||i===10)controls(i-9);if(i===11||i===12)pattern(i-11)};$('results').append(a)});if(!$('results').children.length)$('results').textContent='No results'}
+$('find').onclick=()=>{$('query').value='';search();$('dialog').showModal();$('query').focus()};$('query').oninput=search;$('closeSearch').onclick=()=>$('dialog').close();document.onkeydown=e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();$('find').click()}if(e.key==='Enter'&&document.activeElement===$('query'))$('results').firstElementChild?.click()}
+
+document.querySelectorAll('summary').forEach(el=>el.insertAdjacentHTML('beforeend',ic('ChevronDown')))
+const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+function animateIcon(el){
+ if(reduced.matches||!el)return
+ const n=el.dataset.icon,parts=[...el.children]
+ const go=(p,frames,delay=0,duration=520)=>{if(p)p.animate(frames,{duration,delay,easing:'ease-in-out'})}
+ const move=(p,x,y,d=0)=>go(p,{transform:['translate(0,0)','translate('+x+'px,'+y+'px)','translate(0,0)']},d)
+ const pulse=(p,z,d=0)=>go(p,{transform:['scale(1)','scale('+z+')','scale(1)']},d)
+ const draw=(p,d=0)=>{let len=p.getTotalLength();go(p,{strokeDasharray:[len+' '+len,len+' '+len],strokeDashoffset:[len,0]},d)}
+ switch(n){
+ case 'Search':move(parts[0],1,1);pulse(parts[1],1.19);break
+ case 'Bell':go(parts[1],{transformOrigin:'50% 0%',transform:[0,-18,14,-9,4,0].map(x=>'rotate('+x+'deg)')});move(parts[0],2,0,70);break
+ case 'Sun':parts.forEach((p,i)=>i?move(p,(p.getBBox().x-11)*.22,(p.getBBox().y-11)*.22,i*24):pulse(p,.75));break
+ case 'Moon':go(parts[0],{transform:['translate(0,0)','translate(2px,-2px) rotate(-22deg)','translate(0,0)']});break
+ case 'Layers':move(parts[0],0,-3);move(parts[2],0,3);break
+ case 'Type':move(parts[1],0,-2);move(parts[2],0,2);go(parts[0],{transform:['scaleY(1)','scaleY(1.25)','scaleY(1)']});break
+ case 'Palette':parts.slice(1).forEach((p,i)=>pulse(p,1.9,i*75));break
+ case 'Grid3X3':parts.slice(1).forEach((p,i)=>move(p,i>1?(i===2?-2:2):0,i<2?(i?-2:2):0));break
+ case 'Shapes':move(parts[0],0,-2);move(parts[1],3,0,60);move(parts[2],-3,0,60);break
+ case 'Download':move(parts[0],0,3);move(parts[2],0,3);break
+ case 'Copy':move(parts[0],-3,-3);move(parts[1],2,2);break
+ case 'Menu':parts.forEach((p,i)=>move(p,i===1?-3:2,0,i*60));break
+ case 'Heart':go(parts[0],{transform:['scale(1)','scale(1.24)','scale(.96)','scale(1.14)','scale(1)']});break
+ case 'Plus':case 'X':case 'RefreshCw':case 'Settings':go(el,{transform:['rotate(0deg)','rotate('+(n==='RefreshCw'?360:n==='Settings'?60:90)+'deg)']});break
+ case 'Eye':go(parts.at(-1),{transform:['scaleY(1)','scaleY(.08)','scaleY(1)']});break
+ case 'MousePointer2':move(parts[0],-3,-3);break
+ case 'TextCursorInput':parts.forEach(p=>go(p,{opacity:[1,0,1,0,1]}));break
+ case 'Trash2':move(parts[0],0,-2);move(parts[1],0,-2);break
+ case 'Mail':move(parts.at(-1),0,-2);break
+ case 'Monitor':case 'Tablet':case 'Smartphone':pulse(parts[0],.85);break
+  case 'ChevronDown':move(parts[0],0,3);break
+ case 'Compass':go(parts[0],{transform:['rotate(0deg)','rotate(72deg)','rotate(-16deg)','rotate(0deg)']});break
+ case 'SlidersHorizontal':parts.forEach((p,i)=>move(p,[3,-3,2][Math.round(p.getBBox().y/8)]||-2,0,i*24));break
+ case 'LayoutGrid':parts.forEach((p,i)=>move(p,p.getBBox().x<10?-2:2,p.getBBox().y<10?-2:2,i*55));break
+ case 'Sparkles':parts.forEach((p,i)=>go(p,{transform:['scale(1)','scale(.35)','scale(1.18)','scale(1)'],opacity:[1,.3,1,1]},i*85));break
+ case 'Calendar':case 'Gift':case 'ShoppingBag':case 'Lock':parts.forEach((p,i)=>{if(p.getBBox().y<6)move(p,0,-3,i*30);else pulse(p,.92)});break
+ case 'Wifi':case 'Volume2':case 'Share2':parts.forEach((p,i)=>go(p,{opacity:[1,.1,1]},i*85));break
+ case 'Cloud':case 'MessageCircle':case 'MapPin':parts.forEach((p,i)=>move(p,n==='Cloud'?3:0,n==='MapPin'?-4:-2,i*30));break
+ case 'Star':go(parts[0],{transform:['scale(1)','scale(.7) rotate(-15deg)','scale(1.16) rotate(10deg)','scale(1)']});break
+ case 'Camera':case 'User':case 'Info':case 'CircleAlert':case 'TriangleAlert':parts.forEach((p,i)=>p.tagName==='circle'?pulse(p,.65):move(p,0,-2,i*30));break
+ case 'Clock':parts.forEach(p=>{if(p.tagName==='path')go(p,{transformOrigin:'center',transformBox:'view-box',transform:['rotate(0deg)','rotate(360deg)']})});break
+ case 'CodeXml':case 'Link':case 'Move':parts.forEach((p,i)=>move(p,i%2?-2:2,0,i*32));break
+ case 'Play':move(parts[0],3,0);break
+ case 'Send':parts.forEach(p=>move(p,3,-3));break
+ case 'Folder':go(parts[0],{transformOrigin:'bottom',transform:['scaleY(1)','scaleY(.68)','scaleY(1)']});break
+ case 'Music':case 'Headphones':parts.forEach((p,i)=>move(p,0,i%2?2:-2,i*60));break
+ case 'Pencil':case 'Feather':parts.forEach(p=>go(p,{transform:['translate(0)','translate(-3px,1px)','translate(1px,-2px)','translate(0)']}));break
+ case 'Bookmark':move(parts[0],0,3);break
+ case 'Zap':go(parts[0],{opacity:[1,.1,1,.2,1],fill:['transparent','currentColor','transparent']});break
+ case 'CircleCheck':case 'Check':case 'Activity':case 'Globe':case 'Shield':case 'Home':case 'Box':case 'Laptop':parts.forEach((p,i)=>draw(p,i*65));break
+
+ default:parts.forEach((p,i)=>draw(p,i*48))
+ }}
+function iconEvent(e){let t=e.target.closest('a,button,summary,.project,svg[data-icon]:not(button *,a *,summary *)');if(!t||t.contains(e.relatedTarget)||e.type==='pointerover'&&e.pointerType==='touch'||e.type==='focusin'&&!t.matches(':focus-visible'))return;t.matches('svg')?animateIcon(t):t.querySelectorAll('svg[data-icon]').forEach(animateIcon)}
+document.addEventListener('pointerover',iconEvent);document.addEventListener('focusin',iconEvent);document.addEventListener('pointerdown',e=>{if(e.pointerType==='touch')iconEvent(e)})
+
+
+function route(){
+let id=location.hash.slice(1)
+if(id==='foundations')id='color'
+const i=ids.indexOf(id)
+if(i>=0)foundation(i)
+const current=(['principles','semantics','primitives','components','agents','screens','about','roadmap'].includes(id)||i>=0)?document.getElementById(i>=0?'foundations':id):null
+document.body.classList.toggle('detail-mode',!!current)
+document.body.classList.toggle('catalog-mode',!current)
+document.querySelectorAll('.docbody>section').forEach(x=>x.classList.toggle('current',x===current))
+document.querySelectorAll('.docnav a').forEach(a=>{if(a.hash==='#'+id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})
+
+requestAnimationFrame(()=>{if(id==='catalog')$('catalog').scrollIntoView();else window.scrollTo({top:0,behavior:'instant'})})
+}
+window.addEventListener('hashchange',route);route()
+
+
+window.addEventListener('load',function(){
+ if(!navigator.onLine)return;
+ const font=document.createElement('link');font.rel='stylesheet';font.href='https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Google+Sans+Flex:wght@400;500;600;700&display=swap';document.head.appendChild(font)
+},{once:true})
+})();</script>
+</body></html>
