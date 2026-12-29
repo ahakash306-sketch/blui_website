@@ -23,10 +23,6 @@ $('heroRole').onchange=tokenRender;$('heroTheme').onclick=()=>$('theme').click()
 const nav=document.querySelector('nav')
 $('menu').onclick=()=>$('menu').setAttribute('aria-expanded',nav.classList.toggle('open'))
 nav.onclick=()=>{nav.classList.remove('open');$('menu').setAttribute('aria-expanded',false)}
-const developBrew=$('developBrew');let developTimer;
-developBrew.onclick=e=>{e.preventDefault();e.stopPropagation();clearTimeout(developTimer);developBrew.dataset.open='true';developTimer=setTimeout(()=>delete developBrew.dataset.open,3000)};
-developBrew.addEventListener('keydown',e=>{if(e.key==='Escape'){delete developBrew.dataset.open;developBrew.blur()}});
-document.addEventListener('pointerdown',e=>{if(!developBrew.contains(e.target))delete developBrew.dataset.open});
 let fi=0,ci=0
 const ids=['color', 'typography', 'layout', 'elevation', 'iconography', 'motion', 'shapes', 'spacing'],f=['Color', 'Typography', 'Layout', 'Elevation', 'Iconography', 'Motion', 'Shapes', 'Spacing and sizing'],c=['Button','Input','Select','Choice Controls'],devices=['Desktop','Laptop','Tablet','Mobile']
 function tabs(id,names,ico,i,fn){$(id).innerHTML=names.map((n,j)=>'<button aria-pressed="'+(i===j)+'">'+ic(ico[j])+n+'</button>').join('');[...$(id).children].forEach((b,j)=>b.onclick=()=>{fn(j);$(id).children[j].focus({preventScroll:true})})}
@@ -1005,9 +1001,8 @@ function renderTypeReference(i){
  function glyphRender(){const grid=$('glyphGrid');grid.style.fontFamily='"'+v('glyphFamily')+'",Figtree,sans-serif';grid.replaceChildren(...Array.from(sets[ix('glyphGroup')]).map(ch=>{const x=document.createElement('span');x.textContent=ch;return x}))}
  $('glyphFamily').onchange=$('glyphGroup').onchange=glyphRender;glyphRender();
 }
-const dsRepo='https://github.com/ahakash306-sketch/blui-poc';
-const dsBranch='feat/accordion-alert-avatar';
-const dsSource=file=>dsRepo+'/blob/'+dsBranch+'/src/'+file;
+const dsBranch='React source snapshot';
+const dsSource=file=>'#develop';
 const dsFigma='https://www.figma.com/design/nfEqaKrjLB3syeCK0CJQE6/Blui.?node-id=99-15';
 const dsLegacy={
  button:['Button.tsx','Primary, secondary, tertiary, outline, ghost, danger, danger soft','Default, disabled, pending; hover, press and keyboard focus','Small, medium, large; label, leading icon and icon-only'],
@@ -1033,7 +1028,7 @@ function dsSetup(entry){
  const check=(id,label,checked=false)=>'<label class="ds-check"><input type="checkbox" id="'+id+'" '+(checked?'checked':'')+'> <span>'+label+'</span></label>';
  const heading='<h3>Preview controls</h3>';
  if(entry.preview==='pending'){
-   panel.innerHTML='<h3>Reference status</h3><p>Listed in your Figma component inventory. The component design and React implementation have not been independently retrieved here.</p><a href="'+dsRepo+'/branches" target="_blank" rel="noopener noreferrer">View source branches ↗</a>';
+   panel.innerHTML='<h3>Reference status</h3><p>Listed in your Figma component inventory. The component design and React implementation have not been independently retrieved here.</p><a href="#develop" target="_blank" rel="noopener noreferrer">View React downloads ↗</a>';
    host.innerHTML='<div class="ds-empty-reference">'+ic(entry.icon)+'<h3>'+entry.name+'</h3><p>Detailed component preview will be added when its variants and source are available.</p></div>';return;
  }
  if(entry.preview==='accordion')panel.innerHTML=heading+sel('dsDevice','Device',['Desktop','Laptop','Tablet','Mobile'])+sel('dsState','Initial state',['Collapsed','Expanded','Hover','Focus','Disabled'],entry.slug==='accordion-group'?1:0)+check('dsLead','Show leading icon',true)+(entry.slug==='accordion-group'?check('dsMultiple','Allow multiple open panels',false):'')+textField('dsTitle','Title','How do I get started?')+textField('dsBody','Content','Explore the foundations, then choose a component that fits your task.');
@@ -1192,20 +1187,118 @@ function d42OpenComponent(entry){
 }
 
 
+// New components from the local React source snapshot.
+const v51New=[
+ ['calendar','Calendar','Calendar.tsx','Calendar','Choose a date and optionally a time.','Use date selection when users need to schedule an event or pick a day.','Month heading, navigation, weekday grid, date cells and optional time selector.','Selected, today, unavailable, event indicators; month and year picker','value, onChange, events, unavailable, time, onTimeChange','Calendar dates must have meaningful accessible names; keyboard navigation and disabled dates must be supported.'],
+ ['container','Container','Layout.tsx','LayoutGrid','Constrain content to a responsive page or reading width.','Use a page container for overall layout and a reading container for prose.','Centered content, maximum width, responsive inline padding and safe-area inset.','Page and reading width','width, className, standard div attributes','Preserve logical reading order and allow content to reflow at narrower widths.'],
+ ['stack','Stack','Layout.tsx','Layers','Compose related content with predictable gaps and alignment.','Use stacks for form groups, horizontal actions and section spacing.','Flex direction, gap, alignment, wrap and child elements.','Horizontal and vertical; wrapping or no wrap','direction, gap, align, wrap, as, className','Keep DOM order logical. Use fieldset and legend for related form controls; allow wrapping where appropriate.']
+];
+for(const [slug,name,file,icon,purpose,usage,anatomy,states,properties,access] of v51New){
+ componentRegistry.push({slug,name,file,icon,purpose,usage,anatomy,states,variants:states,properties,access,preview:slug});
+ d42Category[slug]=slug==='calendar'?'Data entry':'Layout';
+ d42Doc[slug]={headline:purpose,intro:usage,anatomy:anatomy.split(', ').map(x=>x.trim()),best:slug==='calendar'?['Distinguish today from the selected date.','Provide month and year navigation.','Explain unavailable dates and time requirements.']:['Use semantic layout settings rather than arbitrary spacing.','Let children resize and wrap at smaller viewport widths.','Keep meaningful content in logical DOM order.'],avoid:slug==='calendar'?['Do not make unavailable dates selectable.','Do not use color alone for date state.']:['Do not force fixed widths on small screens.','Do not use visual ordering to change reading order.'],tokens:slug==='calendar'?[['Source styles','calendar.css'],['Shared color and sizing','tokens.css']]:slug==='container'?[['Page inset','--blui-page-padding'],['Page width','--blui-container-max'],['Reading width','--blui-reading-max']]:[['Form gap','--blui-form-gap'],['Group gap','--blui-group-gap'],['Section gap','--blui-section-gap']]};
+}
+const v54Svg=(body)=>'<svg class="v46-art v54-art" aria-hidden="true" focusable="false" viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg">'+body+'</svg>';
+const v54Rect=(x,y,w,h,r,cl)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" class="'+cl+'"/>';
+const v54Text=(x,y,label,cl,sz=13)=>'<text x="'+x+'" y="'+y+'" class="'+cl+'" font-size="'+sz+'" text-anchor="middle">'+label+'</text>';
+const v51Art={
+ calendar:v54Svg(
+  v54Rect(182,37,276,243,20,'v54-shadow')+
+  '<g class="v54-calendar-card">'+v54Rect(168,23,304,244,18,'v54-panel')+
+  v54Rect(188,43,264,35,8,'v54-surface')+
+  '<text x="200" y="65" font-size="16" font-weight="600" class="v54-ink">December 2026</text>'+
+  '<path d="m415 54 -5 6 5 6 m17 -12 5 6 -5 6" class="v54-stroke" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'+
+  ['Su','Mo','Tu','We','Th','Fr','Sa'].map((d,i)=>v54Text(208+i*37,96,d,'v54-muted',11)).join('')+
+  Array.from({length:31},(_,i)=>{const day=i+1,cell=i+2,col=cell%7,row=Math.floor(cell/7),x=208+col*37,y=122+row*27;return '<g class="'+(day===16?'v54-date-selected':'')+'">'+(day===16?v54Rect(x-15,y-16,30,25,7,'v54-primary'):'')+v54Text(x,y,day,day===16?'v54-primary-ink':col===0||col===6?'v54-muted':'v54-ink',12)+(day===9||day===22?'<circle cx="'+x+'" cy="'+(y+5)+'" r="2" class="v54-accent"/>':'')+'</g>'}).join('')+'</g>'),
+ container:v54Svg(
+  v54Rect(118,35,404,242,22,'v54-shadow')+
+  v54Rect(105,24,430,240,20,'v54-panel')+
+  '<rect x="127" y="45" width="386" height="198" rx="12" class="v54-guide" stroke-dasharray="6 6"/>'+
+  '<g class="v54-container-content">'+v54Rect(180,59,280,170,12,'v54-secondary')+
+  v54Rect(200,81,175,16,5,'v54-primary')+
+  v54Rect(200,114,240,12,5,'v54-line')+v54Rect(200,136,205,12,5,'v54-line')+
+  v54Rect(200,172,112,36,8,'v54-surface')+v54Rect(328,172,112,36,8,'v54-surface')+'</g>'+
+  '<g class="v54-measure"><path d="M133 144h38m-32-5-6 5 6 5m26-10 6 5-6 5M469 144h38m-32-5-6 5 6 5m26-10 6 5-6 5" fill="none" class="v54-stroke" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>'),
+ stack:v54Svg(
+  v54Rect(194,28,268,255,22,'v54-shadow')+v54Rect(178,16,284,268,20,'v54-panel')+
+  '<g class="v54-stack-first">'+v54Rect(204,37,232,58,10,'v54-secondary')+v54Rect(220,52,26,26,7,'v54-primary')+v54Rect(260,56,152,10,4,'v54-line')+v54Rect(260,72,103,7,3,'v54-line')+'</g>'+
+  '<g class="v54-stack-second">'+v54Rect(204,121,232,58,10,'v54-secondary')+v54Rect(220,136,26,26,7,'v54-primary')+v54Rect(260,140,132,10,4,'v54-line')+v54Rect(260,156,89,7,3,'v54-line')+'</g>'+
+  '<g class="v54-stack-third">'+v54Rect(204,205,232,58,10,'v54-secondary')+v54Rect(220,220,26,26,7,'v54-primary')+v54Rect(260,224,145,10,4,'v54-line')+v54Rect(260,240,98,7,3,'v54-line')+'</g>'+
+  '<g class="v54-gap-marks"><path d="M478 98v20m-5-15 5-5 5 5m-10 10 5 5 5-5M478 182v20m-5-15 5-5 5 5m-10 10 5 5 5-5" fill="none" class="v54-stroke" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>')
+};
+for(const key of Object.keys(v51Art))v46Covers[key]='<div class="v51-component-art" data-art="'+key+'">'+v51Art[key]+'</div>';
+const v51OriginalSpecimen=d42Specimen;
+d42Specimen=(slug,...args)=>v51Art[slug]?'<div class="v51-mini-art" aria-hidden="true">'+v51Art[slug]+'</div>':v51OriginalSpecimen(slug,...args);
+const v51OriginalSetup=dsSetup;
+dsSetup=function(entry){
+ if(!v51Art[entry.slug])return v51OriginalSetup(entry);
+ const panel=$('cp'),host=$('cs');panel.oninput=panel.onchange=null;
+ if(entry.slug==='calendar'){
+  panel.innerHTML='<h3>Preview controls</h3><label class="ds-check"><input id="v51events" type="checkbox" checked> Show event markers</label><label class="ds-check"><input id="v51blocked" type="checkbox" checked> Disable weekends</label><label class="ds-check"><input id="v51time" type="checkbox"> Show time selector</label>';
+  let selected=new Date(),month=new Date(selected.getFullYear(),selected.getMonth(),1);
+  const draw=()=>{
+   const days=new Date(month.getFullYear(),month.getMonth()+1,0).getDate(),start=month.getDay();
+   host.innerHTML='<div class="v51-calendar"><div class="v51-cal-head"><strong aria-live="polite">'+month.toLocaleDateString('en-US',{month:'long',year:'numeric'})+'</strong><button type="button" id="v51prev" aria-label="Previous month">‹</button><button type="button" id="v51next" aria-label="Next month">›</button></div><div class="v51-cal-grid">'+['Su','Mo','Tu','We','Th','Fr','Sa'].map(d=>'<small>'+d+'</small>').join('')+'<span></span>'.repeat(start)+Array.from({length:days},(_,i)=>{let d=new Date(month.getFullYear(),month.getMonth(),i+1),on=d.toDateString()===selected.toDateString(),blocked=$('v51blocked').checked&&[0,6].includes(d.getDay());return '<button type="button" data-day="'+(i+1)+'" aria-label="'+d.toDateString()+'" aria-pressed="'+on+'" '+(blocked?'disabled':'')+' '+($('v51events').checked&&[5,12,20].includes(i+1)?'data-event="true"':'')+'>'+ (i+1)+'</button>'}).join('')+'</div><p role="status">Selected: '+selected.toLocaleDateString('en-US',{dateStyle:'medium'})+'</p>'+($('v51time').checked?'<label>Time <input type="time" value="09:00"></label>':'')+'</div>';
+   $('v51prev').onclick=()=>{month.setMonth(month.getMonth()-1);draw();$('v51prev').focus()};
+   $('v51next').onclick=()=>{month.setMonth(month.getMonth()+1);draw();$('v51next').focus()};
+   host.querySelectorAll('[data-day]').forEach(b=>{b.onkeydown=e=>{const delta={ArrowLeft:-1,ArrowRight:1,ArrowUp:-7,ArrowDown:7}[e.key];if(!delta)return;e.preventDefault();let next=Number(b.dataset.day)+delta;while(next>=1&&next<=days){const target=host.querySelector('[data-day="'+next+'"]');if(target&&!target.disabled){target.focus();break}next+=Math.sign(delta)}};b.onclick=()=>{selected=new Date(month.getFullYear(),month.getMonth(),Number(b.dataset.day));draw();host.querySelector('[data-day="'+selected.getDate()+'"]').focus()}});
+  }; panel.onchange=draw;draw();
+ }else{
+  panel.innerHTML='<h3>Preview controls</h3>'+(entry.slug==='container'?sel('v51width','Width',['Page','Reading'])+sel('v51device','Device',['Desktop','Laptop','Tablet','Mobile']):sel('v51dir','Direction',['Vertical','Horizontal'])+sel('v51gap','Gap',['Group','Form','Section'])+sel('v51align','Alignment',['Stretch','Start','Center','End'])+'<label class="ds-check"><input id="v51wrap" type="checkbox" checked> Wrap children</label>');
+  const draw=()=>{
+   if(entry.slug==='container'){
+    const mode=$('v51device').value,reading=$('v51width').value==='Reading',vals={Desktop:[1440,64,720],Laptop:[1200,48,720],Tablet:[960,32,640],Mobile:[768,16,720]}[mode]||[1440,64,720];
+    host.innerHTML='<div class="v51-layout-demo" style="max-width:'+({Desktop:1440,Laptop:1024,Tablet:768,Mobile:390}[mode]||1440)+'px"><div class="v51-container-demo" style="max-width:'+(reading?vals[2]+2*vals[1]:vals[0])+'px;padding-inline:'+vals[1]+'px"><div><h3>Content area</h3><p>Responsive layout with protected inline spacing.</p><span></span><span></span></div></div><p>'+vals[1]+' px inline inset · '+(reading?vals[2]+' px reading content':vals[0]+' px page maximum')+'</p></div>';
+   }else{
+    const direction=$('v51dir').value==='Horizontal'?'row':'column',gap={Group:16,Form:16,Section:32}[$('v51gap').value]||16,align={Stretch:'stretch',Start:'flex-start',Center:'center',End:'flex-end'}[$('v51align').value]||'stretch';
+    host.innerHTML='<div class="v51-stack-demo" style="flex-direction:'+direction+';gap:'+gap+'px;align-items:'+align+';flex-wrap:'+($('v51wrap').checked?'wrap':'nowrap')+'"><span>First item</span><span>Second item</span><span>Third item</span></div>';
+   }
+  };panel.onchange=draw;draw();
+ }
+};
+const v51OrigOpen=d42OpenComponent;
+d42OpenComponent=function(entry){
+ v51OrigOpen(entry);
+ const item=window.BLUI_SOURCE.components[entry.slug]; if(!item)return;
+ $('dsComponentSource').querySelector('.d42-hero-links').innerHTML='<button type="button" class="v51-link" data-source="'+entry.slug+'">React source '+d45Arrow+'</button>';
+ $('refName').textContent='React example';$('usage').textContent='A minimal example from the downloadable source bundle.';$('notes').textContent='Includes the actual React implementation, shared styles and a pinned dependency lockfile.';
+ $('code').textContent=item.example;$('copyCode').onclick=()=>v51Copy(item.example,$('copyCode'));
+ $('v51CodeActions').innerHTML='<button type="button" data-source="'+entry.slug+'">View source files</button><a class="v51-button v51-primary" download href="'+item.download+'">Download component ZIP</a>';
+};
+async function v51Copy(value,button){
+ try{await navigator.clipboard.writeText(value)}catch{const t=document.createElement('textarea');t.value=value;t.style.cssText='position:fixed;opacity:0';(document.querySelector('dialog[open]')||document.body).append(t);t.select();let ok=document.execCommand('copy');t.remove();if(!ok){button.textContent='Select and copy manually';return}}
+ const orig=button.textContent;button.textContent='Copied';setTimeout(()=>button.textContent=orig,1500);
+}
+const v51Dialog=$('v51SourceDialog');let v51Trigger, v51Current='';
+function v51OpenSource(slug,trigger){
+ const item=window.BLUI_SOURCE.components[slug];if(!item)return;
+ v51Trigger=trigger;v51Current=slug;$('v51SourceTitle').textContent=item.name+' · React source';$('v51Download').href=item.download;$('v51Download').download='blui-'+slug+'.zip';
+ const available=[['main.tsx (example)',item.example],...item.files.map(n=>[n,window.BLUI_SOURCE.files[n]]),['package.json',window.BLUI_SOURCE.package]];
+ const tabs=$('v51FileList');tabs.replaceChildren();
+ function pick(name,content){$('v51SourceFile').textContent=name;$('v51SourceCode').textContent=content;tabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.textContent===name)));$('v51SourceCode').parentElement.scrollTop=0;}
+ for(const [name,content] of available){const b=document.createElement('button');b.type='button';b.textContent=name;b.onclick=()=>pick(name,content);tabs.append(b)}
+ pick(available[1][0],available[1][1]);v51Dialog.showModal();$('v51Close').focus();
+}
+$('v51Close').onclick=()=>v51Dialog.close();v51Dialog.addEventListener('close',()=>v51Trigger?.focus());
+$('v51Copy').onclick=()=>v51Copy($('v51SourceCode').textContent,$('v51Copy'));
+document.addEventListener('click',e=>{const b=e.target.closest('[data-source]');if(b){e.preventDefault();v51OpenSource(b.dataset.source,b)}});
+$('v51DevelopList').innerHTML=componentRegistry.map(x=>'<article><div><h3>'+x.name+'</h3><p>'+x.purpose+'</p></div><div class="v51-actions"><a class="v51-button v53-outline" href="#component/'+x.slug+'">Usage guide</a><button class="v53-secondary" type="button" data-source="'+x.slug+'">View source</button><a class="v51-button v51-primary" download href="'+window.BLUI_SOURCE.components[x.slug].download+'">Download ZIP</a></div></article>').join('');
+document.querySelectorAll('[data-copy-command]').forEach(b=>b.onclick=()=>v51Copy(b.previousElementSibling.textContent,b));
+
 for(const e of componentRegistry)e.category=d42Category[e.slug];
 function componentDirectory(){d42ComponentDirectory()}
 function openComponent(entry){d42OpenComponent(entry)}
 componentDirectory();d42PatternDirectory();
 d42BindToc($('semantics'));d42BindToc($('screens'));
-manifest.componentIndex=componentRegistry.map(({slug,name,category,purpose,usage,anatomy,access,file,figma,variants,states,properties})=>({slug,name,category,purpose,usage,anatomy,access,variants,states,properties,status:file?'React source available; HTML preview':'Design listed; specs pending',reactSource:file?dsSource(file):null,figmaReference:figma?dsFigma:null}));
-manifest.sourceBranch=dsBranch;manifest.repository=dsRepo;manifest.textFieldUsage=v46FieldGuidance;
+manifest.componentIndex=componentRegistry.map(({slug,name,category,purpose,usage,anatomy,access,file,figma,variants,states,properties})=>({slug,name,category,purpose,usage,anatomy,access,variants,states,properties,status:file?'React source available; HTML preview':'Design listed; specs pending',reactSource:file?'downloads/blui-'+slug+'.zip':null,figmaReference:figma?dsFigma:null}));
+manifest.sourceBranch=dsBranch;manifest.textFieldUsage=v46FieldGuidance;
 manifest.componentIndex=manifest.componentIndex.map(x=>({...x,guidance:d42Doc[x.slug],status:'React source available; native HTML preview'}));
 manifest.components=d42Patterns.map(p=>({slug:p.slug,name:p.name,uses:p.uses,anatomy:p.anatomy,behavior:p.behavior,best:p.best,avoid:p.avoid}));
 manifest.screens=[{name:'Team access',uses:['invite','access','bulk-edit'],componentSlugs:['input','select','button','checkbox','checkbox-group','alert','alert-dialog','avatar'],modes:btModes},{name:'Sign-up flow',uses:['signup'],componentSlugs:['signup'],reference:'#component/signup'}];
 downloads['manifest.json']=JSON.stringify(manifest,null,2);
-downloads['components.md']+='\n\n# Component directory\n\nSource branch: '+dsRepo+'/tree/'+dsBranch+'/src\n\n'+manifest.componentIndex.map(x=>'## '+x.name+'\n\n'+x.purpose+'\n\nStatus: '+x.status+'\n\nUsage: '+x.usage+'\n\nAnatomy: '+x.anatomy+'\n\nAccessibility: '+x.access+(x.variants?'\n\nVariants: '+x.variants+'\n\nStates: '+x.states+'\n\nConfiguration: '+x.properties:'')+(x.reactSource?'\n\n[Source]('+x.reactSource+')':'')+(x.figmaReference?'\n\n[Figma reference]('+x.figmaReference+')':'')).join('\n\n');
+downloads['components.md']+='\n\n# Component directory\n\nSource: local component downloads\n\n'+manifest.componentIndex.map(x=>'## '+x.name+'\n\n'+x.purpose+'\n\nStatus: '+x.status+'\n\nUsage: '+x.usage+'\n\nAnatomy: '+x.anatomy+'\n\nAccessibility: '+x.access+(x.variants?'\n\nVariants: '+x.variants+'\n\nStates: '+x.states+'\n\nConfiguration: '+x.properties:'')+(x.reactSource?'\n\n[Source]('+x.reactSource+')':'')+(x.figmaReference?'\n\n[Figma reference]('+x.figmaReference+')':'')).join('\n\n');
 downloads['components.md']+='\n\n# Text Field usage and implementation\n'+v46FieldGuidance.map(group=>'\n## '+group.heading+'\n'+group.items.map(row=>'- **'+row.label+':** '+row.description).join('\n')).join('\n');
-downloads['llms.txt']+='\n\n[React source branch]('+dsRepo+'/tree/'+dsBranch+'/src)\n\nThe component directory in manifest.json lists the available reference components. Pattern and screen entries describe compositions of those components.';
+downloads['llms.txt']+='\n\n[React downloads](#develop)\n\nThe component directory in manifest.json lists the available reference components. Pattern and screen entries describe compositions of those components.';
 renderBluiTokenExplorer();
 const d42CollectionGroups=[
  ['Color','Palette','Primitive palettes and semantic light/dark roles.',[], 'color'],
@@ -1217,7 +1310,7 @@ const d42CollectionGroups=[
 $('d42Collections').innerHTML=d42CollectionGroups.map(([name,icon,description,collections,foundation])=>'<article class="d42-collection"><div class="d42-collection-art">'+ic(icon)+'</div><div><strong>'+name+'</strong><p>'+description+(collections.length?' · '+collections.reduce((n,id)=>n+Object.keys(bluiTokenCollections[id].tokens).length,0)+' variables':'')+'</p><div class="d42-collection-links">'+collections.map(id=>'<button type="button" data-d42-collection="'+id+'">'+bluiTokenCollections[id].name.replace(/^\d+ · /,'')+' ↗</button>').join('')+'<a href="#'+foundation+'">Foundation →</a></div></div></article>').join('');
 $('d42Collections').querySelectorAll('[data-d42-collection]').forEach(b=>b.onclick=()=>{$('btCollection').value=b.dataset.d42Collection;$('btSearch').value='';$('btCollection').dispatchEvent(new Event('change'));$('btTokenCatalog').scrollIntoView({block:'start'})});
 foundation(0);controls(0)
-const searchIndex=[...f.map((n,i)=>({n,target:ids[i],keywords:['palette','fonts typography','grid','shadows','icons','duration','surfaces','radius dimensions'][i]})),...componentRegistry.map(x=>({n:x.name,target:'component/'+x.slug,keywords:x.purpose+' '+x.category})),{n:'Components',target:'primitives',keywords:'directory controls'},...d42Patterns.map(p=>({n:p.name,target:'patterns/'+p.slug,keywords:p.summary})),{n:'Interaction patterns',target:'components'},{n:'Screens',target:'screens'},{n:'For agents',target:'agents'},{n:'About',target:'about'},{n:'Roadmap',target:'roadmap'},{n:'Design tokens · Semantic architecture',target:'semantics'},{n:'Design principles',target:'principles'},{n:'Foundations',target:'foundations'},{n:'Design system',target:'design-system'},{n:'Resources',target:'resources'}];
+const searchIndex=[{n:'Develop · React starter and downloads',target:'develop',keywords:'npm install source code React components developer'},...f.map((n,i)=>({n,target:ids[i],keywords:['palette','fonts typography','grid','shadows','icons','duration','surfaces','radius dimensions'][i]})),...componentRegistry.map(x=>({n:x.name,target:'component/'+x.slug,keywords:x.purpose+' '+x.category})),{n:'Components',target:'primitives',keywords:'directory controls'},...d42Patterns.map(p=>({n:p.name,target:'patterns/'+p.slug,keywords:p.summary})),{n:'Interaction patterns',target:'components'},{n:'Screens',target:'screens'},{n:'For agents',target:'agents'},{n:'About',target:'about'},{n:'Roadmap',target:'roadmap'},{n:'Design tokens · Semantic architecture',target:'semantics'},{n:'Design principles',target:'principles'},{n:'Foundations',target:'foundations'},{n:'Design system',target:'design-system'},{n:'Resources',target:'resources'}];
 function search(){$('results').replaceChildren();for(const item of searchIndex){if(!(item.n+' '+(item.keywords||'')).toLowerCase().includes(v('query').toLowerCase()))continue;let a=document.createElement('a');a.href='#'+item.target;a.textContent=item.n;a.onclick=()=>{$('dialog').close();if(item.pattern!==undefined)pattern(item.pattern)};$('results').append(a)}if(!$('results').children.length)$('results').textContent='No results'}
 $('find').onclick=()=>{$('query').value='';search();$('dialog').showModal();$('query').focus()};$('query').oninput=search;$('closeSearch').onclick=()=>$('dialog').close();document.onkeydown=e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();$('find').click()}if(e.key==='Enter'&&document.activeElement===$('query'))$('results').firstElementChild?.click()}
 
@@ -1409,15 +1502,15 @@ function route(event){
  if(entry)openComponent(entry);
  if(isPattern)pattern(patternIndex);
  $('componentNav').hidden=!(entry||isComponentDirectory);$('patternNav').hidden=!(isPattern||id==='components');
- const current=(directory||isComponentDirectory||entry||isPattern||['principles','design-system','resources','semantics','components','agents','screens','about','roadmap'].includes(id)||i>=0)?document.getElementById(directory?'foundation-directory':isComponentDirectory?'component-directory':entry?'primitives':isPattern?'pattern-reference':i>=0?'foundations':id):null;
+ const current=(directory||isComponentDirectory||entry||isPattern||['principles','design-system','resources','semantics','components','agents','screens','about','roadmap','develop'].includes(id)||i>=0)?document.getElementById(directory?'foundation-directory':isComponentDirectory?'component-directory':entry?'primitives':isPattern?'pattern-reference':i>=0?'foundations':id):null;
  document.body.classList.toggle('detail-mode',!!current);
- document.body.classList.toggle('directory-mode',directory||isComponentDirectory||['principles','design-system','resources','about'].includes(id));
+ document.body.classList.toggle('directory-mode',directory||isComponentDirectory||['principles','design-system','resources','about','develop'].includes(id));
  document.body.classList.toggle('catalog-mode',!current);
  homeFilmController.onRoute();
  document.querySelectorAll('.docbody>section').forEach(x=>x.classList.toggle('current',x===current));
  document.querySelectorAll('.docnav a').forEach(a=>{const here=a.hash==='#'+id;const parent=(entry&&a.hash==='#primitives')||(isPattern&&a.hash==='#components');if(here)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');a.toggleAttribute('data-section-active',!!parent);if(parent)a.dataset.sectionActive='true';});
  document.querySelectorAll('header nav a').forEach(a=>{
-  const active=a.classList.contains('brew') ? a.hash==='#agents'&&id==='agents' : (a.hash==='#principles'&&id==='principles')||(a.hash==='#foundations'&&area==='foundations')||(a.hash==='#design-system'&&area==='design-system')||(a.hash==='#resources'&&['resources','roadmap'].includes(id))||(a.hash==='#about'&&id==='about');
+  const active=a.classList.contains('brew') ? a.hash==='#agents'&&id==='agents' : (a.hash==='#principles'&&id==='principles')||(a.hash==='#foundations'&&area==='foundations')||(a.hash==='#design-system'&&area==='design-system')||(a.hash==='#resources'&&['resources','roadmap'].includes(id))||(a.hash==='#about'&&id==='about')||(a.hash==='#develop'&&id==='develop');
   if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
  });
  const title=current?.querySelector('.doc-title');

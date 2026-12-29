@@ -1,1 +1,45 @@
-# blui_website
+# Blui · Design system website (v54)
+
+Static website with local media, fonts, documentation, source viewer and React downloads. No website build step or API key is required.
+
+## Deploy on GitHub Pages
+
+1. Extract this archive. Keep its folder structure and upload the contents (not the ZIP itself) to the website repository root. Include `index.html`, `assets/`, `downloads/`, and `.nojekyll`.
+2. Preserve any existing `CNAME` file and domain configuration. Do not replace the website's configured custom domain with a placeholder.
+3. Commit the changes. In Settings → Pages, select the existing deployment branch and / (root) if needed.
+4. Open your deployed Pages URL after the build finishes. All asset and download paths are relative. Each supplied file is under GitHub's 25 MiB browser upload limit.
+
+## Local preview
+
+Run `python3 -m http.server 8000` from this folder, then open http://localhost:8000. No React build is needed to serve the documentation site.
+
+## React source distribution
+
+Develop includes a complete starter project and 16 individual bundles from a reviewed source snapshot. Each ZIP contains a React example, the implementation files, related CSS and package lock. Visitors can read and copy the source inside the website without a link to the working GitHub repository. The native HTML previews in the documentation are separate from the React implementation. The ZIPs are downloads, not an npm-published Blui package.
+
+To run a React download: install Node 22.12+ or a newer supported LTS version, extract the ZIP, open a terminal in its folder, run `npm ci` then `npm run dev`. Use `npm run typecheck` and `npm run build` before deploying. The sign-up example does not authenticate or send data.
+
+To update later: replace the individual bundle and its corresponding entry in `assets/component-source.js`, and update the documentation registry in `assets/blui.js`. Re-test the new bundle and the website. Keep source code, shared styles and token versions synchronized.
+
+## Validation
+
+- Clean dependency install, TypeScript and Vite production build: complete starter.
+- TypeScript and Vite build: each of the 16 individual bundles, using the same installed lockfile dependency tree.
+- npm audit: zero known vulnerabilities reported at validation time (including development dependencies).
+- Chromium: component routes, source modal file switching, ZIP download, new preview controls, dark mode, 390/768/1440px width checks.
+- No links to the working GitHub repository in published HTML, JS or component ZIPs.
+- The Content Security Policy restricts the static documentation to local resources; no network fetches, embedded third-party scripts, or server-side credentials. Keep any secrets out of the downloadable code.
+- Figma visual parity could not be independently verified; the documentation is based on the retrieved React source snapshot. Full WCAG conformance and security guarantees require application-specific testing.
+
+Blui's own redistribution/license terms need owner confirmation. Existing third-party font notices are included. User-provided brand artwork and video retain existing ownership.
+
+## v52
+Fixed Develop hero and command surfaces to inherit the active semantic theme, with explicit foreground bindings.
+
+## v53
+Aligned Develop layout, action controls, installation steps and FAQ with the documentation system.
+
+Calendar preview: fixed seven-column cell sizing and single-line day labels, with theme-aware selected/disabled states.
+
+## v54
+Calendar, Container and Stack illustrations now use semantic theme colors; related layout preview surfaces follow the active theme.
