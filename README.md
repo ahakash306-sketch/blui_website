@@ -1,4 +1,4 @@
-# Blui · Design system website (v54)
+# Blui · Design system website (v55)
 
 Static website with local media, fonts, documentation, source viewer and React downloads. No website build step or API key is required.
 
@@ -43,3 +43,10 @@ Calendar preview: fixed seven-column cell sizing and single-line day labels, wit
 
 ## v54
 Calendar, Container and Stack illustrations now use semantic theme colors; related layout preview surfaces follow the active theme.
+
+## v55
+- Agents page adopts Develop layout and responsive styles; searchable component references and copyable onboarding/CLI examples. Agent downloads remain gated pending integration.
+- Shared component catalogue sorted alphabetically across Design, Develop and Agents.
+
+### v55 revised local preview
+Roadmap now shares Developer/Agents styling and updated milestone statuses. A shared progressive enhancement adds themed custom menus to single native selects, preserving native values and change events. Existing external labels are retained; floating-label parity and browser/accessibility verification remain pending. No deployment or public agent downloads are enabled by this update.

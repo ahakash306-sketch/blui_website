@@ -1282,6 +1282,10 @@ function v51OpenSource(slug,trigger){
 $('v51Close').onclick=()=>v51Dialog.close();v51Dialog.addEventListener('close',()=>v51Trigger?.focus());
 $('v51Copy').onclick=()=>v51Copy($('v51SourceCode').textContent,$('v51Copy'));
 document.addEventListener('click',e=>{const b=e.target.closest('[data-source]');if(b){e.preventDefault();v51OpenSource(b.dataset.source,b)}});
+// v55: one alphabetical order for design, developer and agent catalogues.
+componentRegistry.sort((a,b)=>a.name.localeCompare(b.name,'en',{sensitivity:'base'}));
+const v55AgentQuery=$('v55AgentQuery');
+function v55RenderAgents(){const q=v55AgentQuery.value.trim().toLowerCase(), rows=componentRegistry.filter(x=>[x.name,x.slug,x.purpose].join(' ').toLowerCase().includes(q));$('v55AgentCount').textContent=rows.length+' component references';$('v55AgentList').innerHTML=rows.map(x=>'<article><div><h3>'+x.name+'</h3><p>'+x.purpose+'</p><small>CRD publication pending</small></div><div class="v55-agent-actions"><a class="v51-button v53-outline" href="#component/'+x.slug+'">Usage guide</a></div></article>').join('');}v55AgentQuery.addEventListener('input',v55RenderAgents);v55RenderAgents();
 $('v51DevelopList').innerHTML=componentRegistry.map(x=>'<article><div><h3>'+x.name+'</h3><p>'+x.purpose+'</p></div><div class="v51-actions"><a class="v51-button v53-outline" href="#component/'+x.slug+'">Usage guide</a><button class="v53-secondary" type="button" data-source="'+x.slug+'">View source</button><a class="v51-button v51-primary" download href="'+window.BLUI_SOURCE.components[x.slug].download+'">Download ZIP</a></div></article>').join('');
 document.querySelectorAll('[data-copy-command]').forEach(b=>b.onclick=()=>v51Copy(b.previousElementSibling.textContent,b));
 
@@ -1504,7 +1508,7 @@ function route(event){
  $('componentNav').hidden=!(entry||isComponentDirectory);$('patternNav').hidden=!(isPattern||id==='components');
  const current=(directory||isComponentDirectory||entry||isPattern||['principles','design-system','resources','semantics','components','agents','screens','about','roadmap','develop'].includes(id)||i>=0)?document.getElementById(directory?'foundation-directory':isComponentDirectory?'component-directory':entry?'primitives':isPattern?'pattern-reference':i>=0?'foundations':id):null;
  document.body.classList.toggle('detail-mode',!!current);
- document.body.classList.toggle('directory-mode',directory||isComponentDirectory||['principles','design-system','resources','about','develop'].includes(id));
+ document.body.classList.toggle('directory-mode',directory||isComponentDirectory||['principles','design-system','resources','about','develop','agents'].includes(id));
  document.body.classList.toggle('catalog-mode',!current);
  homeFilmController.onRoute();
  document.querySelectorAll('.docbody>section').forEach(x=>x.classList.toggle('current',x===current));
