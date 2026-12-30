@@ -21,8 +21,15 @@ function tokenRender(){
 }
 $('heroRole').onchange=tokenRender;$('heroTheme').onclick=()=>$('theme').click();$('mapLight').onclick=()=>{if(dark())$('theme').click()};$('mapDark').onclick=()=>{if(!dark())$('theme').click()};tokenRender();
 const nav=document.querySelector('nav')
-$('menu').onclick=()=>$('menu').setAttribute('aria-expanded',nav.classList.toggle('open'))
-nav.onclick=()=>{nav.classList.remove('open');$('menu').setAttribute('aria-expanded',false)}
+const menuButton=$('menu');nav.id='mainNavigation';menuButton.setAttribute('aria-controls',nav.id);
+function setMobileNav(open,restore=false){nav.classList.toggle('open',open);menuButton.setAttribute('aria-expanded',String(open));menuButton.setAttribute('aria-label',open?'Close navigation':'Open navigation');menuButton.innerHTML=ic(open?'X':'Menu');if(restore)menuButton.focus();}
+menuButton.onclick=()=>setMobileNav(!nav.classList.contains('open'));
+nav.addEventListener('click',e=>{if(e.target.closest('a'))setMobileNav(false)});
+document.addEventListener('pointerdown',e=>{if(nav.classList.contains('open')&&!nav.contains(e.target)&&!menuButton.contains(e.target))setMobileNav(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){e.preventDefault();setMobileNav(false,true)}});
+window.addEventListener('hashchange',()=>setMobileNav(false));
+matchMedia('(max-width:1023px)').addEventListener('change',()=>setMobileNav(false));
+setMobileNav(false);
 let fi=0,ci=0
 const ids=['color', 'typography', 'layout', 'elevation', 'iconography', 'motion', 'shapes', 'spacing'],f=['Color', 'Typography', 'Layout', 'Elevation', 'Iconography', 'Motion', 'Shapes', 'Spacing and sizing'],c=['Button','Input','Select','Choice Controls'],devices=['Desktop','Laptop','Tablet','Mobile']
 function tabs(id,names,ico,i,fn){$(id).innerHTML=names.map((n,j)=>'<button aria-pressed="'+(i===j)+'">'+ic(ico[j])+n+'</button>').join('');[...$(id).children].forEach((b,j)=>b.onclick=()=>{fn(j);$(id).children[j].focus({preventScroll:true})})}
@@ -1265,9 +1272,12 @@ d42OpenComponent=function(entry){
  $('code').textContent=item.example;$('copyCode').onclick=()=>v51Copy(item.example,$('copyCode'));
  $('v51CodeActions').innerHTML='<button type="button" data-source="'+entry.slug+'">View source files</button><a class="v51-button v51-primary" download href="'+item.download+'">Download component ZIP</a>';
 };
+const v51CopyTimers=new WeakMap();
 async function v51Copy(value,button){
- try{await navigator.clipboard.writeText(value)}catch{const t=document.createElement('textarea');t.value=value;t.style.cssText='position:fixed;opacity:0';(document.querySelector('dialog[open]')||document.body).append(t);t.select();let ok=document.execCommand('copy');t.remove();if(!ok){button.textContent='Select and copy manually';return}}
- const orig=button.textContent;button.textContent='Copied';setTimeout(()=>button.textContent=orig,1500);
+ let ok=false;try{await navigator.clipboard.writeText(value);ok=true}catch{const t=document.createElement('textarea');t.value=value;t.style.cssText='position:fixed;left:0;top:0;opacity:0';(document.querySelector('dialog[open]')||document.body).append(t);try{t.select();ok=document.execCommand('copy')}catch{}finally{t.remove();button.focus({preventScroll:true})}}
+ if(!ok){tell('Copy unavailable. Select the text and copy manually.');return}
+ if(!button.dataset.copyOriginal)button.dataset.copyOriginal=button.textContent;
+ clearTimeout(v51CopyTimers.get(button));button.textContent='Copied';tell('Copied to clipboard');v51CopyTimers.set(button,setTimeout(()=>{button.textContent=button.dataset.copyOriginal},1500));
 }
 const v51Dialog=$('v51SourceDialog');let v51Trigger, v51Current='';
 function v51OpenSource(slug,trigger){

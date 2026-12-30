@@ -50,3 +50,8 @@ Calendar, Container and Stack illustrations now use semantic theme colors; relat
 
 ### v55 revised local preview
 Roadmap now shares Developer/Agents styling and updated milestone statuses. A shared progressive enhancement adds themed custom menus to single native selects, preserving native values and change events. Existing external labels are retained; floating-label parity and browser/accessibility verification remain pending. No deployment or public agent downloads are enabled by this update.
+
+## v55 maintenance
+- Shared command layout uses container-based wrapping; Compose prompt gets full row. Copy feedback preserves original label and handles repeated clicks and clipboard failure.
+- Mobile navigation uses full-width touch rows, active state, compact search, Escape/outside dismissal and breakpoint reset.
+- Node syntax checked; Chromium navigation blocked by environment policy, so visual and clipboard verification pending.
