@@ -1,0 +1,208 @@
+{
+  "baseUrl": "https://blui.itssky.co.in",
+  "components": [
+    {
+      "componentVersion": "0.1.0",
+      "fileIds": [],
+      "id": "accordion",
+      "installable": false,
+      "kind": "control",
+      "name": "Accordion",
+      "status": "unavailable",
+      "summary": "Reveal or hide supporting content."
+    },
+    {
+      "componentVersion": "0.1.0",
+      "fileIds": [],
+      "id": "accordion-group",
+      "installable": false,
+      "kind": "composite",
+      "name": "Accordion Group",
+      "status": "unavailable",
+      "summary": "Organize related expandable content."
+    },
+    {
+      "componentVersion": "0.1.0",
+      "fileIds": [],
+      "id": "alert",
+      "installable": false,
+      "kind": "feedback",
+      "name": "Alert",
+      "status": "unavailable",
+      "summary": "Communicate inline status or feedback."
+    },
+    {
+      "componentVersion": "0.1.0",
+      "fileIds": [],
+      "id": "alert-dialog",
+      "installable": false,
+      "kind": "overlay",
+      "name": "Alert Dialog",
+      "status": "unavailable",
+      "summary": "Request explicit confirmation of a destructive action."
+    },
+    {
+      "componentVersion": "0.1.0",
+      "fileIds": [],
+      "id": "avatar",
+      "installable": false,
+      "kind": "display",
+      "name": "Avatar",
+      "status": "unavailable",
+      "summary": "Identify a person visually."
+    },
+    {
+      "componentVersion": "0.1.0",
+      "fileIds": [],
+      "id": "button",
+      "installable": false,
+      "kind": "control",
+      "name": "Button",
+      "status": "unavailable",
+      "summary": "Trigger a deliberate user action, including explicitly requested form submission."
+    },
+    {
+      "componentVersion": "0.1.0",
+      "fileIds": [],
+      "id": "calendar",
+      "installable": false,
+      "kind": "control",
+      "name": "Calendar",
+      "status": "unavailable",
+      "summary": "Select a single date and optionally a time."
+    },
+    {
+      "componentVersion": "0.1.0",
+      "fileIds": [],
+      "id": "checkbox",
+      "installable": false,
+      "kind": "control",
+      "name": "Checkbox",
+      "status": "unavailable",
+      "summary": "Toggle an independent choice or represent partial selection."
+    },
+    {
+      "componentVersion": "0.1.0",
+      "fileIds": [],
+      "id": "checkbox-group",
+      "installable": false,
+      "kind": "composite",
+      "name": "CheckboxGroup",
+      "status": "unavailable",
+      "summary": "Select multiple independent options."
+    },
+    {
+      "componentVersion": "0.1.0",
+      "fileIds": [],
+      "id": "container",
+      "installable": false,
+      "kind": "layout",
+      "name": "Container",
+      "status": "unavailable",
+      "summary": "Constrain and center page or reading content."
+    },
+    {
+      "componentVersion": "0.1.0",
+      "fileIds": [],
+      "id": "input",
+      "installable": false,
+      "kind": "control",
+      "name": "Text Field",
+      "status": "unavailable",
+      "summary": "Collect an editable string with BLUI field-specific label behavior and optional contextual feedback."
+    },
+    {
+      "componentVersion": "0.1.0",
+      "fileIds": [],
+      "id": "radio-group",
+      "installable": false,
+      "kind": "composite",
+      "name": "RadioGroup",
+      "status": "unavailable",
+      "summary": "Choose exactly one option from a group."
+    },
+    {
+      "componentVersion": "0.1.0",
+      "fileIds": [],
+      "id": "select",
+      "installable": false,
+      "kind": "control",
+      "name": "Select",
+      "status": "unavailable",
+      "summary": "Choose one option from a defined local list with a value-bearing field trigger."
+    },
+    {
+      "componentVersion": "0.1.0",
+      "fileIds": [],
+      "id": "signup",
+      "installable": false,
+      "kind": "pattern",
+      "name": "Signup",
+      "status": "unavailable",
+      "summary": "Demonstrate a composed sign-up form with validation and recovery."
+    },
+    {
+      "componentVersion": "0.1.0",
+      "fileIds": [],
+      "id": "stack",
+      "installable": false,
+      "kind": "layout",
+      "name": "Stack",
+      "status": "unavailable",
+      "summary": "Arrange content with semantic spacing."
+    },
+    {
+      "componentVersion": "0.1.0",
+      "fileIds": [],
+      "id": "switch",
+      "installable": false,
+      "kind": "control",
+      "name": "Switch",
+      "status": "unavailable",
+      "summary": "Toggle an immediate binary setting."
+    }
+  ],
+  "files": {
+    "components.md": {
+      "href": "/registry/v0.1.0/components.md",
+      "kind": "index",
+      "mediaType": "text/markdown",
+      "sha256": "ada5cae9eaf1f7aec075d7cd644c3d627fc583305863515e971eedb33b365937",
+      "size": 1442,
+      "target": "components.md"
+    },
+    "llms.txt": {
+      "href": "/registry/v0.1.0/llms.txt",
+      "kind": "index",
+      "mediaType": "text/plain",
+      "sha256": "57421bd3157d32430016bd66d2ee442fd0fd0879b7681ea16a2d5be4ebf2c2c3",
+      "size": 297,
+      "target": "llms.txt"
+    },
+    "schemas/component.crd.schema.json": {
+      "href": "/registry/v0.1.0/schemas/component.crd.schema.json",
+      "kind": "schema",
+      "mediaType": "application/json",
+      "sha256": "7296fe4ea8e8b3a226dc382bd361b63fe9488a016e8a4b254b558cbf92a9ecec",
+      "size": 21914,
+      "target": "schemas/component.crd.schema.json"
+    },
+    "schemas/manifest.schema.json": {
+      "href": "/registry/v0.1.0/schemas/manifest.schema.json",
+      "kind": "schema",
+      "mediaType": "application/json",
+      "sha256": "0b197d78650b380ca0e22f9a772f448f9252afe84f769eac704c5edfa9924295",
+      "size": 3009,
+      "target": "schemas/manifest.schema.json"
+    }
+  },
+  "releaseStatus": "discovery-preview",
+  "releaseVersion": "0.1.0",
+  "resources": {
+    "componentIndex": "/registry/v0.1.0/components.md",
+    "crdSchema": "/registry/v0.1.0/schemas/component.crd.schema.json",
+    "llms": "/registry/v0.1.0/llms.txt",
+    "manifestSchema": "/registry/v0.1.0/schemas/manifest.schema.json"
+  },
+  "schemaVersion": "0.1.0"
+}

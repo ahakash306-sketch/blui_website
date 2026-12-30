@@ -2826,3 +2826,12 @@ select.v55-native-select{position:absolute!important;width:1px!important;height:
  header nav.open a.brew span{position:static;display:inline-flex;opacity:1;visibility:visible;transform:none;font-size:12px;color:var(--mut);background:var(--soft);padding:4px 8px;border-radius:6px}
  header #menu[aria-expanded=true]{background:var(--blui-surface-selected);color:var(--blue)}
 }
+
+#agents .agent-doc-links { display: flex; flex-wrap: wrap; gap: 12px; }
+#agents .agent-doc-links a { max-width: 100%; min-height: 44px; white-space: normal; overflow-wrap: anywhere; }
+#agents .v51-command code { overflow-wrap: anywhere; white-space: normal; min-width: 0; }
+
+.detail-mode #about .blui-scale { padding-top: 0; margin-top: 0; border-top: 0; }
+.detail-mode #about .resource-intro { margin-top: var(--doc-section); }
+
+html:has(#about.current) { overflow-anchor: none; }
