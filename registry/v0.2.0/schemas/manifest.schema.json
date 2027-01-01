@@ -1,0 +1,144 @@
+{
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": "0.1.0"
+    },
+    "releaseVersion": {
+      "const": "0.2.0"
+    },
+    "baseUrl": {
+      "const": "https://blui.itssky.co.in"
+    },
+    "releaseStatus": {
+      "const": "discovery-preview"
+    },
+    "resources": {
+      "type": "object",
+      "properties": {
+        "manifestSchema": {
+          "type": "string"
+        },
+        "crdSchema": {
+          "type": "string"
+        },
+        "componentIndex": {
+          "type": "string"
+        },
+        "llms": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "manifestSchema",
+        "crdSchema",
+        "componentIndex",
+        "llms"
+      ],
+      "additionalProperties": false
+    },
+    "components": {
+      "type": "array",
+      "minItems": 20,
+      "maxItems": 20,
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z-]*$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kind": {
+            "type": "string"
+          },
+          "status": {
+            "const": "unavailable"
+          },
+          "componentVersion": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "string",
+            "minLength": 1
+          },
+          "installable": {
+            "const": false
+          },
+          "fileIds": {
+            "type": "array",
+            "maxItems": 0
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "kind",
+          "status",
+          "componentVersion",
+          "summary",
+          "installable",
+          "fileIds"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "files": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "href": {
+            "type": "string",
+            "pattern": "^/registry/v0\\.2\\.0/"
+          },
+          "target": {
+            "type": "string"
+          },
+          "size": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "mediaType": {
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "schema",
+              "index"
+            ]
+          }
+        },
+        "required": [
+          "href",
+          "target",
+          "size",
+          "sha256",
+          "mediaType",
+          "kind"
+        ],
+        "additionalProperties": false
+      },
+      "minProperties": 4,
+      "maxProperties": 4
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "releaseVersion",
+    "baseUrl",
+    "releaseStatus",
+    "resources",
+    "components",
+    "files"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

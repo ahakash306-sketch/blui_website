@@ -1,0 +1,308 @@
+{
+  "baseUrl": "https://blui.itssky.co.in",
+  "components": [
+    {
+      "componentVersion": "0.1.0",
+      "fileIds": [],
+      "id": "accordion",
+      "installable": false,
+      "kind": "control",
+      "name": "Accordion",
+      "status": "unavailable",
+      "summary": "Reveal or hide supporting content."
+    },
+    {
+      "componentVersion": "0.1.0",
+      "fileIds": [],
+      "id": "accordion-group",
+      "installable": false,
+      "kind": "composite",
+      "name": "Accordion Group",
+      "status": "unavailable",
+      "summary": "Organize related expandable content."
+    },
+    {
+      "componentVersion": "0.1.0",
+      "fileIds": [],
+      "id": "alert",
+      "installable": false,
+      "kind": "feedback",
+      "name": "Alert",
+      "status": "unavailable",
+      "summary": "Communicate inline status or feedback."
+    },
+    {
+      "componentVersion": "0.1.0",
+      "fileIds": [],
+      "id": "alert-dialog",
+      "installable": false,
+      "kind": "overlay",
+      "name": "Alert Dialog",
+      "status": "unavailable",
+      "summary": "Request explicit confirmation of a destructive action."
+    },
+    {
+      "componentVersion": "0.1.0",
+      "fileIds": [],
+      "id": "avatar",
+      "installable": false,
+      "kind": "display",
+      "name": "Avatar",
+      "status": "unavailable",
+      "summary": "Identify a person visually."
+    },
+    {
+      "componentVersion": "0.1.0",
+      "fileIds": [],
+      "id": "box",
+      "installable": false,
+      "kind": "layout",
+      "name": "Box",
+      "status": "unavailable",
+      "summary": "Group content with an optional padded surface."
+    },
+    {
+      "componentVersion": "0.1.0",
+      "fileIds": [],
+      "id": "button",
+      "installable": false,
+      "kind": "control",
+      "name": "Button",
+      "status": "unavailable",
+      "summary": "Trigger a deliberate user action, including explicitly requested form submission."
+    },
+    {
+      "componentVersion": "0.1.0",
+      "fileIds": [],
+      "id": "calendar",
+      "installable": false,
+      "kind": "control",
+      "name": "Calendar",
+      "status": "unavailable",
+      "summary": "Select a single date and optionally a time."
+    },
+    {
+      "componentVersion": "0.1.0",
+      "fileIds": [],
+      "id": "checkbox",
+      "installable": false,
+      "kind": "control",
+      "name": "Checkbox",
+      "status": "unavailable",
+      "summary": "Toggle an independent choice or represent partial selection."
+    },
+    {
+      "componentVersion": "0.1.0",
+      "fileIds": [],
+      "id": "checkbox-group",
+      "installable": false,
+      "kind": "composite",
+      "name": "CheckboxGroup",
+      "status": "unavailable",
+      "summary": "Select multiple independent options."
+    },
+    {
+      "componentVersion": "0.1.0",
+      "fileIds": [],
+      "id": "container",
+      "installable": false,
+      "kind": "layout",
+      "name": "Container",
+      "status": "unavailable",
+      "summary": "Constrain and center page or reading content."
+    },
+    {
+      "componentVersion": "0.1.0",
+      "fileIds": [],
+      "id": "divider",
+      "installable": false,
+      "kind": "layout",
+      "name": "Divider",
+      "status": "unavailable",
+      "summary": "Separate content groups with a theme-aware rule."
+    },
+    {
+      "componentVersion": "0.1.0",
+      "fileIds": [],
+      "id": "flex",
+      "installable": false,
+      "kind": "layout",
+      "name": "Flex",
+      "status": "unavailable",
+      "summary": "Arrange children along one axis with semantic gaps."
+    },
+    {
+      "componentVersion": "0.1.0",
+      "fileIds": [],
+      "id": "grid",
+      "installable": false,
+      "kind": "layout",
+      "name": "Grid",
+      "status": "unavailable",
+      "summary": "Align Grid Items on responsive columns."
+    },
+    {
+      "componentVersion": "0.1.0",
+      "fileIds": [],
+      "id": "grid-item",
+      "installable": false,
+      "kind": "layout",
+      "name": "Grid Item",
+      "status": "unavailable",
+      "summary": "Span half or all of a responsive Grid row."
+    },
+    {
+      "componentVersion": "0.1.0",
+      "fileIds": [],
+      "id": "input",
+      "installable": false,
+      "kind": "control",
+      "name": "Text Field",
+      "status": "unavailable",
+      "summary": "Collect an editable string with BLUI field-specific label behavior and optional contextual feedback."
+    },
+    {
+      "componentVersion": "0.1.0",
+      "fileIds": [],
+      "id": "panel-group",
+      "installable": false,
+      "kind": "layout",
+      "name": "Panel Group",
+      "status": "unavailable",
+      "summary": "Divide a workspace between two resizable panels."
+    },
+    {
+      "componentVersion": "0.1.0",
+      "fileIds": [],
+      "id": "radio-group",
+      "installable": false,
+      "kind": "composite",
+      "name": "RadioGroup",
+      "status": "unavailable",
+      "summary": "Choose exactly one option from a group."
+    },
+    {
+      "componentVersion": "0.1.0",
+      "fileIds": [],
+      "id": "resizable-panel",
+      "installable": false,
+      "kind": "layout",
+      "name": "Resizable Panel",
+      "status": "unavailable",
+      "summary": "Keep panel content accessible while the available space changes."
+    },
+    {
+      "componentVersion": "0.1.0",
+      "fileIds": [],
+      "id": "resize-handle",
+      "installable": false,
+      "kind": "layout",
+      "name": "Resize Handle",
+      "status": "unavailable",
+      "summary": "Adjust the space allocated to the first panel."
+    },
+    {
+      "componentVersion": "0.1.0",
+      "fileIds": [],
+      "id": "scroll-area",
+      "installable": false,
+      "kind": "layout",
+      "name": "Scroll Area",
+      "status": "unavailable",
+      "summary": "Keep overflowing content accessible within a named region."
+    },
+    {
+      "componentVersion": "0.1.0",
+      "fileIds": [],
+      "id": "select",
+      "installable": false,
+      "kind": "control",
+      "name": "Select",
+      "status": "unavailable",
+      "summary": "Choose one option from a defined local list with a value-bearing field trigger."
+    },
+    {
+      "componentVersion": "0.1.0",
+      "fileIds": [],
+      "id": "signup",
+      "installable": false,
+      "kind": "pattern",
+      "name": "Signup",
+      "status": "unavailable",
+      "summary": "Demonstrate a composed sign-up form with validation and recovery."
+    },
+    {
+      "componentVersion": "0.1.0",
+      "fileIds": [],
+      "id": "spacer",
+      "installable": false,
+      "kind": "layout",
+      "name": "Spacer",
+      "status": "unavailable",
+      "summary": "Add a single token-sized gap along one axis."
+    },
+    {
+      "componentVersion": "0.1.0",
+      "fileIds": [],
+      "id": "stack",
+      "installable": false,
+      "kind": "layout",
+      "name": "Stack",
+      "status": "unavailable",
+      "summary": "Arrange content with semantic spacing."
+    },
+    {
+      "componentVersion": "0.1.0",
+      "fileIds": [],
+      "id": "switch",
+      "installable": false,
+      "kind": "control",
+      "name": "Switch",
+      "status": "unavailable",
+      "summary": "Toggle an immediate binary setting."
+    }
+  ],
+  "files": {
+    "components.md": {
+      "href": "/registry/v0.5.0/components.md",
+      "kind": "index",
+      "mediaType": "text/markdown",
+      "sha256": "c0badce452f592bf23084443913d16ebd3e234169e4c4c84260e21f071583c62",
+      "size": 2234,
+      "target": "components.md"
+    },
+    "llms.txt": {
+      "href": "/registry/v0.5.0/llms.txt",
+      "kind": "index",
+      "mediaType": "text/plain",
+      "sha256": "edc2f21fd79aa3ae87d41eee548765be8ba427d8d32f560d4b30833c86a402ba",
+      "size": 297,
+      "target": "llms.txt"
+    },
+    "schemas/component.crd.schema.json": {
+      "href": "/registry/v0.5.0/schemas/component.crd.schema.json",
+      "kind": "schema",
+      "mediaType": "application/json",
+      "sha256": "7296fe4ea8e8b3a226dc382bd361b63fe9488a016e8a4b254b558cbf92a9ecec",
+      "size": 21914,
+      "target": "schemas/component.crd.schema.json"
+    },
+    "schemas/manifest.schema.json": {
+      "href": "/registry/v0.5.0/schemas/manifest.schema.json",
+      "kind": "schema",
+      "mediaType": "application/json",
+      "sha256": "3c2b6c7d7ba9953a098d1c98ecfec1ed6b236868702831a8925ae37485d6e288",
+      "size": 3009,
+      "target": "schemas/manifest.schema.json"
+    }
+  },
+  "releaseStatus": "discovery-preview",
+  "releaseVersion": "0.5.0",
+  "resources": {
+    "componentIndex": "/registry/v0.5.0/components.md",
+    "crdSchema": "/registry/v0.5.0/schemas/component.crd.schema.json",
+    "llms": "/registry/v0.5.0/llms.txt",
+    "manifestSchema": "/registry/v0.5.0/schemas/manifest.schema.json"
+  },
+  "schemaVersion": "0.1.0"
+}

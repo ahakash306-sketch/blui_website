@@ -9,7 +9,8 @@
       "kind": "control",
       "name": "Accordion",
       "status": "unavailable",
-      "summary": "Reveal or hide supporting content."
+      "summary": "Reveal or hide supporting content.",
+      "figmaReference": "https://www.figma.com/design/nfEqaKrjLB3syeCK0CJQE6/Blui.?node-id=99-15"
     },
     {
       "componentVersion": "0.1.0",
@@ -19,7 +20,8 @@
       "kind": "composite",
       "name": "Accordion Group",
       "status": "unavailable",
-      "summary": "Organize related expandable content."
+      "summary": "Organize related expandable content.",
+      "figmaReference": "https://www.figma.com/design/nfEqaKrjLB3syeCK0CJQE6/Blui.?node-id=99-15"
     },
     {
       "componentVersion": "0.1.0",
@@ -29,7 +31,8 @@
       "kind": "feedback",
       "name": "Alert",
       "status": "unavailable",
-      "summary": "Communicate inline status or feedback."
+      "summary": "Communicate inline status or feedback.",
+      "figmaReference": "https://www.figma.com/design/nfEqaKrjLB3syeCK0CJQE6/Blui.?node-id=99-49"
     },
     {
       "componentVersion": "0.1.0",
@@ -39,7 +42,8 @@
       "kind": "overlay",
       "name": "Alert Dialog",
       "status": "unavailable",
-      "summary": "Request explicit confirmation of a destructive action."
+      "summary": "Request explicit confirmation of a destructive action.",
+      "figmaReference": "https://www.figma.com/design/nfEqaKrjLB3syeCK0CJQE6/Blui.?node-id=99-49"
     },
     {
       "componentVersion": "0.1.0",
@@ -49,7 +53,19 @@
       "kind": "display",
       "name": "Avatar",
       "status": "unavailable",
-      "summary": "Identify a person visually."
+      "summary": "Identify a person visually.",
+      "figmaReference": "https://www.figma.com/design/nfEqaKrjLB3syeCK0CJQE6/Blui.?node-id=99-106"
+    },
+    {
+      "componentVersion": "0.1.0",
+      "fileIds": [],
+      "id": "box",
+      "installable": false,
+      "kind": "layout",
+      "name": "Box",
+      "status": "unavailable",
+      "summary": "Group content with an optional padded surface.",
+      "figmaReference": "https://www.figma.com/design/nfEqaKrjLB3syeCK0CJQE6/Blui.?node-id=166-2"
     },
     {
       "componentVersion": "0.1.0",
@@ -59,7 +75,8 @@
       "kind": "control",
       "name": "Button",
       "status": "unavailable",
-      "summary": "Trigger a deliberate user action, including explicitly requested form submission."
+      "summary": "Trigger a deliberate user action, including explicitly requested form submission.",
+      "figmaReference": "https://www.figma.com/design/nfEqaKrjLB3syeCK0CJQE6/Blui.?node-id=37-139"
     },
     {
       "componentVersion": "0.1.0",
@@ -69,7 +86,8 @@
       "kind": "control",
       "name": "Calendar",
       "status": "unavailable",
-      "summary": "Select a single date and optionally a time."
+      "summary": "Select a single date and optionally a time.",
+      "figmaReference": "https://www.figma.com/design/nfEqaKrjLB3syeCK0CJQE6/Blui.?node-id=113-15"
     },
     {
       "componentVersion": "0.1.0",
@@ -79,7 +97,8 @@
       "kind": "control",
       "name": "Checkbox",
       "status": "unavailable",
-      "summary": "Toggle an independent choice or represent partial selection."
+      "summary": "Toggle an independent choice or represent partial selection.",
+      "figmaReference": "https://www.figma.com/design/nfEqaKrjLB3syeCK0CJQE6/Blui.?node-id=66-2"
     },
     {
       "componentVersion": "0.1.0",
@@ -89,7 +108,8 @@
       "kind": "composite",
       "name": "CheckboxGroup",
       "status": "unavailable",
-      "summary": "Select multiple independent options."
+      "summary": "Select multiple independent options.",
+      "figmaReference": "https://www.figma.com/design/nfEqaKrjLB3syeCK0CJQE6/Blui.?node-id=66-2"
     },
     {
       "componentVersion": "0.1.0",
@@ -99,7 +119,52 @@
       "kind": "layout",
       "name": "Container",
       "status": "unavailable",
-      "summary": "Constrain and center page or reading content."
+      "summary": "Constrain and center page or reading content.",
+      "figmaReference": "https://www.figma.com/design/nfEqaKrjLB3syeCK0CJQE6/Blui.?node-id=145-15"
+    },
+    {
+      "componentVersion": "0.1.0",
+      "fileIds": [],
+      "id": "divider",
+      "installable": false,
+      "kind": "layout",
+      "name": "Divider",
+      "status": "unavailable",
+      "summary": "Separate content groups with a theme-aware rule.",
+      "figmaReference": "https://www.figma.com/design/nfEqaKrjLB3syeCK0CJQE6/Blui.?node-id=169-2"
+    },
+    {
+      "componentVersion": "0.1.0",
+      "fileIds": [],
+      "id": "flex",
+      "installable": false,
+      "kind": "layout",
+      "name": "Flex",
+      "status": "unavailable",
+      "summary": "Arrange children along one axis with semantic gaps.",
+      "figmaReference": "https://www.figma.com/design/nfEqaKrjLB3syeCK0CJQE6/Blui.?node-id=166-2"
+    },
+    {
+      "componentVersion": "0.1.0",
+      "fileIds": [],
+      "id": "grid",
+      "installable": false,
+      "kind": "layout",
+      "name": "Grid",
+      "status": "unavailable",
+      "summary": "Align Grid Items on responsive columns.",
+      "figmaReference": "https://www.figma.com/design/nfEqaKrjLB3syeCK0CJQE6/Blui.?node-id=166-2"
+    },
+    {
+      "componentVersion": "0.1.0",
+      "fileIds": [],
+      "id": "grid-item",
+      "installable": false,
+      "kind": "layout",
+      "name": "Grid Item",
+      "status": "unavailable",
+      "summary": "Span half or all of a responsive Grid row.",
+      "figmaReference": "https://www.figma.com/design/nfEqaKrjLB3syeCK0CJQE6/Blui.?node-id=166-2"
     },
     {
       "componentVersion": "0.1.0",
@@ -109,7 +174,19 @@
       "kind": "control",
       "name": "Text Field",
       "status": "unavailable",
-      "summary": "Collect an editable string with BLUI field-specific label behavior and optional contextual feedback."
+      "summary": "Collect an editable string with BLUI field-specific label behavior and optional contextual feedback.",
+      "figmaReference": "https://www.figma.com/design/nfEqaKrjLB3syeCK0CJQE6/Blui.?node-id=42-960"
+    },
+    {
+      "componentVersion": "0.1.0",
+      "fileIds": [],
+      "id": "panel-group",
+      "installable": false,
+      "kind": "layout",
+      "name": "Panel Group",
+      "status": "unavailable",
+      "summary": "Divide a workspace between two resizable panels.",
+      "figmaReference": "https://www.figma.com/design/nfEqaKrjLB3syeCK0CJQE6/Blui.?node-id=185-2"
     },
     {
       "componentVersion": "0.1.0",
@@ -119,7 +196,41 @@
       "kind": "composite",
       "name": "RadioGroup",
       "status": "unavailable",
-      "summary": "Choose exactly one option from a group."
+      "summary": "Choose exactly one option from a group.",
+      "figmaReference": "https://www.figma.com/design/nfEqaKrjLB3syeCK0CJQE6/Blui.?node-id=66-2"
+    },
+    {
+      "componentVersion": "0.1.0",
+      "fileIds": [],
+      "id": "resizable-panel",
+      "installable": false,
+      "kind": "layout",
+      "name": "Resizable Panel",
+      "status": "unavailable",
+      "summary": "Keep panel content accessible while the available space changes.",
+      "figmaReference": "https://www.figma.com/design/nfEqaKrjLB3syeCK0CJQE6/Blui.?node-id=185-2"
+    },
+    {
+      "componentVersion": "0.1.0",
+      "fileIds": [],
+      "id": "resize-handle",
+      "installable": false,
+      "kind": "layout",
+      "name": "Resize Handle",
+      "status": "unavailable",
+      "summary": "Adjust the space allocated to the first panel.",
+      "figmaReference": "https://www.figma.com/design/nfEqaKrjLB3syeCK0CJQE6/Blui.?node-id=185-2"
+    },
+    {
+      "componentVersion": "0.1.0",
+      "fileIds": [],
+      "id": "scroll-area",
+      "installable": false,
+      "kind": "layout",
+      "name": "Scroll Area",
+      "status": "unavailable",
+      "summary": "Keep overflowing content accessible within a named region.",
+      "figmaReference": "https://www.figma.com/design/nfEqaKrjLB3syeCK0CJQE6/Blui.?node-id=176-2"
     },
     {
       "componentVersion": "0.1.0",
@@ -129,7 +240,8 @@
       "kind": "control",
       "name": "Select",
       "status": "unavailable",
-      "summary": "Choose one option from a defined local list with a value-bearing field trigger."
+      "summary": "Choose one option from a defined local list with a value-bearing field trigger.",
+      "figmaReference": "https://www.figma.com/design/nfEqaKrjLB3syeCK0CJQE6/Blui.?node-id=61-436"
     },
     {
       "componentVersion": "0.1.0",
@@ -139,7 +251,19 @@
       "kind": "pattern",
       "name": "Signup",
       "status": "unavailable",
-      "summary": "Demonstrate a composed sign-up form with validation and recovery."
+      "summary": "Demonstrate a composed sign-up form with validation and recovery.",
+      "figmaReference": "https://www.figma.com/design/nfEqaKrjLB3syeCK0CJQE6/Blui.?node-id=82-38"
+    },
+    {
+      "componentVersion": "0.1.0",
+      "fileIds": [],
+      "id": "spacer",
+      "installable": false,
+      "kind": "layout",
+      "name": "Spacer",
+      "status": "unavailable",
+      "summary": "Add a single token-sized gap along one axis.",
+      "figmaReference": "https://www.figma.com/design/nfEqaKrjLB3syeCK0CJQE6/Blui.?node-id=169-2"
     },
     {
       "componentVersion": "0.1.0",
@@ -149,7 +273,8 @@
       "kind": "layout",
       "name": "Stack",
       "status": "unavailable",
-      "summary": "Arrange content with semantic spacing."
+      "summary": "Arrange content with semantic spacing.",
+      "figmaReference": "https://www.figma.com/design/nfEqaKrjLB3syeCK0CJQE6/Blui.?node-id=145-15"
     },
     {
       "componentVersion": "0.1.0",
@@ -159,28 +284,29 @@
       "kind": "control",
       "name": "Switch",
       "status": "unavailable",
-      "summary": "Toggle an immediate binary setting."
+      "summary": "Toggle an immediate binary setting.",
+      "figmaReference": "https://www.figma.com/design/nfEqaKrjLB3syeCK0CJQE6/Blui.?node-id=66-2"
     }
   ],
   "files": {
     "components.md": {
-      "href": "/registry/v0.1.0/components.md",
+      "href": "/registry/v0.5.0/components.md",
       "kind": "index",
       "mediaType": "text/markdown",
-      "sha256": "ada5cae9eaf1f7aec075d7cd644c3d627fc583305863515e971eedb33b365937",
-      "size": 1442,
+      "sha256": "c0badce452f592bf23084443913d16ebd3e234169e4c4c84260e21f071583c62",
+      "size": 2234,
       "target": "components.md"
     },
     "llms.txt": {
-      "href": "/registry/v0.1.0/llms.txt",
+      "href": "/registry/v0.5.0/llms.txt",
       "kind": "index",
       "mediaType": "text/plain",
-      "sha256": "57421bd3157d32430016bd66d2ee442fd0fd0879b7681ea16a2d5be4ebf2c2c3",
+      "sha256": "edc2f21fd79aa3ae87d41eee548765be8ba427d8d32f560d4b30833c86a402ba",
       "size": 297,
       "target": "llms.txt"
     },
     "schemas/component.crd.schema.json": {
-      "href": "/registry/v0.1.0/schemas/component.crd.schema.json",
+      "href": "/registry/v0.5.0/schemas/component.crd.schema.json",
       "kind": "schema",
       "mediaType": "application/json",
       "sha256": "7296fe4ea8e8b3a226dc382bd361b63fe9488a016e8a4b254b558cbf92a9ecec",
@@ -188,21 +314,21 @@
       "target": "schemas/component.crd.schema.json"
     },
     "schemas/manifest.schema.json": {
-      "href": "/registry/v0.1.0/schemas/manifest.schema.json",
+      "href": "/registry/v0.5.0/schemas/manifest.schema.json",
       "kind": "schema",
       "mediaType": "application/json",
-      "sha256": "0b197d78650b380ca0e22f9a772f448f9252afe84f769eac704c5edfa9924295",
+      "sha256": "3c2b6c7d7ba9953a098d1c98ecfec1ed6b236868702831a8925ae37485d6e288",
       "size": 3009,
       "target": "schemas/manifest.schema.json"
     }
   },
   "releaseStatus": "discovery-preview",
-  "releaseVersion": "0.1.0",
+  "releaseVersion": "0.5.0",
   "resources": {
-    "componentIndex": "/registry/v0.1.0/components.md",
-    "crdSchema": "/registry/v0.1.0/schemas/component.crd.schema.json",
-    "llms": "/registry/v0.1.0/llms.txt",
-    "manifestSchema": "/registry/v0.1.0/schemas/manifest.schema.json"
+    "componentIndex": "/registry/v0.5.0/components.md",
+    "crdSchema": "/registry/v0.5.0/schemas/component.crd.schema.json",
+    "llms": "/registry/v0.5.0/llms.txt",
+    "manifestSchema": "/registry/v0.5.0/schemas/manifest.schema.json"
   },
   "schemaVersion": "0.1.0"
 }

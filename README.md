@@ -1,4 +1,4 @@
-# Blui · Design system website (v55)
+# Blui · Design system website review
 
 Static website with local media, fonts, documentation, source viewer and React downloads. No website build step or API key is required.
 
@@ -15,13 +15,13 @@ Run `python3 -m http.server 8000` from this folder, then open http://localhost:8
 
 ## React source distribution
 
-Develop includes a complete starter project and 16 individual bundles from a reviewed source snapshot. Each ZIP contains a React example, the implementation files, related CSS and package lock. Visitors can read and copy the source inside the website without a link to the working GitHub repository. The native HTML previews in the documentation are separate from the React implementation. The ZIPs are downloads, not an npm-published Blui package.
+Develop includes a complete starter project and 26 individual bundles from a reviewed source snapshot. Each ZIP contains a React example, the implementation files, related CSS and package lock. Visitors can read and copy the source inside the website without a link to the working GitHub repository. The native HTML previews in the documentation are separate from the React implementation. The ZIPs are downloads, not an npm-published Blui package.
 
 To run a React download: install Node 22.12+ or a newer supported LTS version, extract the ZIP, open a terminal in its folder, run `npm ci` then `npm run dev`. Use `npm run typecheck` and `npm run build` before deploying. The sign-up example does not authenticate or send data.
 
 To update later: replace the individual bundle and its corresponding entry in `assets/component-source.js`, and update the documentation registry in `assets/blui.js`. Re-test the new bundle and the website. Keep source code, shared styles and token versions synchronized.
 
-## Validation
+## Earlier snapshot validation
 
 - Clean dependency install, TypeScript and Vite production build: complete starter.
 - TypeScript and Vite build: each of the 16 individual bundles, using the same installed lockfile dependency tree.
@@ -55,3 +55,11 @@ Roadmap now shares Developer/Agents styling and updated milestone statuses. A sh
 - Shared command layout uses container-based wrapping; Compose prompt gets full row. Copy feedback preserves original label and handles repeated clicks and clipboard failure.
 - Mobile navigation uses full-width touch rows, active state, compact search, Escape/outside dismissal and breakpoint reset.
 - Node syntax checked; Chromium navigation blocked by environment policy, so visual and clipboard verification pending.
+
+## Layout review
+
+Box, Flex, Grid, Grid Item, Divider, Spacer, Scroll Area, Panel Group, Resizable Panel and Resize Handle are available under Design system, Develop and Agents. Search for layout or grid. The bundled discovery catalogue is v0.5.0 with 26 entries. All 26 individual React projects and the starter passed TypeScript and Vite builds with the shared locked dependencies. The React layout checks ran in GitHub Actions. Website navigation, counts and preview controls were checked with a simulated DOM. Visual browser verification of this website copy is pending.
+
+## UX guidance
+
+The Design principles page covers 16 topics. All 26 component references include purpose, UX principles and specific review checks. Cards and Carousel remain design examples. The website keeps component controls and icon samples while removing directional arrows from site navigation and calls to action.

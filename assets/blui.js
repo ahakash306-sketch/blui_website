@@ -19,7 +19,7 @@ function tokenRender(){
  $('mapTable').innerHTML=maps.map((x,j)=>'<div class="maprow"><code>'+aliases[j]+'</code><span><i style="background:'+x[d+1]+'"></i>'+x[d]+' · '+x[d+1]+'</span></div>').join('');
  $('mapLight').setAttribute('aria-pressed',String(!d));$('mapDark').setAttribute('aria-pressed',String(!!d));
 }
-$('heroRole').onchange=tokenRender;$('heroTheme').onclick=()=>$('theme').click();$('mapLight').onclick=()=>{if(dark())$('theme').click()};$('mapDark').onclick=()=>{if(!dark())$('theme').click()};tokenRender();
+$('heroRole').onchange=tokenRender;$('mapLight').onclick=()=>{if(dark())$('theme').click()};$('mapDark').onclick=()=>{if(!dark())$('theme').click()};tokenRender();
 const nav=document.querySelector('nav')
 const menuButton=$('menu');nav.id='mainNavigation';menuButton.setAttribute('aria-controls',nav.id);
 function setMobileNav(open,restore=false){nav.classList.toggle('open',open);menuButton.setAttribute('aria-expanded',String(open));menuButton.setAttribute('aria-label',open?'Close navigation':'Open navigation');menuButton.innerHTML=ic(open?'X':'Menu');if(restore)menuButton.focus();}
@@ -34,7 +34,18 @@ let fi=0,ci=0
 const ids=['color', 'typography', 'layout', 'elevation', 'iconography', 'motion', 'shapes', 'spacing'],f=['Color', 'Typography', 'Layout', 'Elevation', 'Iconography', 'Motion', 'Shapes', 'Spacing and sizing'],c=['Button','Input','Select','Choice Controls'],devices=['Desktop','Laptop','Tablet','Mobile']
 function tabs(id,names,ico,i,fn){$(id).innerHTML=names.map((n,j)=>'<button aria-pressed="'+(i===j)+'">'+ic(ico[j])+n+'</button>').join('');[...$(id).children].forEach((b,j)=>b.onclick=()=>{fn(j);$(id).children[j].focus({preventScroll:true})})}
 function sel(id,title,list,i=0){return '<label>'+title+'<select id="'+id+'">'+list.map((s,j)=>'<option '+(i===j?'selected':'')+'>'+s+'</option>').join('')+'</select></label>'}
-const ix=id=>$(id).selectedIndex,v=id=>$(id).value
+function disclosureIcon(){return $('colorTokensSource').content.querySelector('.semantic-chevron').outerHTML}
+const CALLING_CODES={"AC": "247", "AD": "376", "AE": "971", "AF": "93", "AG": "1", "AI": "1", "AL": "355", "AM": "374", "AO": "244", "AR": "54", "AS": "1", "AT": "43", "AU": "61", "AW": "297", "AX": "358", "AZ": "994", "BA": "387", "BB": "1", "BD": "880", "BE": "32", "BF": "226", "BG": "359", "BH": "973", "BI": "257", "BJ": "229", "BL": "590", "BM": "1", "BN": "673", "BO": "591", "BQ": "599", "BR": "55", "BS": "1", "BT": "975", "BW": "267", "BY": "375", "BZ": "501", "CA": "1", "CC": "61", "CD": "243", "CF": "236", "CG": "242", "CH": "41", "CI": "225", "CK": "682", "CL": "56", "CM": "237", "CN": "86", "CO": "57", "CR": "506", "CU": "53", "CV": "238", "CW": "599", "CX": "61", "CY": "357", "CZ": "420", "DE": "49", "DJ": "253", "DK": "45", "DM": "1", "DO": "1", "DZ": "213", "EC": "593", "EE": "372", "EG": "20", "EH": "212", "ER": "291", "ES": "34", "ET": "251", "FI": "358", "FJ": "679", "FK": "500", "FM": "691", "FO": "298", "FR": "33", "GA": "241", "GB": "44", "GD": "1", "GE": "995", "GF": "594", "GG": "44", "GH": "233", "GI": "350", "GL": "299", "GM": "220", "GN": "224", "GP": "590", "GQ": "240", "GR": "30", "GT": "502", "GU": "1", "GW": "245", "GY": "592", "HK": "852", "HN": "504", "HR": "385", "HT": "509", "HU": "36", "ID": "62", "IE": "353", "IL": "972", "IM": "44", "IN": "91", "IO": "246", "IQ": "964", "IR": "98", "IS": "354", "IT": "39", "JE": "44", "JM": "1", "JO": "962", "JP": "81", "KE": "254", "KG": "996", "KH": "855", "KI": "686", "KM": "269", "KN": "1", "KP": "850", "KR": "82", "KW": "965", "KY": "1", "KZ": "7", "LA": "856", "LB": "961", "LC": "1", "LI": "423", "LK": "94", "LR": "231", "LS": "266", "LT": "370", "LU": "352", "LV": "371", "LY": "218", "MA": "212", "MC": "377", "MD": "373", "ME": "382", "MF": "590", "MG": "261", "MH": "692", "MK": "389", "ML": "223", "MM": "95", "MN": "976", "MO": "853", "MP": "1", "MQ": "596", "MR": "222", "MS": "1", "MT": "356", "MU": "230", "MV": "960", "MW": "265", "MX": "52", "MY": "60", "MZ": "258", "NA": "264", "NC": "687", "NE": "227", "NF": "672", "NG": "234", "NI": "505", "NL": "31", "NO": "47", "NP": "977", "NR": "674", "NU": "683", "NZ": "64", "OM": "968", "PA": "507", "PE": "51", "PF": "689", "PG": "675", "PH": "63", "PK": "92", "PL": "48", "PM": "508", "PR": "1", "PS": "970", "PT": "351", "PW": "680", "PY": "595", "QA": "974", "RE": "262", "RO": "40", "RS": "381", "RU": "7", "RW": "250", "SA": "966", "SB": "677", "SC": "248", "SD": "249", "SE": "46", "SG": "65", "SH": "290", "SI": "386", "SJ": "47", "SK": "421", "SL": "232", "SM": "378", "SN": "221", "SO": "252", "SR": "597", "SS": "211", "ST": "239", "SV": "503", "SX": "1", "SY": "963", "SZ": "268", "TA": "290", "TC": "1", "TD": "235", "TG": "228", "TH": "66", "TJ": "992", "TK": "690", "TL": "670", "TM": "993", "TN": "216", "TO": "676", "TR": "90", "TT": "1", "TV": "688", "TW": "886", "TZ": "255", "UA": "380", "UG": "256", "US": "1", "UY": "598", "UZ": "998", "VA": "39", "VC": "1", "VE": "58", "VG": "1", "VI": "1", "VN": "84", "VU": "678", "WF": "681", "WS": "685", "XK": "383", "YE": "967", "YT": "262", "ZA": "27", "ZM": "260", "ZW": "263"};
+const countryOptions=Object.entries(CALLING_CODES).map(([id,code])=>[id,new Intl.DisplayNames(['en'],{type:'region'}).of(id),'+'+code]).sort((a,b)=>a[1].localeCompare(b[1]));
+function fillCallingCodes(select){
+ for(const [id,name,code] of countryOptions){
+   const option=new Option(name+' '+code,id);
+   option.dataset.prefix=code;
+   select.add(option);
+ }
+ select.value='IN';
+}
+const ix=id=>$(id)?.selectedIndex??0,v=id=>$(id)?.value??''
 const type=['Display XL','Display L','Display M','Heading 1','Title L','Body M','Label M'],elev=['Flat','Subtle','Raised','Floating','Modal','Overlay'],colors=['#2348D9','#101010','#DCE5FF','#F5F5F5'],shadows=[[1,2,4,12,2,4,8,16],[1,4,8,16,4,8,12,24],[2,8,8,16,8,16,16,32],[4,12,12,24,12,24,16,40],[8,16,12,24,20,40,24,48]]
 const notes=[
 ['Use Cobalt for the main action, Carbon for text and Ice for a selected surface.','Contrast','White on Cobalt works for normal text. Cobalt on Carbon falls below 4.5∶1. Use a lighter foreground on a dark surface.','State and meaning','Pair a status color with a label or symbol. A red border alone cannot explain why an email address failed validation.'],
@@ -254,7 +265,7 @@ function renderLayoutReference(){
  ['layout/viewport/min',bluiLayoutModes.map(x=>x.min),'Viewport lower bound'],
  ['layout/viewport/reference',bluiLayoutModes.map(x=>x.reference),'Reference frame width']
  ];
- const gridSpec=(g)=>'<article class="layout-preset-card"><div class="layout-preset-art">'+bluiLayoutDiagram(g.reference,'dashboard',true)+'</div><div class="layout-preset-info"><div class="layout-preset-name"><h3>'+g.name+'</h3><span>'+g.range+'</span></div><div class="layout-preset-metrics"><div><strong>'+g.columns+'</strong><span>Columns</span></div><div><strong>'+g.gutter+'<small>px</small></strong><span>Gutter</span></div><div><strong>'+g.margin+'<small>px</small></strong><span>Margin</span></div></div><p>Reference frame: '+g.reference+' px</p><button type="button" class="layout-preset-link" data-jump="foundationPreview" data-grid-target="'+g.reference+'">Try '+g.name.toLowerCase()+' grid <span aria-hidden="true">↗</span></button></div></article>';
+ const gridSpec=(g)=>'<article class="layout-preset-card"><div class="layout-preset-art">'+bluiLayoutDiagram(g.reference,'dashboard',true)+'</div><div class="layout-preset-info"><div class="layout-preset-name"><h3>'+g.name+'</h3><span>'+g.range+'</span></div><div class="layout-preset-metrics"><div><strong>'+g.columns+'</strong><span>Columns</span></div><div><strong>'+g.gutter+'<small>px</small></strong><span>Gutter</span></div><div><strong>'+g.margin+'<small>px</small></strong><span>Margin</span></div></div><p>Reference frame: '+g.reference+' px</p><button type="button" class="layout-preset-link" data-jump="foundationPreview" data-grid-target="'+g.reference+'">Try '+g.name.toLowerCase()+' grid</button></div></article>';
  const gridTable=rows=>'<div class="layout-token-table-wrap"><table class="layout-token-table"><thead><tr><th scope="col">Token</th><th scope="col">Desktop</th><th scope="col">Laptop</th><th scope="col">Tablet</th><th scope="col">Mobile</th></tr></thead><tbody>'+rows.map(([name,values,desc])=>'<tr><th scope="row"><code>'+name+'</code><span>'+desc+'</span></th>'+values.map(v=>'<td>'+v+(name==='layout/grid/columns'?'':'<span>px</span>')+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
  before.innerHTML=`<div class="layout-reference">
  <div class="layout-poster"><div class="layout-poster-desktop"><div class="layout-device-frame">${bluiLayoutDiagram(1440,'dashboard',true)}</div><span>Desktop · 12 columns</span></div><div class="layout-poster-small"><div class="layout-poster-tablet"><div class="layout-device-frame">${bluiLayoutDiagram(768,'dashboard',true)}</div><span>Tablet · 8</span></div><div class="layout-poster-mobile"><div class="layout-device-frame">${bluiLayoutDiagram(360,'dashboard',true)}</div><span>Mobile · 4</span></div></div></div>
@@ -274,10 +285,10 @@ function renderLayoutReference(){
  <div class="layout-breakpoint-cards">${bluiLayoutModes.slice().reverse().map(g=>'<article><div class="layout-breakpoint-icon">'+ic(g.icon)+'</div><h3>'+g.name+'</h3><strong>'+g.reference+' <span>px</span></strong><p>'+g.range+'</p></article>').join('')}</div><p class="layout-reference-note">320 px is a design test width, not a hard minimum CSS breakpoint. Desktop continues fluidly beyond 1920 px; use an appropriate content limit when a product requires one. No universal maximum is defined in the current grid tokens.</p></section>
  </div>`;
  after.innerHTML=`<div class="layout-reference">
- <section class="ref-block layout-ref" id="layoutCompositions"><h2>How content adapts</h2><p>Keep the same information hierarchy as layout changes. On larger screens, use available columns to place related groups beside one another. On narrower screens, stack logically and preserve reading order.</p><div class="layout-composition-grid">${[['dashboard','Dashboard','Switch from adjacent analytics and context panels to a single column.'],['form','Form and details','Keep field groups related; move supporting information into the natural reading order.'],['catalog','Card collection','Reduce the number of items per row while keeping content aligned.']].map(([key,title,desc])=>'<article><div class="layout-composition-art"><div>'+bluiLayoutDiagram(1280,key,false)+'</div><div>'+bluiLayoutDiagram(360,key,false)+'</div></div><h3>'+title+'</h3><p>'+desc+'</p><button type="button" class="layout-preset-link" data-jump="foundationPreview" data-composition-target="'+key+'">Try composition <span aria-hidden="true">↗</span></button></article>').join('')}</div></section>
+ <section class="ref-block layout-ref" id="layoutCompositions"><h2>How content adapts</h2><p>Keep the same information hierarchy as layout changes. On larger screens, use available columns to place related groups beside one another. On narrower screens, stack logically and preserve reading order.</p><div class="layout-composition-grid">${[['dashboard','Dashboard','Switch from adjacent analytics and context panels to a single column.'],['form','Form and details','Keep field groups related; move supporting information into the natural reading order.'],['catalog','Card collection','Reduce the number of items per row while keeping content aligned.']].map(([key,title,desc])=>'<article><div class="layout-composition-art"><div>'+bluiLayoutDiagram(1280,key,false)+'</div><div>'+bluiLayoutDiagram(360,key,false)+'</div></div><h3>'+title+'</h3><p>'+desc+'</p><button type="button" class="layout-preset-link" data-jump="foundationPreview" data-composition-target="'+key+'">Try composition</button></article>').join('')}</div></section>
  <section class="ref-block layout-ref" id="layoutSpacing"><h2>Responsive spacing</h2><p>Use the documented 4 px base rhythm with a 2 px micro-step. Small inline and stack gaps remain stable; larger layout roles adapt to the viewport.</p><div class="layout-spacing-examples"><article><div class="layout-spacing-art layout-spacing-inline"><span></span><i>8</i><span></span><i>8</i><span></span></div><h3>Inline gap</h3><p>8 px between related inline elements.</p><code>space/inline/sm</code></article><article><div class="layout-spacing-art layout-spacing-stack"><span></span><i>16 px</i><span></span></div><h3>Stack gap</h3><p>16 px between related stacked content.</p><code>space/stack/lg</code></article><article><div class="layout-spacing-art layout-spacing-inset"><div><span>16 px</span><b></b></div></div><h3>Component inset</h3><p>16 px default card and form padding.</p><code>space/inset/lg</code></article></div>
  ${gridTable(tokens.map(([name,values,desc])=>['space/layout/'+name,values,desc]))}
- <p class="layout-reference-note">Values are shown in pixels for design reference. Export lengths in rem using a 16 px baseline, and let browser text settings and zoom remain effective.</p><a class="layout-inline-link" href="#spacing">Explore spacing and sizing <span aria-hidden="true">↗</span></a></section>
+ <p class="layout-reference-note">Values are shown in pixels for design reference. Export lengths in rem using a 16 px baseline, and let browser text settings and zoom remain effective.</p><a class="layout-inline-link" href="#spacing">Explore spacing and sizing</a></section>
  <section class="ref-block layout-ref" id="layoutHandoff"><h2>Figma and development</h2><p>Match the frame’s grid style and Layout Semantics mode. In production, use fluid columns and shared tokens rather than fixed screen coordinates.</p>
  <div class="layout-handoff-grid"><article class="layout-handoff-card"><h3>In Figma</h3><div class="layout-figma-example"><div class="layout-figma-frame"><span>Frame · 1440</span><div class="layout-figma-grid">${'<i></i>'.repeat(12)}</div></div><div class="layout-figma-style"><span>Layout grid</span><strong>Layout/Grid/Desktop</strong><div><span>Columns</span><b>12</b></div><div><span>Gutter</span><b>32</b></div><div><span>Margin</span><b>64</b></div></div></div><ol><li>Select the frame and apply the matching reusable grid style.</li><li>Set its Layout Semantics mode to Desktop, Laptop, Tablet or Mobile.</li><li>Use auto layout for gaps and padding. Set flexible widths and min/max constraints.</li></ol></article>
  <article class="layout-handoff-card"><h3>In code</h3><pre><code>.layout {
@@ -359,7 +370,7 @@ function fdSetReference(i,summary,toc,beforeContent,afterContent){
  })));
 }
 function renderElevationReference(){
- const cards='<div class="fd-elevation-grid">'+fdElevation.map((name,i)=>'<article class="fd-card"><div class="fd-elev-pair">'+fdThemeCard(i,'light')+fdThemeCard(i,'dark')+'</div><div class="fd-card-body"><h3>'+name+'</h3><p>'+fdShadowUse[i]+'</p><button type="button" class="fd-text-button" data-jump="foundationPreview" data-fd-depth="'+i+'">Try '+name.toLowerCase()+' <span aria-hidden="true">→</span></button></div></article>').join('')+'</div>';
+ const cards='<div class="fd-elevation-grid">'+fdElevation.map((name,i)=>'<article class="fd-card"><div class="fd-elev-pair">'+fdThemeCard(i,'light')+fdThemeCard(i,'dark')+'</div><div class="fd-card-body"><h3>'+name+'</h3><p>'+fdShadowUse[i]+'</p><button type="button" class="fd-text-button" data-jump="foundationPreview" data-fd-depth="'+i+'">Try '+name.toLowerCase()+'</button></div></article>').join('')+'</div>';
  const table='<div class="fd-table-wrap"><table class="fd-table fd-effects-table"><thead><tr><th scope="col">Effect token</th><th scope="col">Offset Y</th><th scope="col">Blur</th><th scope="col">Light alpha</th><th scope="col">Dark alpha</th></tr></thead><tbody>'+fdElevation.slice(1).map((name,j)=>[0,4].map((k)=>{let a=fdShadows[j+1];return '<tr><th scope="row"><code>elevation/'+name.toLowerCase()+'/'+(k?'key':'ambient')+'/*</code></th><td>'+a[k]+'<small>px</small></td><td>'+a[k+1]+'<small>px</small></td><td>'+Number(a[k+2].toFixed(2))+'%</td><td>'+Number(a[k+3].toFixed(2))+'%</td></tr>'}).join('')).join('')+'</tbody></table></div>';
  const anatomy='<div class="fd-anatomy"><div class="fd-shadow-anatomy"><div class="fd-shadow-spread"></div><div class="fd-shadow-ambient"></div><div class="fd-shadow-key"></div><div class="fd-shadow-object"><i></i><span></span></div></div><div class="fd-anatomy-notes"><h3>Two neutral layers</h3><dl><div><dt>Ambient</dt><dd>Soft separation around the surface.</dd></div><div><dt>Key</dt><dd>Directional shadow below the surface.</dd></div><div><dt>X offset</dt><dd>0 px for every level.</dd></div><div><dt>Spread</dt><dd>0 px for every level.</dd></div></dl></div></div>';
  const opacity='<div class="fd-table-wrap"><table class="fd-table fd-opacity-table"><thead><tr><th scope="col">Opacity role</th><th scope="col">Light</th><th scope="col">Dark</th></tr></thead><tbody>'+fdOpacity.map(([role,l,d,desc])=>'<tr><th scope="row"><code>'+role+'</code><span>'+desc+'</span></th>'+[l,d].map(n=>'<td><div class="fd-alpha-track"><i style="width:'+n+'%"></i></div>'+n+'%</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
@@ -372,7 +383,7 @@ function renderElevationReference(){
 }
 function fdRadiusArt(r){return '<div class="fd-radius-art"><div style="border-radius:'+r+'px"></div></div>'}
 function renderShapesReference(){
- const radiusCards='<div class="fd-radius-grid">'+fdData.radius.filter(x=>x[0].includes('/scale/')).map(([name,[v]])=>'<article class="fd-card">'+fdRadiusArt(v==='Full'?9999:v)+'<div class="fd-card-body"><strong>'+name.split('/').pop().toUpperCase()+'</strong><span>'+fdPx(v)+'</span><button type="button" class="fd-text-button" data-jump="foundationPreview" data-fd-radius="'+(v==='Full'?9999:v)+'" aria-label="Try radius '+fdPx(v)+'">Try <span aria-hidden="true">→</span></button></div></article>').join('')+'</div>';
+ const radiusCards='<div class="fd-radius-grid">'+fdData.radius.filter(x=>x[0].includes('/scale/')).map(([name,[v]])=>'<article class="fd-card">'+fdRadiusArt(v==='Full'?9999:v)+'<div class="fd-card-body"><strong>'+name.split('/').pop().toUpperCase()+'</strong><span>'+fdPx(v)+'</span><button type="button" class="fd-text-button" data-jump="foundationPreview" data-fd-radius="'+(v==='Full'?9999:v)+'" aria-label="Try radius '+fdPx(v)+'">Try</button></div></article>').join('')+'</div>';
  const shapeExamples='<div class="fd-triad"><article class="fd-card"><div class="fd-shape-example"><i style="border-radius:8px"></i></div><div class="fd-card-body"><h3>Fixed</h3><p>Rounded rectangles for most controls and containers.</p></div></article><article class="fd-card"><div class="fd-shape-example"><i style="border-radius:9999px"></i></div><div class="fd-card-body"><h3>Capsule</h3><p>Use selectively for filters, switches and chips.</p></div></article><article class="fd-card"><div class="fd-shape-example fd-concentric-mini"><i><b></b></i></div><div class="fd-card-body"><h3>Concentric</h3><p>Match nested geometry to the outer corner and inset.</p></div></article></div>';
  const borders='<div class="fd-border-samples">'+[['Hairline',.5],['Default',1],['Strong',2],['Focus',2]].map(([n,b])=>'<article><div><i class="'+(n==='Focus'?'fd-ring-sample':'')+'" style="border-width:'+b+'px"></i></div><strong>'+n+'</strong><span>'+b+' px'+(n==='Focus'?' · offset 2 px':'')+'</span></article>').join('')+'</div>';
  fdSetReference(6,'Shape makes interfaces recognizable and coherent. Choose intentional corner treatments, consistent nested geometry and clear borders for structure and interaction.',
@@ -384,9 +395,9 @@ function renderShapesReference(){
 }
 function renderSpacingReference(){
  const small=[0,2,4,6,8,12,16,20,24,28,32,40,48,56,64,72,80,96,112,128,160,192];
- const bars='<div class="fd-spacing-scale">'+small.map(n=>'<div><span>'+n+' <small>px</small></span><div class="fd-length-track"><i style="width:'+n+'px"></i></div><code>'+fdRem(n)+'</code></div>').join('')+'</div><details class="fd-all-lengths"><summary>All '+fdLengths.length+' raw lengths and 7 unitless grid counts</summary><p>'+fdLengths.join(', ')+' px</p><p>Grid counts: 1, 2, 3, 4, 6, 8, 12.</p></details>';
+ const bars='<div class="fd-spacing-scale">'+small.map(n=>'<div><span>'+n+' <small>px</small></span><div class="fd-length-track"><i style="width:'+n+'px"></i></div><code>'+fdRem(n)+'</code></div>').join('')+'</div><details class="fd-all-lengths"><summary>All '+fdLengths.length+' raw lengths and 7 unitless grid counts'+disclosureIcon()+'</summary><p>'+fdLengths.join(', ')+' px</p><p>Grid counts: 1, 2, 3, 4, 6, 8, 12.</p></details>';
  const roles='<div class="fd-triad">'+[['Inline','inline','Horizontal spacing between related content.'],['Stack','stack','Vertical spacing within and between groups.'],['Inset','inset','Padding within a surface or control.']].map(([n,k,d])=>'<article class="fd-card"><div class="fd-space-example fd-space-'+k+'"><i></i><span>8</span><i></i></div><div class="fd-card-body"><h3>'+n+'</h3><p>'+d+'</p></div></article>').join('')+'</div>';
- const heights='<div class="fd-size-scale">'+fdRoles.map(k=>{let h=fdVal('size/control/height/'+k);return '<article class="fd-card"><div class="fd-height-sample"><i style="height:'+h+'px">'+k.toUpperCase()+'</i></div><div class="fd-card-body"><strong>'+h+' px</strong><span>'+fdVal('size/control/height/'+k,3)+' px mobile</span><button class="fd-text-button" type="button" data-jump="foundationPreview" data-fd-size="'+k+'" aria-label="Preview '+k+' control">Try <span aria-hidden="true">→</span></button></div></article>'}).join('')+'</div>';
+ const heights='<div class="fd-size-scale">'+fdRoles.map(k=>{let h=fdVal('size/control/height/'+k);return '<article class="fd-card"><div class="fd-height-sample"><i style="height:'+h+'px">'+k.toUpperCase()+'</i></div><div class="fd-card-body"><strong>'+h+' px</strong><span>'+fdVal('size/control/height/'+k,3)+' px mobile</span><button class="fd-text-button" type="button" data-jump="foundationPreview" data-fd-size="'+k+'" aria-label="Preview '+k+' control">Try</button></div></article>'}).join('')+'</div>';
  const sizeGroups=[['Control heights','size/control/'],['Icons and avatars','size/icon/','size/avatar/'],['Selection indicators and targets','size/selection/','size/target/'],['Table and list density','size/table/','size/list/'],['Navigation, dialogs and content','size/navigation/','size/dialog/','size/content/']];
  fdSetReference(7,'Spacing and sizing establish rhythm, density and accessible interaction across the system. Use a 4 px base rhythm with a 2 px micro-step and let controls grow for wrapping and text scaling.',
  [['spacingRoles','Spacing roles'],['spacingScale','Dimension scale'],['spacingControls','Component heights'],['foundationPreview','Interactive preview'],['spacingTokens','Spacing tokens'],['spacingSizes','Sizing tokens'],['spacingUse','Best practices']],
@@ -437,7 +448,7 @@ $('subject').textContent=f[i];$('lead').textContent=notes[i][0];
 const specimen=document.querySelector('.foundation-card[data-topic="'+ids[i]+'"]');
 $('foundationSummary').textContent=specimen.querySelector('.foundation-summary').textContent;
 $('foundationPoster').replaceChildren(specimen.querySelector('.foundation-art').cloneNode(true));
-$('guide').innerHTML=explain(notes[i])+'<div class="doc-pagination"><a href="#'+(ids[i-1]||'foundations')+'"><span>← Previous</span><strong>'+(f[i-1]||'Foundations')+'</strong></a><a href="#'+(ids[i+1]||'semantics')+'"><span>Next →</span><strong>'+(f[i+1]||'Semantic tokens')+'</strong></a></div>'
+$('guide').innerHTML=explain(notes[i])+'<div class="doc-pagination"><a href="#'+(ids[i-1]||'foundations')+'"><span>Previous</span><strong>'+(f[i-1]||'Foundations')+'</strong></a><a href="#'+(ids[i+1]||'semantics')+'"><span>Next</span><strong>'+(f[i+1]||'Semantic tokens')+'</strong></a></div>'
 $('fp').innerHTML=['<h3>Brand palette</h3><p>Select a swatch to copy its hex value. Compare the text contrast for each pairing.</p>'+sel('pair','Foreground on background',['White on Cobalt','Cobalt on Ice','Cobalt on Cloud','Cobalt on Carbon'])+'<p id=ratio></p>',sel('type','Text style',type,1)+sel('device','Viewport',devices)+sel('weight','Weight',[400,500,600,700],2)+'<label>Sample text<textarea id=words rows=3>Design once. Compose often.</textarea></label><label>Letter spacing<select id=tracking><option value="-.035">Tight (−0.035em)</option><option value="0">Normal</option><option value=".025">Open (+0.025em)</option></select></label>',sel('device','Viewport',devices)+sel('gap','Spacing step',[2,4,8,12,16,24,32,48],4)+'<p>Columns adapt to the viewport. Spacing follows a 4 px rhythm with a 2 px step for fine adjustments.</p>',sel('depth','Elevation',elev,3)+sel('radius','Corner radius',[0,2,4,6,8,12,16,24,32],6)+'<p>Use depth for active layers such as popovers. Keep static content flat.</p>',sel('size','Icon size',[12,16,20,24,32,48],3)+'<p>Lucide outlines use a 24 × 24 viewBox and 1.5 stroke. Select an icon to copy its SVG.</p><label>Filter icons<input id=filter type=search placeholder="Search icons"></label>',sel('duration','Duration in ms',[0,80,120,160,200,240,300,400],6)+sel('ease','Easing',['Standard','Enter','Exit','Linear'])+'<p>Replay the transition to compare timing. Your system’s reduced motion preference takes priority.</p>',sel('corner','Outer radius',[0,2,4,6,8,12,16,24,32,9999],7)+sel('inset','Inset',[2,4,8,12,16],2),sel('device','Viewport',devices)+sel('scale','Control size',['Small','Medium','Large'],1)+sel('space','Gap in px',[2,4,8,12,16,24,32,48],2)][i];$('fp').oninput=paint;paint();renderTypeReference(i)}
 function paint(){if(fi===1){renderUpdatedTypographyLab();return}if([3,6,7].includes(fi)){renderFoundationDetailLab(fi);return}const s=$('fs'),d=$('device')?ix('device'):0
 if(fi===0){let i=ix('pair');s.innerHTML='<div class=palette>'+colors.map((x,j)=>'<button class=sw style="background:'+x+';color:'+(j<2?'white':'#101010')+'">'+['Cobalt','Carbon','Ice','Cloud'][j]+'<code>'+x+'</code></button>').join('')+'</div><div style="padding:10px 20px;border-radius:9px;background:'+colors[[0,2,3,1][i]]+';color:'+(i?colors[0]:'white')+'">Primary action</div>';[...s.querySelectorAll('button')].forEach((b,j)=>b.onclick=()=>copy(colors[j]));$('ratio').textContent=(()=>{const l=h=>[1,3,5].map((n,j)=>{let v=parseInt(h.slice(n,n+2),16)/255;return (v<=.04045?v/12.92:((v+.055)/1.055)**2.4)*[.2126,.7152,.0722][j]}).reduce((a,b)=>a+b,0);let a=l(i?colors[0]:'#FFFFFF'),b=l(colors[[0,2,3,1][i]]);return ((Math.max(a,b)+.05)/(Math.min(a,b)+.05)).toFixed(2)})()+':1 · '+(i===3?'Fails AA for normal text':'Passes AA for normal text')}
@@ -447,14 +458,18 @@ if(fi===5&&location.hash==='#motion'){renderMotionPlayground()}}
 async function copySvg(b){try{await navigator.clipboard.writeText(b.firstChild.outerHTML);tell(b.title+' SVG copied')}catch{prompt('Copy SVG',b.firstChild.outerHTML)}}
 
 function controls(i){if(i<2){legacyControls(i);return}ci=i;$('cp').innerHTML=(i===2?sel('mode','Options',['Countries','Roles'])+sel('searchable','Searchable',['Yes','No'])+sel('compact','Compact',['No','Yes']):sel('kind','Control',['Checkbox','RadioGroup','Switch','CheckboxGroup'])+sel('sz','Switch size',['sm','md','lg'],1)+sel('checked','Initial state',['Unchecked','Checked','Mixed'])+sel('orientation','Group orientation',['Vertical','Horizontal'])+sel('feedback','Feedback',['None','Helper','Error']))+sel('state','State',['Default','Disabled'])+'<label>Label<input id="customLabel" value="'+(i===2?'Choose country':'Preferences')+'"></label>';$('cp').oninput=component;component()}
-function component(){if(dsActive)return;if(ci===0){legacyComponent();return}if(ci===1){legacyComponent();let host=$('cs'),old=host.querySelector('input:not([type=hidden]),textarea'),label=v('customLabel')||'Field label',kind=v('kind'),feedback=v('feedback'),wrap=document.createElement('div');wrap.className='blui-field';if(ix('state')===1)wrap.dataset.disabled='';if(ix('state')===2)wrap.dataset.readonly='';if(feedback==='error')wrap.dataset.invalid='';let control=document.createElement('div');control.className='field-control';control.dataset.multiline=String(kind==='multiline');let stack=document.createElement('div');stack.className='field-stack';let lab=document.createElement('label');lab.className='label';lab.textContent=label;old.id='preview-field';lab.htmlFor=old.id;old.className='input';old.placeholder=' ';
+function component(event){if(dsActive||!$('cp').contains($('customLabel')))return;if(ci===0){legacyComponent();return}
+if(ci===3){const kind=v('kind');$('sz').closest('label').hidden=kind!=='Switch';$('orientation').closest('label').hidden=!kind.endsWith('Group');const mixed=$('checked').options[2];mixed.hidden=mixed.disabled=kind!=='Checkbox';if(mixed.disabled&&mixed.selected)$('checked').selectedIndex=0;}if(ci===1){const previousPhone=$('cs').querySelector('input[type=tel]')?.value;legacyComponent();let host=$('cs'),old=host.querySelector('input:not([type=hidden]),textarea'),label=v('customLabel')||'Field label',kind=v('kind'),feedback=v('feedback'),wrap=document.createElement('div');wrap.className='blui-field';if(ix('state')===1)wrap.dataset.disabled='';if(ix('state')===2)wrap.dataset.readonly='';if(feedback==='error')wrap.dataset.invalid='';let control=document.createElement('div');control.className='field-control';control.dataset.multiline=String(kind==='multiline');let stack=document.createElement('div');stack.className='field-stack';let lab=document.createElement('label');lab.className='label';lab.textContent=label;old.id='preview-field';lab.htmlFor=old.id;old.className='input';old.placeholder=' ';
 const stateName=v('state'), sampleValue=({email:'name@example.com',password:'Example123!',search:'Design tokens',tel:'0123456789',url:'https://example.com',number:'24',multiline:'A short example message.'})[kind]||'Example value';
-old.value=$('v46Initial')?.value||(['Focused','Typing','Filled','Read only'].includes(stateName)?sampleValue:'');
+old.value=(kind==='tel'&&event?.target.id==='country'&&previousPhone!==undefined)?previousPhone:$('v46Initial')?.value||(['Focused','Typing','Filled','Read only'].includes(stateName)?sampleValue:'');
 if(kind==='number'){old.inputMode='numeric';if(!/^\d*$/.test(old.value))old.value='';old.dataset.last=old.value;}
 if(v('fieldName'))old.name=v('fieldName');
 if(v('autoComplete'))old.setAttribute('autocomplete',v('autoComplete'));else if(kind==='password')old.autocomplete='new-password';
 control.dataset.v46Preview=stateName;control.dataset.labelPhase=['Focused','Focused empty'].includes(stateName)?'reveal':stateName==='Typing'?'typing':'rest';
-stack.append(lab,old);if(kind==='tel'&&v('country')!=='None'){let country=document.createElement('select');country.className='country-code country-divider';country.setAttribute('aria-label','Country calling code');for(let [id,prefix] of [['IN','+91'],['US','+1'],['GB','+44']])country.add(new Option(prefix,id));country.value=v('country');country.disabled=ix('state')!==0;control.append(country)}let leading=({email:'Mail',password:'Lock',search:'Search',url:'Link'})[kind]||(ix('slot')?'Search':'');if(leading)control.insertAdjacentHTML('beforeend',ic(leading));control.append(stack);if(kind==='password'||kind==='search'){let action=document.createElement('button');action.type='button';action.className='field-action';action.innerHTML=ic(kind==='password'?'Eye':'X');action.setAttribute('aria-label',kind==='password'?'Show password':'Clear search');action.disabled=old.disabled||(kind==='search'&&old.readOnly);action.onpointerdown=e=>{if(kind==='password')e.preventDefault()};action.onclick=()=>{if(kind==='password'){const wasFocused=document.activeElement===old,ss=old.selectionStart,se=old.selectionEnd;old.type=old.type==='password'?'text':'password';action.innerHTML=ic(old.type==='password'?'Eye':'EyeOff');action.setAttribute('aria-label',old.type==='password'?'Show password':'Hide password');if(wasFocused){old.focus({preventScroll:true});try{old.setSelectionRange(ss,se)}catch{}}}else{old.value='';old.dispatchEvent(new Event('input'));old.focus()}};control.append(action);if(kind==='search')action.hidden=!old.value;old.addEventListener('input',()=>{if(kind==='search')action.hidden=!old.value})}wrap.append(control);let msg=document.createElement('div');msg.className='field-description';msg.id='preview-field-description';
+stack.append(lab,old);if(kind==='tel'&&v('country')!=='None'){let country=document.createElement('select');country.className='country-code country-divider';country.setAttribute('aria-label','Country calling code');fillCallingCodes(country);country.value=v('country');country.onchange=()=>{
+ $('country').value=country.value;
+ $('country').dispatchEvent(new Event('change',{bubbles:true}));
+};country.disabled=['Disabled','Read only'].includes(stateName);control.append(country)}let leading=({email:'Mail',password:'Lock',search:'Search',url:'Link'})[kind]||(ix('slot')?'Search':'');if(leading)control.insertAdjacentHTML('beforeend',ic(leading));control.append(stack);if(kind==='password'||kind==='search'){let action=document.createElement('button');action.type='button';action.className='field-action';action.innerHTML=ic(kind==='password'?'Eye':'X');action.setAttribute('aria-label',kind==='password'?'Show password':'Clear search');action.disabled=old.disabled||(kind==='search'&&old.readOnly);action.onpointerdown=e=>{if(kind==='password')e.preventDefault()};action.onclick=()=>{if(kind==='password'){const wasFocused=document.activeElement===old,ss=old.selectionStart,se=old.selectionEnd;old.type=old.type==='password'?'text':'password';action.innerHTML=ic(old.type==='password'?'Eye':'EyeOff');action.setAttribute('aria-label',old.type==='password'?'Show password':'Hide password');if(wasFocused){old.focus({preventScroll:true});try{old.setSelectionRange(ss,se)}catch{}}}else{old.value='';old.dispatchEvent(new Event('input'));old.focus()}};control.append(action);if(kind==='search')action.hidden=!old.value;old.addEventListener('input',()=>{if(kind==='search')action.hidden=!old.value})}wrap.append(control);let msg=document.createElement('div');msg.className='field-description';msg.id='preview-field-description';
 if(feedback!=='None'){let line=document.createElement('div');line.className='field-feedback '+feedback;
 const messages={helper:'Use the requested format.',error:'Check the value and try again.',warning:'Double-check this value.',success:'Value verified.',loading:'Checking value…'},symbols={error:'CircleAlert',warning:'CircleAlert',success:'CircleCheck',loading:'RefreshCw'};
 if(symbols[feedback])line.innerHTML=ic(symbols[feedback]);line.append(document.createTextNode(messages[feedback]||'Example feedback'));
@@ -465,15 +480,15 @@ if(feedback==='loading')old.setAttribute('aria-busy','true');
 let rule=document.createElement('div');if(ix('ruleset'))msg.append(rule);
 if(feedback!=='None'||ix('ruleset'))old.setAttribute('aria-describedby',msg.id);
 wrap.append(msg);host.replaceChildren(wrap);let update=()=>{control.dataset.filled=String(!!old.value);if(ix('ruleset')){let tests=[old.value.length>=8,/\d/.test(old.value),/[^a-zA-Z0-9\s]/.test(old.value)];rule.replaceChildren(document.createTextNode(tests.filter(Boolean).length+' of 3 requirements met'));let ul=document.createElement('ul');['At least 8 characters','At least 1 number','At least 1 special character'].forEach((t,i)=>{let li=document.createElement('li');li.className=tests[i]?'success':'';li.innerHTML=tests[i]?ic('CircleCheck'):'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/></svg>';li.append(document.createTextNode(t));ul.append(li)});rule.append(ul)}};old.addEventListener('input',update);update();return}
-let host=$('cs'),label=v('customLabel')||'Label',disabled=ix('state')===1,q=JSON.stringify;host.replaceChildren();if(ci===2){let options=v('mode')==='Countries'?[['IN','India','+91'],['US','United States','+1'],['GB','United Kingdom','+44'],['AU','Australia','+61']]:[['viewer','Viewer',''],['editor','Editor',''],['admin','Admin','']];let root=document.createElement('div');root.className='demo-select';let b=document.createElement('button');b.className=ix('compact')?'country-code':'blui-select';b.disabled=disabled;b.setAttribute('aria-expanded','false');let menu=document.createElement('div');menu.className='select-menu';menu.hidden=true;let search=document.createElement('input');search.placeholder='Search by name or code';search.setAttribute('aria-label','Search options');let list=document.createElement('div');list.className='select-list';list.setAttribute('role','listbox');let selected='';function paint(){b.replaceChildren();let text=document.createElement('span');text.className='select-value';let l=document.createElement('span');l.textContent=label;if(selected)l.className='raised';b.setAttribute('aria-label',selected?label+': '+selected.slice(1).join(' '):label);text.append(l);if(selected){let a=document.createElement('span');a.textContent=selected.slice(1).join(' ');text.append(a)}b.append(text);b.insertAdjacentHTML('beforeend',ic('ChevronDown'))}function render(){list.replaceChildren();for(let o of options.filter(o=>o.join(' ').toLowerCase().includes(search.value.toLowerCase()))){let a=document.createElement('button');a.type='button';a.setAttribute('role','option');a.setAttribute('aria-selected',String(selected===o));let name=document.createElement('span');name.textContent=o[1];let code=document.createElement('span');code.textContent=o[2];a.append(name,code);if(selected===o)a.insertAdjacentHTML('beforeend',ic('Check'));a.onclick=()=>{selected=o;paint();menu.hidden=true;b.setAttribute('aria-expanded','false');b.focus()};list.append(a)}if(!list.children.length)list.textContent='No options found'}if(!ix('searchable')){let sr=document.createElement('div');sr.className='select-search';sr.innerHTML=ic('Search');sr.append(search);menu.append(sr);}menu.append(list);b.onclick=()=>{menu.hidden=!menu.hidden;b.setAttribute('aria-expanded',String(!menu.hidden));search.value='';render();if(!menu.hidden)(ix('searchable')?list.firstElementChild:search)?.focus()};root.onkeydown=e=>{if(e.key==='Escape'){menu.hidden=true;b.setAttribute('aria-expanded','false');b.focus()}if(e.key==='ArrowDown'||e.key==='ArrowUp'){let items=[...list.querySelectorAll('button')];if(items.length){e.preventDefault();let j=items.indexOf(document.activeElement);items[(j+(e.key==='ArrowDown'?1:-1)+items.length)%items.length].focus()}}};search.oninput=render;root.addEventListener('focusout',e=>{if(e.relatedTarget&&!root.contains(e.relatedTarget)){menu.hidden=true;b.setAttribute('aria-expanded','false')}});paint();root.append(b,menu);host.append(root);reference('import { Select } from "./Select";\n<Select label={'+q(label)+'} options={options} value={value} onChange={setValue}'+(!ix('searchable')?' searchable':'')+(ix('compact')?' compact':'')+(disabled?' disabled':'')+' />');return}
-let kind=v('kind'),root=document.createElement('div');root.className='demo-choice';if(ix('feedback')===2)root.dataset.invalid='';let group=kind.endsWith('Group');if(group){let title=document.createElement('strong');title.textContent=label;root.append(title)}let row=document.createElement('div');if(ix('orientation'))row.className='choice-row';root.append(row);for(let name of group?['Option A','Option B','Option C']:[label]){let lab=document.createElement('label');lab.className='choice';lab.dataset.size=v('sz');let input=document.createElement('input');input.type=kind==='RadioGroup'?'radio':'checkbox';input.name='demo-choice';input.disabled=disabled;input.checked=ix('checked')===1&&(!group||name==='Option A');input.indeterminate=kind==='Checkbox'&&ix('checked')===2;if(kind==='Switch')input.setAttribute('role','switch');let mark=document.createElement('span');mark.className=kind==='Switch'?'track':kind==='RadioGroup'?'mark dot':'mark';let copy=document.createElement('span');copy.className='choice-copy';let title=document.createElement('span');title.className='label';title.textContent=name;copy.append(title);lab.append(input,mark,copy);function sync(){lab.toggleAttribute('data-selected',input.checked);lab.toggleAttribute('data-indeterminate',input.indeterminate);lab.toggleAttribute('data-disabled',disabled);mark.innerHTML=kind==='Switch'?'<span class="thumb"></span>':kind==='RadioGroup'?'':input.indeterminate?'<svg aria-hidden="true" viewBox="0 0 16 16"><path d="M4 8h8"/></svg>':input.checked?'<svg aria-hidden="true" viewBox="0 0 16 16"><path d="m3.5 8 3 3 6-6"/></svg>':'' }input.onchange=()=>{row.querySelectorAll('input').forEach(x=>x.dispatchEvent(new Event('sync')))};input.addEventListener('sync',sync);sync();row.append(lab)}if(ix('feedback')){let msg=document.createElement('p');msg.className=ix('feedback')===2?'choice-error':'choice-description';msg.textContent=ix('feedback')===2?'Choose a valid option.':'Choose your preference.';root.append(msg)}host.append(root);reference('import { '+kind+' } from "./Choices";\n<'+kind+' label={'+q(label)+'} '+(group?'options={options} value={value} onChange={setValue}':'checked={checked} onChange={setChecked}')+(kind==='Switch'?' size="'+v('sz')+'"':'')+(kind==='Checkbox'&&ix('checked')===2?' mixed':'')+(!group&&disabled?' disabled':'')+(group&&ix('orientation')?' horizontal':'')+' />')}
+let host=$('cs'),label=v('customLabel')||'Label',disabled=ix('state')===1,q=JSON.stringify;host.replaceChildren();if(ci===2){let options=v('mode')==='Countries'?countryOptions:[['viewer','Viewer',''],['editor','Editor',''],['admin','Admin','']];let root=document.createElement('div');root.className='demo-select';let b=document.createElement('button');b.className=ix('compact')?'country-code':'blui-select';b.disabled=disabled;b.setAttribute('aria-expanded','false');let menu=document.createElement('div');menu.className='select-menu';menu.hidden=true;let search=document.createElement('input');search.placeholder='Search by name or code';search.setAttribute('aria-label','Search options');let list=document.createElement('div');list.className='select-list';list.setAttribute('role','listbox');list.id='preview-options';list.setAttribute('aria-label',label);b.setAttribute('aria-controls',list.id);b.setAttribute('aria-haspopup','listbox');let selected='';function paint(){b.replaceChildren();let text=document.createElement('span');text.className='select-value';let l=document.createElement('span');l.textContent=label;if(selected)l.className='raised';b.setAttribute('aria-label',selected?label+': '+selected.slice(1).join(' '):label);text.append(l);if(selected){let a=document.createElement('span');a.textContent=selected.slice(1).join(' ');text.append(a)}b.append(text);b.insertAdjacentHTML('beforeend',disclosureIcon())}function render(){list.replaceChildren();for(let o of options.filter(o=>o.join(' ').toLowerCase().includes(search.value.toLowerCase()))){let a=document.createElement('button');a.type='button';a.setAttribute('role','option');a.tabIndex=-1;a.setAttribute('aria-selected',String(selected===o));let name=document.createElement('span');name.textContent=o[1];let code=document.createElement('span');code.textContent=o[2];a.append(name,code);if(selected===o)a.insertAdjacentHTML('beforeend',ic('Check'));a.onclick=()=>{selected=o;paint();menu.hidden=true;b.setAttribute('aria-expanded','false');b.focus()};list.append(a)}if(!list.children.length)list.textContent='No options found'}if(!ix('searchable')){let sr=document.createElement('div');sr.className='select-search';sr.innerHTML=ic('Search');sr.append(search);menu.append(sr);}menu.append(list);b.onclick=()=>{menu.hidden=!menu.hidden;b.setAttribute('aria-expanded',String(!menu.hidden));search.value='';render();if(!menu.hidden)(ix('searchable')?list.firstElementChild:search)?.focus()};root.onkeydown=e=>{if(e.key==='Escape'){menu.hidden=true;b.setAttribute('aria-expanded','false');b.focus()}if(e.key==='ArrowDown'||e.key==='ArrowUp'){let items=[...list.querySelectorAll('button')];if(menu.hidden){e.preventDefault();b.click();return}if(items.length){e.preventDefault();let j=items.indexOf(document.activeElement);if(j<0&&e.key==='ArrowUp')j=0;items[(j+(e.key==='ArrowDown'?1:-1)+items.length)%items.length].focus()}}};search.oninput=render;root.addEventListener('focusout',e=>{if(e.relatedTarget&&!root.contains(e.relatedTarget)){menu.hidden=true;b.setAttribute('aria-expanded','false')}});paint();root.append(b,menu);host.append(root);reference('import { Select } from "./Select";\n<Select label={'+q(label)+'} options={options} value={value} onChange={setValue}'+(!ix('searchable')?' searchable':'')+(ix('compact')?' compact':'')+(disabled?' disabled':'')+' />');return}
+let kind=v('kind'),root=document.createElement('div');root.className='demo-choice';if(ix('feedback')===2)root.dataset.invalid='';let group=kind.endsWith('Group');if(group){root.setAttribute('role',kind==='RadioGroup'?'radiogroup':'group');root.setAttribute('aria-labelledby','choice-title');let title=document.createElement('strong');title.id='choice-title';title.textContent=label;root.append(title)}let row=document.createElement('div');if(group&&ix('orientation'))row.className='choice-row';root.append(row);for(let name of group?['Option A','Option B','Option C']:[label]){let lab=document.createElement('label');lab.className='choice';if(kind==='Switch')lab.dataset.size=v('sz');let input=document.createElement('input');input.type=kind==='RadioGroup'?'radio':'checkbox';input.name='demo-choice';input.disabled=disabled;input.checked=ix('checked')===1&&(!group||name==='Option A');input.indeterminate=kind==='Checkbox'&&ix('checked')===2;if(kind==='Switch')input.setAttribute('role','switch');let mark=document.createElement('span');mark.className=kind==='Switch'?'track':kind==='RadioGroup'?'mark dot':'mark';let copy=document.createElement('span');copy.className='choice-copy';let title=document.createElement('span');title.className='label';title.textContent=name;copy.append(title);lab.append(input,mark,copy);function sync(){lab.toggleAttribute('data-selected',input.checked);lab.toggleAttribute('data-indeterminate',input.indeterminate);lab.toggleAttribute('data-disabled',disabled);mark.innerHTML=kind==='Switch'?'<span class="thumb"></span>':kind==='RadioGroup'?'':input.indeterminate?'<svg aria-hidden="true" viewBox="0 0 16 16"><path d="M4 8h8"/></svg>':input.checked?'<svg aria-hidden="true" viewBox="0 0 16 16"><path d="m3.5 8 3 3 6-6"/></svg>':'' }input.onchange=()=>{row.querySelectorAll('input').forEach(x=>x.dispatchEvent(new Event('sync')))};input.addEventListener('sync',sync);sync();row.append(lab)}if(ix('feedback')){let msg=document.createElement('p');msg.className=ix('feedback')===2?'choice-error':'choice-description';msg.textContent=ix('feedback')===2?'Choose a valid option.':'Choose your preference.';msg.id='choice-feedback';root.setAttribute('aria-describedby',msg.id);root.append(msg)}host.append(root);reference('import { '+kind+' } from "./Choices";\n<'+kind+' label={'+q(label)+'} '+(group?'options={options} value={value} onChange={setValue}':'checked={checked} onChange={setChecked}')+(kind==='Switch'?' size="'+v('sz')+'"':'')+(kind==='Checkbox'&&ix('checked')===2?' mixed':'')+(!group&&disabled?' disabled':'')+(group&&ix('orientation')?' horizontal':'')+' />')}
 
-function legacyControls(i){ci=i;$('cp').innerHTML=i?sel('kind','Type',['text','email','password','search','tel','url','number','multiline'])+sel('state','State',['Empty','Disabled','Read only','Hover','Focused empty','Focused','Typing','Filled'])+sel('feedback','Feedback',['None','helper','error','warning','success','loading'])+sel('slot','Leading icon',['None','Icon'])+sel('ruleset','Password requirements',['Off','On'])+sel('country','Country',['None','IN','US','GB'])+ '<label>Label<input id="customLabel" value="Field label"></label><label>Initial value<input id="v46Initial" placeholder="Optional sample value"></label><label>Rows<input id="rows" type="number" min="2" max="10" value="3"></label><label>Name<input id="fieldName"></label><label>Autocomplete<input id="autoComplete"></label>':sel('variant','Variant',['primary','secondary','tertiary','outline','ghost','danger','danger-soft'])+sel('sz','Size',['sm','md','lg'],1)+sel('state','State',['Default','Disabled','Pending','Hover','Pressed','Focus'])+sel('slot','Content',['Label','Leading icon','Icon only'])+'<label>Label<input id="customLabel" value="Add item"></label>';$('cp').oninput=component;component()}
+function legacyControls(i){ci=i;$('cp').innerHTML=i?sel('kind','Type',['text','email','password','search','tel','url','number','multiline'])+sel('state','State',['Empty','Disabled','Read only','Hover','Focused empty','Focused','Typing','Filled'])+sel('feedback','Feedback',['None','helper','error','warning','success','loading'])+sel('slot','Leading icon',['None','Icon'])+sel('ruleset','Password requirements',['Off','On'])+sel('country','Country',['None',...countryOptions.map(x=>x[0])])+ '<label>Label<input id="customLabel" value="Field label"></label><label>Initial value<input id="v46Initial" placeholder="Optional sample value"></label><label>Rows<input id="rows" type="number" min="2" max="10" value="3"></label><label>Name<input id="fieldName"></label><label>Autocomplete<input id="autoComplete"></label>':sel('variant','Variant',['primary','secondary','tertiary','outline','ghost','danger','danger-soft'])+sel('sz','Size',['sm','md','lg'],1)+sel('state','State',['Default','Disabled','Pending','Hover','Pressed','Focus'])+sel('slot','Content',['Label','Leading icon','Icon only'])+'<label>Label<input id="customLabel" value="Add item"></label>';$('cp').oninput=component;component()}
 function legacyComponent(){let s=$('cs'),label=v('customLabel')||'Label',state=ix('state'),q=JSON.stringify,code='';s.replaceChildren();if(!ci){let b=document.createElement('button'),variant=v('variant'),size=v('sz'),slot=ix('slot');b.className='live-button';b.dataset.variant=variant;b.dataset.iconOnly=String(slot===2);b.dataset.pending=String(state===2);b.dataset.preview=v('state');if(state===2)b.setAttribute('aria-busy','true');
 const family=variant==='primary'?'primary':variant==='secondary'?'secondary':variant==='danger'?'destructive':'tertiary';
 b.style.setProperty('--d44-button-hover',variant==='danger-soft'?'color-mix(in srgb,var(--blui-feedback-error-surface) 85%,var(--blui-feedback-error-text))':'var(--blui-action-'+family+'-hover)');
 b.style.setProperty('--d44-button-pressed',variant==='danger-soft'?'color-mix(in srgb,var(--blui-feedback-error-surface) 75%,var(--blui-feedback-error-text))':'var(--blui-action-'+family+'-pressed)');
-b.style.background=['var(--blui-action-primary-default)','var(--blui-action-secondary-default)','var(--blui-action-tertiary-default)','transparent','transparent','var(--blui-action-destructive-default)','var(--blui-feedback-error-surface)'][ix('variant')];b.style.color=['var(--blui-action-primary-text)','var(--blui-action-secondary-text)','var(--blui-action-tertiary-text)','var(--blui-action-tertiary-text)','var(--blui-action-tertiary-text)','var(--blui-action-destructive-text)','var(--blui-feedback-error-text)'][ix('variant')];b.style.minHeight='var(--size-control-height-'+size+')';b.style.height='auto';b.disabled=state===1||state===2;b.setAttribute('aria-label',label);if(slot||state===2)b.insertAdjacentHTML('beforeend',ic(state===2?'RefreshCw':'Plus'));if(slot!==2)b.append(document.createTextNode(label));s.append(b);b.onclick=()=>tell('Button pressed');code='import { Button } from "./Button";\n'+(slot?'import { Plus } from "lucide-react";\n':'')+'\n<Button label={'+q(label)+'} variant="'+variant+'" size="'+size+'"'+(slot?' icon={Plus}':'')+(slot===2?' iconOnly':'')+(state===1?' isDisabled':state===2?' isPending':'')+' onPress={() => console.log("Pressed")} />';}else{let kind=v('kind'),feedback=v('feedback'),wrap=document.createElement('div'),lab=document.createElement('label'),b=document.createElement(kind==='multiline'?'textarea':'input');wrap.style.width='min(100%,360px)';lab.textContent=label;lab.style.display='block';b.type=kind==='number'?'text':kind==='multiline'?'text':kind;b.rows=Number(v('rows'))||3;b.disabled=state===1;b.readOnly=state===2;b.style.width='100%';lab.append(b);wrap.append(lab);s.append(wrap);let msg=document.createElement('small');wrap.append(msg);msg.textContent=feedback==='None'?'':feedback+': Example feedback';if(feedback==='error')b.setAttribute('aria-invalid','true');if(ix('slot'))lab.insertAdjacentHTML('afterbegin',ic('Search'));if(kind==='password'||kind==='search'){let a=document.createElement('button');a.textContent=kind==='password'?'Show / hide':'Clear';a.disabled=state===1||(kind==='search'&&state===2);a.onclick=()=>{if(kind==='password')b.type=b.type==='password'?'text':'password';else{b.value='';b.dispatchEvent(new Event('input'));b.focus()}};wrap.append(a)}if(kind==='tel'&&v('country')!=='None'){let a=document.createElement('select');for(let k of ['IN','US','GB'])a.add(new Option(k,k));a.value=v('country');a.disabled=state!==0;wrap.prepend(a)}let rule=ix('ruleset')===1;let r=document.createElement('small');wrap.append(r);b.oninput=()=>{if(kind==='number'&&!/^\d*$/.test(b.value))b.value=b.dataset.last||'';else b.dataset.last=b.value;if(rule)r.textContent=(b.value.length>=8?'1':'0')+' of 1 requirements met (8 characters)'};b.oninput();code='import { useState } from "react";\nimport { TextField } from "./TextField";\n'+(ix('slot')?'import { Search } from "lucide-react";\n':'')+'\nexport function Example() {\n  const [value, setValue] = useState("");\n'+(kind==='tel'&&v('country')!=='None'?'  const [country, setCountry] = useState<import("libphonenumber-js").CountryCode>("'+v('country')+'");\n':'')+'  return <TextField label={'+q(label)+'} value={value} onChange={setValue}'+(kind==='multiline'?' rows={'+b.rows+'}':' type="'+kind+'"')+(state===1?' disabled':state===2?' readOnly':'')+(ix('slot')?' icon={Search}':'')+(feedback!=='None'?' feedback={{ kind: "'+feedback+'", message: "Example feedback" }}':'')+(rule?' rules={[{ label: "8 characters", passes: value => value.length >= 8 }]}':'')+(kind==='tel'&&v('country')!=='None'?' country={country} onCountryChange={setCountry}':'')+(v('fieldName')?' name={'+q(v('fieldName'))+'}':'')+(v('autoComplete')?' autoComplete={'+q(v('autoComplete'))+'}':'')+' />;\n}';}reference(code)}
+b.style.background=['var(--blui-action-primary-default)','var(--blui-action-secondary-default)','var(--blui-action-tertiary-default)','transparent','transparent','var(--blui-action-destructive-default)','var(--blui-feedback-error-surface)'][ix('variant')];b.style.color=['var(--blui-action-primary-text)','var(--blui-action-secondary-text)','var(--blui-action-tertiary-text)','var(--blui-action-tertiary-text)','var(--blui-action-tertiary-text)','var(--blui-action-destructive-text)','var(--blui-feedback-error-text)'][ix('variant')];b.style.minHeight='var(--size-control-height-'+size+')';b.style.height='auto';b.disabled=state===1||state===2;b.setAttribute('aria-label',label);if(slot||state===2)b.insertAdjacentHTML('beforeend',ic(state===2?'RefreshCw':'Plus'));if(slot!==2)b.append(document.createTextNode(label));s.append(b);b.onclick=()=>tell('Button pressed');code='import { Button } from "./Button";\n'+(slot?'import { Plus } from "lucide-react";\n':'')+'\n<Button label={'+q(label)+'} variant="'+variant+'" size="'+size+'"'+(slot?' icon={Plus}':'')+(slot===2?' iconOnly':'')+(state===1?' isDisabled':state===2?' isPending':'')+' onPress={() => console.log("Pressed")} />';}else{let kind=v('kind'),feedback=v('feedback'),wrap=document.createElement('div'),lab=document.createElement('label'),b=document.createElement(kind==='multiline'?'textarea':'input');wrap.style.width='min(100%,360px)';lab.textContent=label;lab.style.display='block';if(kind!=='multiline')b.type=kind==='number'?'text':kind;b.rows=Number(v('rows'))||3;b.disabled=state===1;b.readOnly=state===2;b.style.width='100%';lab.append(b);wrap.append(lab);s.append(wrap);let msg=document.createElement('small');wrap.append(msg);msg.textContent=feedback==='None'?'':feedback+': Example feedback';if(feedback==='error')b.setAttribute('aria-invalid','true');if(ix('slot'))lab.insertAdjacentHTML('afterbegin',ic('Search'));if(kind==='password'||kind==='search'){let a=document.createElement('button');a.textContent=kind==='password'?'Show / hide':'Clear';a.disabled=state===1||(kind==='search'&&state===2);a.onclick=()=>{if(kind==='password')b.type=b.type==='password'?'text':'password';else{b.value='';b.dispatchEvent(new Event('input'));b.focus()}};wrap.append(a)}if(kind==='tel'&&v('country')!=='None'){let a=document.createElement('select');for(let k of ['IN','US','GB'])a.add(new Option(k,k));a.value=v('country');a.disabled=state!==0;wrap.prepend(a)}let rule=ix('ruleset')===1;let r=document.createElement('small');wrap.append(r);b.oninput=()=>{if(kind==='number'&&!/^\d*$/.test(b.value))b.value=b.dataset.last||'';else b.dataset.last=b.value;if(rule)r.textContent=(b.value.length>=8?'1':'0')+' of 1 requirements met (8 characters)'};b.oninput();code='import { useState } from "react";\nimport { TextField } from "./TextField";\n'+(ix('slot')?'import { Search } from "lucide-react";\n':'')+'\nexport function Example() {\n  const [value, setValue] = useState("");\n'+(kind==='tel'&&v('country')!=='None'?'  const [country, setCountry] = useState<import("libphonenumber-js").CountryCode>("'+v('country')+'");\n':'')+'  return <TextField label={'+q(label)+'} value={value} onChange={setValue}'+(kind==='multiline'?' rows={'+b.rows+'}':' type="'+kind+'"')+(state===1?' disabled':state===2?' readOnly':'')+(ix('slot')?' icon={Search}':'')+(feedback!=='None'?' feedback={{ kind: "'+feedback+'", message: "Example feedback" }}':'')+(rule?' rules={[{ label: "8 characters", passes: value => value.length >= 8 }]}':'')+(kind==='tel'&&v('country')!=='None'?' country={country} onCountryChange={setCountry}':'')+(v('fieldName')?' name={'+q(v('fieldName'))+'}':'')+(v('autoComplete')?' autoComplete={'+q(v('autoComplete'))+'}':'')+' />;\n}';}reference(code)}
 const specs=[{name:'Button',purpose:'Trigger a single action. Use a primary button for the main task and a danger button for a destructive action.',variants:['primary','secondary','tertiary','outline','ghost','danger','danger-soft'],states:['default','disabled','loading'],content:['label','prefix','suffix','both','icon only'],accessibility:'Give every icon-only button an accessible name. Preserve keyboard focus and prevent repeated submissions while pending.'},{name:'Input',purpose:'Collect one email address. Keep the label visible and explain how to correct invalid input.',variants:['primary','secondary','underlined (Blui extension)'],states:['default','error','disabled','read only'],accessibility:'Connect help and error messages with aria-describedby. Set aria-invalid when validation fails.'}]
 const manifest={name:'Blui',status:'HTML preview',foundations:f,devices,heightsPx:{small:[32,32,40,44],medium:[40,40,44,48],large:[48,48,48,48]},primitives:specs,components:[{name:'Invite form',uses:['Input','Role selector','Button']},{name:'Access list',uses:['Avatar','Role selector','Button']}],screens:[{name:'Team access',uses:['Invite form','Access list']}],supportingElements:['Avatar','Role selector'],brandColors:Object.fromEntries(['Cobalt','Carbon','Ice','Cloud'].map((n,i)=>[n,colors[i]]))}
 
@@ -531,15 +546,15 @@ function refreshLists(skip){d42RefreshLists(skip)}
 function pattern(i){
  pi=i;const data=d42Patterns[i];if(!data)return;
  $('patternDocTitle').textContent=data.name;$('patternDocLead').textContent=data.summary;
- $('patternDocIntro').innerHTML='<div class="d42-hero"><div><h2>'+data.name+'</h2><p>'+data.summary+'</p><div class="d42-inline-links"><a href="#components">All patterns ↗</a><a href="#screens">See screen example ↗</a></div></div><div class="d42-hero-art">'+d42Specimen(['signup','avatar','checkbox-group','accordion-group'][i])+'</div></div>'+d42Toc([['patternAnatomy','Anatomy'],['patternDemo','Interactive example'],['patternBehavior','Behavior'],['patternBest','Best practices'],['patternSpecs','Specs']]);
+ $('patternDocIntro').innerHTML='<div class="d42-hero"><div><h2>'+data.name+'</h2><p>'+data.summary+'</p><div class="d42-inline-links"><a href="#components">All patterns</a><a href="#screens">See screen example</a></div></div><div class="d42-hero-art">'+d42Specimen(['signup','avatar','checkbox-group','accordion-group'][i])+'</div></div>'+d42Toc([['patternAnatomy','Anatomy'],['patternDemo','Interactive example'],['patternBehavior','Behavior'],['patternBest','Best practices'],['patternSpecs','Specs']]);
  $('patternBefore').innerHTML='<section id="patternAnatomy" class="ref-block"><h2>Anatomy</h2><div class="d42-anatomy"><div class="d42-hero-art">'+d42Specimen(['signup','avatar','checkbox-group','accordion-group'][i])+'</div><ol class="d42-anatomy-list">'+data.anatomy.map((n,j)=>'<li><span class="d42-num">'+(j+1)+'</span>'+n+'</li>').join('')+'</ol></div></section>';
  $('patternStage').innerHTML='<div class="d42-preview-card"><div><h3>'+['Add a teammate','Project members','Project members','Frequently asked questions'][i]+'</h3><p>'+['Invite an address using sample data.','Change a role or remove a member.','Select members to make a shared change.','Open the sections that are relevant to you.'][i]+'</p></div><div id="'+['pieceForm','pieceList','pieceBulk','pieceDisclosure'][i]+'"></div></div>';
- if(i===0)form($('pieceForm'));else if(i===1)list($('pieceList'));else if(i===2)d42Bulk($('pieceBulk'));else $('pieceDisclosure').innerHTML='<div class="d42-faq"><details><summary>How do I invite someone?</summary><p>Open the invite form, enter a sample address and choose a role.</p></details><details><summary>Can I change access later?</summary><p>Yes. Choose a role or select multiple members to apply a shared change.</p></details><details><summary>What happens if I remove access?</summary><p>A confirmation explains the change before it is applied.</p></details></div>';
- $('patternAfter').innerHTML='<section id="patternBehavior" class="ref-block"><h2>Behavior</h2><ol class="d42-anatomy-list">'+data.behavior.map((x,j)=>'<li><span class="d42-num">'+(j+1)+'</span>'+x+'</li>').join('')+'</ol></section><section id="patternBest" class="ref-block"><h2>Best practices</h2>'+d42BestPractices(data)+'</section><section id="patternSpecs" class="ref-block"><h2>Specs and building blocks</h2><p>Use the responsive layout, form gaps, control targets and semantic states documented in Blui. This is a composition of the existing component references.</p>'+d42TokenTable([['Content inset','--space-layout-content-padding'],['Group gap','--space-layout-group-gap'],['Form gap','--space-layout-form-gap'],['Selection target','--size-target-minimum'],['List row','--size-list-row-default'],['Panel shape','--radius-card']])+'<div class="d42-inline-links">'+data.uses.map(slug=>'<a href="#component/'+slug+'">'+(componentRegistry?.find(e=>e.slug===slug)?.name||slug)+' ↗</a>').join('')+'</div></section>';
+ if(i===0)form($('pieceForm'));else if(i===1)list($('pieceList'));else if(i===2)d42Bulk($('pieceBulk'));else $('pieceDisclosure').innerHTML='<div class="d42-faq"><details><summary>How do I invite someone?'+disclosureIcon()+'</summary><p>Open the invite form, enter a sample address and choose a role.</p></details><details><summary>Can I change access later?'+disclosureIcon()+'</summary><p>Yes. Choose a role or select multiple members to apply a shared change.</p></details><details><summary>What happens if I remove access?'+disclosureIcon()+'</summary><p>A confirmation explains the change before it is applied.</p></details></div>';
+ $('patternAfter').innerHTML='<section id="patternBehavior" class="ref-block"><h2>Behavior</h2><ol class="d42-anatomy-list">'+data.behavior.map((x,j)=>'<li><span class="d42-num">'+(j+1)+'</span>'+x+'</li>').join('')+'</ol></section><section id="patternBest" class="ref-block"><h2>Best practices</h2>'+d42BestPractices(data)+'</section><section id="patternSpecs" class="ref-block"><h2>Specs and building blocks</h2><p>Use the responsive layout, form gaps, control targets and semantic states documented in Blui. This is a composition of the existing component references.</p>'+d42TokenTable([['Content inset','--space-layout-content-padding'],['Group gap','--space-layout-group-gap'],['Form gap','--space-layout-form-gap'],['Selection target','--size-target-minimum'],['List row','--size-list-row-default'],['Panel shape','--radius-card']])+'<div class="d42-inline-links">'+data.uses.map(slug=>'<a href="#component/'+slug+'">'+(componentRegistry?.find(e=>e.slug===slug)?.name||slug)+'</a>').join('')+'</div></section>';
  d42BindToc($('pattern-reference'));
 }
 function d42PatternDirectory(){
- $('patternDirectory').innerHTML=d42Patterns.map((p,i)=>'<a class="d42-pattern-card" href="#patterns/'+p.slug+'"><div class="d42-row-art">'+d42Specimen(['signup','avatar','checkbox-group','accordion-group'][i])+'</div><span><h2>'+p.name+'</h2><p>'+p.summary+'</p><span class="d42-inline-links">Read guidelines ↗</span></span></a>').join('');
+ $('patternDirectory').innerHTML=d42Patterns.map((p,i)=>'<a class="d42-pattern-card" href="#patterns/'+p.slug+'"><div class="d42-row-art">'+d42Specimen(['signup','avatar','checkbox-group','accordion-group'][i])+'</div><span><h2>'+p.name+'</h2><p>'+p.summary+'</p><span class="d42-inline-links">Read guidelines</span></span></a>').join('');
  $('patternNav').innerHTML=d42Patterns.map(p=>'<a href="#patterns/'+p.slug+'">'+p.name+'</a>').join('');
 }
 function viewport(i){
@@ -710,7 +725,7 @@ function renderIconReference(){
     strokeWidth={1.5}
     aria-hidden="true"
   /&gt;
-&lt;/button&gt;</code></pre></div><div><h3>Token mapping</h3><dl><div><dt>Glyph</dt><dd><code>search</code></dd></div><div><dt>Size</dt><dd><code>size/icon/lg</code></dd></div><div><dt>Color</dt><dd><code>color/icon/primary</code></dd></div><div><dt>Stroke</dt><dd><code>1.5</code></dd></div></dl></div></div><div class="icon-resource-links"><button type="button" data-jump="foundationPreview">Explore icon preview <span aria-hidden="true">↑</span></button><a href="https://lucide.dev/icons/" target="_blank" rel="noopener noreferrer">Browse Lucide icons <span aria-hidden="true">↗</span></a></div></section>
+&lt;/button&gt;</code></pre></div><div><h3>Token mapping</h3><dl><div><dt>Glyph</dt><dd><code>search</code></dd></div><div><dt>Size</dt><dd><code>size/icon/lg</code></dd></div><div><dt>Color</dt><dd><code>color/icon/primary</code></dd></div><div><dt>Stroke</dt><dd><code>1.5</code></dd></div></dl></div></div><div class="icon-resource-links"><button type="button" data-jump="foundationPreview">Explore icon preview</button><a href="https://lucide.dev/icons/" target="_blank" rel="noopener noreferrer">Browse Lucide icons</a></div></section>
  </div>`;
  [before,after].forEach(root=>root.querySelectorAll('[data-jump]').forEach(b=>b.addEventListener('click',()=>$(b.dataset.jump).scrollIntoView({block:'start'}))));
 }
@@ -941,7 +956,7 @@ function renderMotionReference(){
 }
 @media (prefers-reduced-motion: reduce) {
   .control { transition: none; }
-}</code></pre></article><article><h3>Token structure</h3><dl><div><dt>Primitive duration</dt><dd><code>motion/duration/short/2</code></dd></div><div><dt>Primitive easing</dt><dd><code>motion/easing/standard</code></dd></div><div><dt>Semantic recipe</dt><dd><code>motion/feedback/hover</code></dd></div><div><dt>Reduced mode</dt><dd>0 ms</dd></div></dl></article></div><div class="motion-resources"><button type="button" data-jump="motionDurations">Duration tokens ↑</button><button type="button" data-jump="motionEasings">Easing tokens ↑</button><button type="button" data-jump="foundationPreview">Interactive preview ↑</button></div></section>
+}</code></pre></article><article><h3>Token structure</h3><dl><div><dt>Primitive duration</dt><dd><code>motion/duration/short/2</code></dd></div><div><dt>Primitive easing</dt><dd><code>motion/easing/standard</code></dd></div><div><dt>Semantic recipe</dt><dd><code>motion/feedback/hover</code></dd></div><div><dt>Reduced mode</dt><dd>0 ms</dd></div></dl></article></div><div class="motion-resources"><button type="button" data-jump="motionDurations">Duration tokens</button><button type="button" data-jump="motionEasings">Easing tokens</button><button type="button" data-jump="foundationPreview">Interactive preview</button></div></section>
  </div>`;
  // Each example is independent and cancelable. None of the new animations loops.
  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
@@ -1031,7 +1046,8 @@ function renderTypeReference(i){
 }
 const dsBranch='React source snapshot';
 const dsSource=file=>'#develop';
-const dsFigma='https://www.figma.com/design/nfEqaKrjLB3syeCK0CJQE6/Blui.?node-id=99-15';
+const componentPages={"button": "37-139", "input": "42-960", "select": "61-436", "checkbox": "66-2", "checkbox-group": "66-2", "radio-group": "66-2", "switch": "66-2", "signup": "82-38", "accordion": "99-15", "accordion-group": "99-15", "alert": "99-49", "alert-dialog": "99-49", "avatar": "99-106", "calendar": "113-15", "container": "145-15", "stack": "145-15", "box": "166-2", "flex": "166-2", "grid": "166-2", "grid-item": "166-2", "divider": "169-2", "spacer": "169-2", "scroll-area": "176-2", "panel-group": "185-2", "resizable-panel": "185-2", "resize-handle": "185-2"};
+const dsFigma=slug=>'https://www.figma.com/design/nfEqaKrjLB3syeCK0CJQE6/Blui.?node-id='+componentPages[slug];
 const dsLegacy={
  button:['Button.tsx','Primary, secondary, tertiary, outline, ghost, danger, danger soft','Default, disabled, pending; hover, press and keyboard focus','Small, medium, large; label, leading icon and icon-only'],
  input:['TextField.tsx','Text, email, password, search, telephone, URL, quantity, text area','Empty, hover, focused empty, focused, typing, filled, disabled, read-only; helper, error, warning, success, loading','Label and value, calling code, leading icon, trailing action, feedback, password requirements'],
@@ -1056,14 +1072,14 @@ function dsSetup(entry){
  const check=(id,label,checked=false)=>'<label class="ds-check"><input type="checkbox" id="'+id+'" '+(checked?'checked':'')+'> <span>'+label+'</span></label>';
  const heading='<h3>Preview controls</h3>';
  if(entry.preview==='pending'){
-   panel.innerHTML='<h3>Reference status</h3><p>Listed in your Figma component inventory. The component design and React implementation have not been independently retrieved here.</p><a href="#develop" target="_blank" rel="noopener noreferrer">View React downloads ↗</a>';
+   panel.innerHTML='<h3>Reference status</h3><p>Listed in your Figma component inventory. The component design and React implementation have not been independently retrieved here.</p><a href="#develop" target="_blank" rel="noopener noreferrer">View React downloads</a>';
    host.innerHTML='<div class="ds-empty-reference">'+ic(entry.icon)+'<h3>'+entry.name+'</h3><p>Detailed component preview will be added when its variants and source are available.</p></div>';return;
  }
  if(entry.preview==='accordion')panel.innerHTML=heading+sel('dsDevice','Device',['Desktop','Laptop','Tablet','Mobile'])+sel('dsState','Initial state',['Collapsed','Expanded','Hover','Focus','Disabled'],entry.slug==='accordion-group'?1:0)+check('dsLead','Show leading icon',true)+(entry.slug==='accordion-group'?check('dsMultiple','Allow multiple open panels',false):'')+textField('dsTitle','Title','How do I get started?')+textField('dsBody','Content','Explore the foundations, then choose a component that fits your task.');
  if(entry.preview==='alert')panel.innerHTML=heading+sel('dsTone','Tone',['default','info','success','warning','error'],2)+textField('dsTitle','Title','Changes saved')+textField('dsBody','Description','Your changes are ready to use.')+check('dsAction','Show action')+check('dsDismiss','Allow dismissal',true)+check('dsUrgent','Urgent announcement');
- if(entry.preview==='avatar')panel.innerHTML=heading+sel('dsSize','Size',['xs','sm','md','lg','xl','2xl'],2)+sel('dsTone','Tone',['accent','default','success','warning','danger'])+sel('dsSurface','Surface',['soft','plain'])+textField('dsTitle','Name','Maya Chen')+sel('dsAvatarContent','Content',['Initials','Fallback icon'])+check('dsDecorative','Decorative');
+ if(entry.preview==='avatar')panel.innerHTML=heading+sel('dsSize','Size',['xs','sm','md','lg','xl','2xl'],2)+sel('dsTone','Tone',['accent','default','success','warning','danger'])+sel('dsSurface','Surface',['soft','plain'])+textField('dsTitle','Name','Maya Chen')+sel('dsAvatarContent','Content',['Initials','Fallback icon','Photo'])+check('dsDecorative','Decorative');
  if(entry.preview==='dialog')panel.innerHTML=heading+sel('dsAlign','Alignment',['left','center'])+sel('dsFooter','Footer',['horizontal','vertical','actions'])+textField('dsTitle','Title','Remove member?')+textField('dsBody','Description','This member will lose access to the project.')+check('dsClose','Show close button',true);
- if(entry.preview==='signup'){panel.innerHTML='<h3>Try the sign-up flow</h3><p>Use sample data only. The form validates locally, simulates submission and never creates an online account.</p><button type="button" id="dsReset">Reset form</button>'; $('dsReset').onclick=()=>dsRender(entry);}
+ if(entry.preview==='signup'){panel.innerHTML='<h3>Try the sign-up flow</h3><p>Use sample data only. The form validates locally, simulates submission and never creates an online account.</p>';}
  else panel.oninput=()=>dsRender(entry);
  dsRender(entry);
 }
@@ -1095,8 +1111,8 @@ function dsRender(entry){
    reference('import { Alert } from "./Alert";\n\n<Alert tone='+q(tone)+' title={'+q(title)+'} description={'+q(body)+'}'+(checked('dsUrgent')?' urgent':'')+(checked('dsAction')?' action={{ label: "View details", onPress: handleAction }}':'')+(checked('dsDismiss')?' onDismiss={handleDismiss}':'')+' />');
  }else if(entry.preview==='avatar'){
    const size=read('dsSize'),tone=read('dsTone'),surface=read('dsSurface'),name=read('dsAvatarContent')==='Fallback icon'?'':title.trim(),sizes={xs:[24,12],sm:[32,12],md:[40,14],lg:[48,16],xl:[64,18],'2xl':[96,18]};
-   stage.innerHTML='<div class="ds-avatar-preview"><div class="ds-avatar"></div><p></p></div>';const avatar=stage.querySelector('.ds-avatar');avatar.style.setProperty('--av-size',sizes[size][0]+'px');avatar.style.setProperty('--av-label',sizes[size][1]+'px');avatar.dataset.tone=tone;avatar.dataset.surface=surface;avatar.setAttribute('role','img');avatar.setAttribute('aria-label',name||'User');if(checked('dsDecorative'))avatar.setAttribute('aria-hidden','true');const words=name.split(/\s+/);const initials=[words[0],words.length>1?words.at(-1):''].map(word=>Array.from(word||'')[0]||'').join('').toUpperCase();if(initials)avatar.textContent=initials;else avatar.innerHTML=ic('User');stage.querySelector('p').textContent=size+' · '+sizes[size][0]+' × '+sizes[size][0]+' px';
-   reference('import { Avatar } from "./Avatar";\n\n<Avatar name={'+q(name)+'} size='+q(size)+' tone='+q(tone)+' surface='+q(surface)+(checked('dsDecorative')?' decorative':'')+' />');
+   stage.innerHTML='<div class="ds-avatar-preview"><div class="ds-avatar"></div><p></p></div>';const avatar=stage.querySelector('.ds-avatar');avatar.style.setProperty('--av-size',sizes[size][0]+'px');avatar.style.setProperty('--av-label',sizes[size][1]+'px');avatar.dataset.tone=tone;avatar.dataset.surface=surface;avatar.setAttribute('role','img');avatar.setAttribute('aria-label',name||'User');if(checked('dsDecorative'))avatar.setAttribute('aria-hidden','true');const words=name.split(/\s+/);const initials=[words[0],words.length>1?words.at(-1):''].map(word=>Array.from(word||'')[0]||'').join('').toUpperCase();if(read('dsAvatarContent')==='Photo')avatar.innerHTML='<img src="assets/media/avatar-sample.jpg" alt="">';else if(initials)avatar.textContent=initials;else avatar.innerHTML=ic('User');stage.querySelector('p').textContent=size+' · '+sizes[size][0]+' × '+sizes[size][0]+' px';
+   reference('import { Avatar } from "./Avatar";\n\n<Avatar '+(read('dsAvatarContent')==='Photo'?'src="/avatar-sample.jpg" ':'')+'name={'+q(name)+'} size='+q(size)+' tone='+q(tone)+' surface='+q(surface)+(checked('dsDecorative')?' decorative':'')+' />');
  }else if(entry.preview==='dialog'){
    stage.innerHTML='<div class="ds-dialog-open"><button type="button" class="btn" id="dsOpenDialog">Remove member</button><p role="status" id="dsDialogResult">Open the dialog to try its actions.</p></div><dialog class="ds-dialog" role="alertdialog" aria-labelledby="dsDialogTitle" aria-describedby="dsDialogDesc"><div class="ds-dialog-head"><div class="ds-dialog-icon">'+ic('Trash2')+'</div><h3 id="dsDialogTitle"></h3><p id="dsDialogDesc"></p>'+(checked('dsClose')?'<button type="button" class="ds-close" aria-label="Close dialog">'+ic('X')+'</button>':'')+'</div><footer><button type="button" autofocus class="btn" id="dsCancel">Cancel</button><button type="button" class="ds-danger" id="dsConfirm">Remove member</button></footer></dialog>';
    const dialog=stage.querySelector('dialog');dialog.dataset.align=read('dsAlign');dialog.querySelector('footer').dataset.layout=read('dsFooter');$('dsDialogTitle').textContent=title;$('dsDialogDesc').textContent=body;
@@ -1106,15 +1122,38 @@ function dsRender(entry){
    const field=(id,label,type='text',required=true)=>'<div class="blui-field"><div class="field-control"><div class="field-stack"><label class="label" for="dsSignup'+id+'">'+label+'</label><input class="input" name="'+id+'" id="dsSignup'+id+'" type="'+type+'" placeholder=" " autocomplete="off" '+(required?'required':'')+'></div></div></div>';
    stage.innerHTML='<div class="ds-signup"><h3>Create your account</h3><p>All fields are required except phone. Demo only.</p><form novalidate><fieldset>'+field('Name','Full name')+field('Email','Email address','email')+field('Password','Create password','password')+'<small id="dsPasswordRules">At least 8 characters, one number and one special character.</small>'+field('Phone','Phone number (optional)','tel',false)+'<div class="blui-field"><div class="field-control" data-filled="true"><div class="field-stack"><label class="label" for="dsWorkspace">Workspace</label><select class="input" id="dsWorkspace"><option>Personal</option><option>Team</option></select></div></div></div><fieldset class="ds-signup-group"><legend>Delivery method</legend>'+['Email','Text message','Push notification'].map((label,i)=>'<label class="choice"><input type="radio" name="delivery" value="'+label+'" '+(!i?'checked':'')+'><span class="mark dot"></span><span>'+label+'</span></label>').join('')+'</fieldset><label class="choice"><input type="checkbox" role="switch" id="dsEmailAlerts"><span class="track"></span><span>Email alerts</span></label><label class="choice"><input type="checkbox" required id="dsTerms"><span class="mark"></span><span>I agree to the terms</span></label><button type="submit" class="primary ds-confirm">Create account</button></fieldset><div role="status" class="ds-form-feedback"></div><label class="choice"><input type="checkbox" id="dsFail"><span class="mark"></span><span>Simulate a failed submission</span></label></form></div>';
    const form=stage.querySelector('form'),status=form.querySelector('.ds-form-feedback'),fields=[...form.querySelectorAll('.field-control input')];$('dsSignupPassword').setAttribute('aria-describedby','dsPasswordRules');
+   const phone=$('dsSignupPhone'),prefix=document.createElement('select');
+   prefix.className='country-code country-divider';
+   prefix.setAttribute('aria-label','Country calling code');
+   fillCallingCodes(prefix);
+   const phoneLabel=phone.closest('.field-stack').querySelector('label');
+   form.addEventListener('change',event=>{
+     if(event.target.name==='delivery')phoneLabel.textContent=event.target.value==='Text message'?'Phone number':'Phone number (optional)';
+   });
+   phone.closest('.field-control').prepend(prefix);
+   const password=$('dsSignupPassword'),rules=$('dsPasswordRules');
+   rules.setAttribute('aria-live','polite');
+   function checkPassword(){
+     const value=password.value;
+     const passed=[Array.from(value).length>=8,/\d/.test(value),/[\p{P}\p{S}]/u.test(value)];
+     rules.replaceChildren(...['At least 8 characters','At least 1 number','At least 1 special character'].map((label,i)=>{
+       const row=document.createElement('span');
+       row.textContent=(passed[i]?'✓ Met · ':'○ Needed · ')+label;
+       return row;
+     }));
+     return passed.every(Boolean);
+   }
+   password.addEventListener('input',checkPassword);
+   checkPassword();
    fields.forEach(input=>input.addEventListener('input',()=>{input.closest('.field-control').dataset.filled=String(!!input.value);if(input.getAttribute('aria-invalid')){input.removeAttribute('aria-invalid');input.closest('.blui-field').removeAttribute('data-invalid');}}));
-   form.onsubmit=e=>{e.preventDefault();const p=$('dsSignupPassword').value,phone=$('dsSignupPhone'),delivery=form.elements.delivery.value;let issue=[[$('dsSignupName'),!$('dsSignupName').value.trim(),'Enter your full name.'],[$('dsSignupEmail'),!$('dsSignupEmail').value||!$('dsSignupEmail').validity.valid,'Enter a valid email address.'],[$('dsSignupPassword'),p.length<8||!/\d/.test(p)||! /[^a-zA-Z0-9\s]/.test(p),'Meet all three password requirements.'],[phone,(delivery==='Text message'&&!phone.value.trim())||(!!phone.value.trim()&&!/^[+\d\s()-]{7,20}$/.test(phone.value)),'Enter a valid sample phone number.'],[$('dsTerms'),!$('dsTerms').checked,'Agree to the terms to continue.']].find(x=>x[1]);status.dataset.error=String(!!issue);if(issue){status.textContent=issue[2];issue[0].setAttribute('aria-invalid','true');issue[0].closest('.blui-field')?.setAttribute('data-invalid','');issue[0].focus();return;} const fail=$('dsFail').checked;form.querySelector('fieldset').disabled=true;$('dsFail').disabled=true;status.textContent='Creating your demo account…';setTimeout(()=>{if(!form.isConnected)return;if(fail){form.querySelector('fieldset').disabled=false;$('dsFail').disabled=false;$('dsFail').checked=false;status.dataset.error='true';status.textContent='Could not create the account. Your entries are saved. Try again.';form.querySelector('[type=submit]').focus();}else{$('dsSignupPassword').value='';stage.innerHTML='<div class="ds-empty-reference">'+ic('CircleCheck')+'<h3 tabindex="-1">Account created in the demo</h3><p>No account was created online.</p><button type="button" class="primary">Start again</button></div>';stage.querySelector('h3').focus();stage.querySelector('button').onclick=()=>dsRender(entry);}},900);};
+   form.onsubmit=e=>{e.preventDefault();const delivery=form.elements.delivery.value;let issue=[[$('dsSignupName'),!$('dsSignupName').value.trim(),'Enter your full name.'],[$('dsSignupEmail'),!$('dsSignupEmail').value||!$('dsSignupEmail').validity.valid,'Enter a valid email address.'],[$('dsSignupPassword'),!checkPassword(),'Meet all three password requirements.'],[phone,(delivery==='Text message'&&!phone.value.trim())||(!!phone.value.trim()&&!libphonenumber.isValidPhoneNumber(phone.value,prefix.value)),'Check the number and calling code.'],[$('dsTerms'),!$('dsTerms').checked,'Agree to the terms to continue.']].find(x=>x[1]);status.dataset.error=String(!!issue);if(issue){status.textContent=issue[2];issue[0].setAttribute('aria-invalid','true');issue[0].closest('.blui-field')?.setAttribute('data-invalid','');issue[0].focus();return;} const fail=$('dsFail').checked;form.querySelector('fieldset').disabled=true;$('dsFail').disabled=true;status.textContent='Creating your demo account…';setTimeout(()=>{if(!form.isConnected)return;if(fail){form.querySelector('fieldset').disabled=false;$('dsFail').disabled=false;$('dsFail').checked=false;status.dataset.error='true';status.textContent='Could not create the account. Your entries are saved. Try again.';form.querySelector('[type=submit]').focus();}else{$('dsSignupPassword').value='';stage.innerHTML='<div class="ds-empty-reference">'+ic('CircleCheck')+'<h3 tabindex="-1">Account created in the demo</h3><p>No account was created online.</p><button type="button" class="primary">Start again</button></div>';stage.querySelector('h3').focus();stage.querySelector('button').onclick=()=>dsRender(entry);}},900);};
    reference('import { Signup } from "./Signup";\n\n<Signup />');
  }
 }
 
 const componentRegistry=[
  {slug:'button',name:'Button',family:0,category:'Actions',icon:'MousePointer2',purpose:'Trigger an action or submit a form.',usage:'Use the primary variant for the most important action and a danger variant for destructive actions.',anatomy:'Container, text label, optional icon and visible focus indicator.',access:'Use clear action verbs, name icon-only buttons and prevent repeated submission while pending.'},
- {slug:'input',name:'Input',family:1,category:'Data entry',icon:'TextCursorInput',purpose:'Collect text, contact details, numbers or search terms.',usage:'Choose the field type that matches the expected input. Preserve its accessible name while the visual label is hidden during entry.',anatomy:'Input container, persistent label, editable value, optional icon, feedback and supporting text.',access:'Associate labels, descriptions and errors with the field. Use an appropriate keyboard type.'},
+ {slug:'input',name:'Input',family:1,category:'Data entry',icon:'TextCursorInput',purpose:'Collect text, contact details, numbers or search terms.',usage:'Choose the field type that matches the expected input. Keep the label visible during entry and after focus moves.',anatomy:'Input container, persistent label, editable value, optional icon, feedback and supporting text.',access:'Associate labels, descriptions and errors with the field. Use an appropriate keyboard type.'},
  {slug:'select',name:'Select',family:2,category:'Data entry',icon:'ChevronDown',purpose:'Choose one option from a known set.',usage:'Use a searchable select when the options list is long. Use radio buttons for a small set that should remain visible.',anatomy:'Trigger, label, selected value, disclosure icon, options list and optional search.',access:'Expose the open state, selected option and accessible name. Support keyboard navigation and Escape.'},
  {slug:'checkbox',name:'Checkbox',family:3,kind:'Checkbox',category:'Selection',icon:'Check',purpose:'Independently select or deselect an option.',usage:'Use for independent selections or agreements. Use a mixed state for a parent with partially selected children.',anatomy:'Selection indicator, text label and optional description.',access:'Associate the label; communicate checked, unchecked and mixed states using more than color.'},
  {slug:'checkbox-group',name:'Checkbox group',family:3,kind:'CheckboxGroup',category:'Selection',icon:'Check',purpose:'Choose multiple options from a related set.',usage:'Use a visible group label and one checkbox per option.',anatomy:'Group label, individual checkboxes, item labels and feedback.',access:'Group related inputs with an accessible group name, and preserve logical keyboard order.'},
@@ -1127,8 +1166,8 @@ componentRegistry.push(...dsNew);
 const d42Category={button:'Actions',input:'Data entry',select:'Data entry',checkbox:'Selection','checkbox-group':'Selection','radio-group':'Selection',switch:'Selection',signup:'Forms',accordion:'Disclosure','accordion-group':'Disclosure',alert:'Feedback','alert-dialog':'Feedback',avatar:'Identity'};
 const d42Doc={
  button:{headline:'Make the next action clear.',intro:'Use priority, placement and a concise action label to show what happens next.',anatomy:['Container and semantic fill','Action label','Optional leading icon','Visible keyboard focus'],best:['Use one primary action per decision area.','Use secondary or outline for alternatives; reserve danger for destructive actions.','Use a verb-led label such as Save changes. Keep actions in predictable order.'],avoid:['Do not give every action the same visual priority.','Do not use a destructive colour for a harmless action.','Do not rely on an unlabeled unfamiliar icon.'],tokens:[['Color','--blui-action-primary-default / --blui-action-primary-text'],['Size','--size-control-height-sm / md / lg'],['Horizontal inset','--space-control-padding-x-md'],['Icon gap','--space-control-icon-gap'],['Shape','--radius-control-default'],['Focus','--blui-focus-ring']]},
- input:{headline:'Make data entry effortless.',intro:'An empty field has an inline label. Focus or click reveals the smaller label; typing and populated blur hide it. Refocus restores it. Keep feedback below the control.',anatomy:['Input container','In-field label with an accessible name','Editable value','Optional leading or trailing action','Helper or validation message'],best:['Use the input type that matches the data.','Keep the accessible field label associated even when the visible label is hidden.','Explain how to correct an error and preserve valid entries.'],avoid:['Do not use placeholder text as the only label.','Do not signal errors with colour alone.','Do not clear the entire form after an invalid field.'],tokens:[['Surface','--blui-field-background'],['Label','--blui-field-label'],['Height','--size-target-comfortable'],['Inset','--space-control-padding-x-md'],['Shape','--radius-control-default'],['Error','--blui-field-border-error']]},
- select:{headline:'Choose from known options.',intro:'Reveal choices without taking the user away from the task. Show a selected value clearly.',anatomy:['Trigger and field label','Selected value','Trailing disclosure icon','Option list and selection indicator','Optional search'],best:['Use select when a known list is too long to show as radio controls.','Show the selected value at rest. Reveal the visual label on hover, keyboard focus or opening the menu.','Enable search when a list is long and keep keyboard access.'],avoid:['Do not hide required information in an unlabelled trigger.','Do not use select for a single binary setting.','Do not remove focus indicators for keyboard users.'],tokens:[['Surface','--blui-field-background'],['Height','--size-target-comfortable'],['Menu shape','--radius-popover'],['Option inset','--space-layout-list-item-x / y'],['Selected surface','--blui-surface-selected']]},
+ input:{headline:'Make data entry effortless.',intro:'Keep the label visible above the value while typing and after focus moves. Keep feedback below the control.',anatomy:['Input container','In-field label with an accessible name','Editable value','Optional leading or trailing action','Helper or validation message'],best:['Use the input type that matches the data.','Keep the visible label associated with the field.','Explain how to correct an error and preserve valid entries.'],avoid:['Do not use placeholder text as the only label.','Do not signal errors with colour alone.','Do not clear the entire form after an invalid field.'],tokens:[['Surface','--blui-field-background'],['Label','--blui-field-label'],['Height','--size-target-comfortable'],['Inset','--space-control-padding-x-md'],['Shape','--radius-control-default'],['Error','--blui-field-border-error']]},
+ select:{headline:'Choose from known options.',intro:'Reveal choices without taking the user away from the task. Show a selected value clearly.',anatomy:['Trigger and field label','Selected value','Trailing disclosure icon','Option list and selection indicator','Optional search'],best:['Use select when a known list is too long to show as radio controls.','Keep the label visible above the selected value.','Enable search when a list is long and keep keyboard access.'],avoid:['Do not hide required information in an unlabelled trigger.','Do not use select for a single binary setting.','Do not remove focus indicators for keyboard users.'],tokens:[['Surface','--blui-field-background'],['Height','--size-target-comfortable'],['Menu shape','--radius-popover'],['Option inset','--space-layout-list-item-x / y'],['Selected surface','--blui-surface-selected']]},
  checkbox:{headline:'Select an independent option.',intro:'Use a checkbox when a preference belongs to a larger decision, such as consent or multi-selection.',anatomy:['Indicator','Text label','Checked or mixed mark','Larger interactive hit area'],best:['Use checked, unchecked and mixed states meaningfully.','Make the entire label clickable.','Use a separate submit control when changes are not immediate.'],avoid:['Do not use a checkbox to choose exactly one mutually exclusive item.','Do not indicate selection through color alone.','Do not shrink the interactive target to the mark.'],tokens:[['Indicator','--size-selection-indicator-md'],['Target','--size-target-minimum'],['Mark shape','--radius-selection-checkbox'],['Gap','--space-control-icon-gap'],['Selection fill','--blui-action-primary-default']]},
  'checkbox-group':{headline:'Select several related options.',intro:'Group independently selectable options under one descriptive group label.',anatomy:['Group name','Individual checkbox','Option label','Optional group feedback'],best:['Use related choices under a clear group heading.','A parent selector can indicate partial selection with a mixed state.','Keep the selection visible when a validation error occurs.'],avoid:['Do not mix unrelated decisions in one group.','Do not require multiple selection when only one choice is permitted.','Do not lose previously selected options on validation.'],tokens:[['Indicator','--size-selection-indicator-md'],['Target','--size-target-minimum'],['Stack','--space-stack-sm'],['Mark shape','--radius-selection-checkbox']]},
  'radio-group':{headline:'Choose one of several options.',intro:'Show mutually exclusive choices together when users benefit from comparing them.',anatomy:['Group label','Radio indicator','Option label','Supporting text'],best:['Use one named group for mutually exclusive options.','Keep all available choices visible when practical.','Allow native arrow-key movement between options.'],avoid:['Do not permit more than one selected option.','Do not switch context immediately on each selection without warning.','Do not rely on colour alone to identify the choice.'],tokens:[['Indicator','--size-selection-indicator-md'],['Target','--size-target-minimum'],['Stack','--space-stack-sm'],['Mark shape','--radius-selection-radio']]},
@@ -1142,7 +1181,6 @@ const d42Doc={
 };
 function d42Toc(items){return '<nav class="d42-toc" aria-label="On this page">'+items.map(([id,label])=>'<button type="button" data-d42-jump="'+id+'">'+label+'</button>').join('')+'</nav>'}
 function d42BindToc(host){host.querySelectorAll('[data-d42-jump]').forEach(b=>b.onclick=()=>$(b.dataset.d42Jump)?.scrollIntoView({block:'start'}))}
-const d45Arrow='<svg aria-hidden="true" class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg>';
 function d42Specimen(slug,compact=false,variant=''){
  const btn=(text='Save changes',type='primary',icon='')=>'<span class="d42-fake-button" data-variant="'+type+'">'+(icon?ic(icon):'')+text+'</span>';
  const field=(label,value,icon='',showLabel=true)=>'<span class="d42-fake-field"><span>'+(showLabel?'<small>'+label+'</small>':'')+'<strong class="d44-field-value">'+value+'</strong></span>'+(icon?ic(icon):'')+'</span>';
@@ -1177,6 +1215,14 @@ function d42BestPractices(doc){
  return '<div class="d42-doc-grid"><article class="d42-example"><div class="d42-example-info"><div class="d42-good">'+ic('CircleCheck')+' Recommended</div><ul>'+doc.best.map(t=>'<li>'+t+'</li>').join('')+'</ul></div></article><article class="d42-example"><div class="d42-example-info"><div class="d42-caution">'+ic('CircleAlert')+' Avoid</div><ul>'+doc.avoid.map(t=>'<li>'+t+'</li>').join('')+'</ul></div></article></div>';
 }
 function d42SizingTable(entry){
+ if(panelPreviews.includes(entry.slug))return '<p>Start with an equal split. The handle is 44 px on desktop, laptop and tablet, and 48 px on mobile. The preview scales the panels to fit the canvas.</p>';
+ if(entry.slug==='scroll-area')return '<p>Use a 30 rem maximum height for vertical content. For a horizontal row, constrain the width and keep items on one line.</p>';
+ if(entry.slug==='divider')return '<p>Use a 1 px line in both themes. Stretch the line along its length and leave the thickness fixed.</p>';
+ if(entry.slug==='spacer')return '<div class="d42-table-scroll"><table class="d42-table"><thead><tr><th>Device</th><th>Form</th><th>Group</th><th>Section</th></tr></thead><tbody>'+bluiLayoutModes.map(layoutStats).map(m=>'<tr><th>'+m.name+'</th><td>'+m.form+' px</td><td>'+m.gutter+' px</td><td>'+m.section+' px</td></tr>').join('')+'</tbody></table></div>';
+ if(layoutPreviews.includes(entry.slug)){
+  const rows=bluiLayoutModes.map(layoutStats).map(m=>[m.name,m.columns,m.gutter+' px',m.section+' px',m.padding+' px',m.radius+' px']);
+  return '<div class="d42-table-scroll"><table class="d42-table"><thead><tr><th>Device</th><th>Columns</th><th>Gutter</th><th>Section gap</th><th>Surface inset</th><th>Radius</th></tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+ }
  if(entry.slug==='input')return '<div class="d42-table-scroll"><table class="d42-table"><thead><tr><th>Measurement</th><th>Minimum / binding</th></tr></thead><tbody><tr><th>Control height</th><td>56 px; grows for larger text</td></tr><tr><th>Horizontal padding</th><td>16 px</td></tr><tr><th>Interactive icon</th><td>44 × 44 px target</td></tr><tr><th>Radius</th><td>Default control radius</td></tr><tr><th>Feedback</th><td>Outside control border; allow wrapping</td></tr></tbody></table></div>';
  if(entry.slug==='button')return '<div class="d42-table-scroll"><table class="d42-table"><thead><tr><th>Control height</th>'+btModes.map(m=>'<th>'+m+'</th>').join('')+'</tr></thead><tbody>'+['sm','md','lg'].map(size=>'<tr><th>'+size+'</th>'+btModes.map(m=>'<td>'+btValue('06','size/control/height/'+size,m)+' px</td>').join('')+'</tr>').join('')+'</tbody></table></div><p>Use the minimum target token when the visible control does not provide enough space for interaction.</p>';
  return '<p>Choose the relevant size and target tokens; layout and typography adapt with the active device mode. Preserve the content hierarchy when space is constrained.</p>';
@@ -1185,21 +1231,23 @@ function d42TokenTable(tokens){return '<div class="d42-table-scroll"><table clas
 function d42ComponentDirectory(){
  const filter=$('componentCategory'),query=$('componentQuery'),cats=[...new Set(componentRegistry.map(x=>x.category))];
  filter.replaceChildren(new Option('All categories',''));cats.forEach(x=>filter.add(new Option(x,x)));
- const render=()=>{const term=query.value.toLowerCase().trim(),list=componentRegistry.filter(x=>(!filter.value||x.category===filter.value)&&[x.name,x.purpose,x.category,x.slug==='input'?'input text fields':'',x.category==='Selection'?'choice controls':''].join(' ').toLowerCase().includes(term));$('componentCount').textContent=list.length+' '+(list.length===1?'component reference':'component references');$('componentList').innerHTML=list.map(x=>'<a class="d42-component-row" href="#component/'+x.slug+'"><div class="d42-row-art">'+d42Specimen(x.slug,true)+'</div><span class="d42-row-info"><strong class="d42-row-name">'+x.name+'</strong><p>'+x.purpose+'</p></span><span class="d42-row-arrow" aria-hidden="true">'+d45Arrow+'</span></a>').join('')||'<p>No components match your search.</p>'};
+ const render=()=>{const term=query.value.toLowerCase().trim(),list=componentRegistry.filter(x=>(!filter.value||x.category===filter.value)&&[x.name,x.purpose,x.category,uxBySlug[x.slug].principles.join(' '),x.slug==='input'?'input text fields':'',x.category==='Selection'?'choice controls':''].join(' ').toLowerCase().includes(term));$('componentCount').textContent=list.length+' '+(list.length===1?'component reference':'component references');$('componentList').innerHTML=list.map(x=>'<a class="d42-component-row" href="#component/'+x.slug+'"><div class="d42-row-art">'+d42Specimen(x.slug,true)+'</div><span class="d42-row-info"><strong class="d42-row-name">'+x.name+'</strong><p>'+x.purpose+'</p></span></a>').join('')||'<p>No components match your search.</p>'};
  filter.onchange=query.oninput=render;render();
  $('componentNav').innerHTML=componentRegistry.map(x=>'<a href="#component/'+x.slug+'">'+x.name+'</a>').join('');
 }
-const v46FieldGuide="<div class=\"v46-guide\"><article><h3>Using Text Field in Figma</h3><dl><div><dt>Insert an instance</dt><dd>Open Assets and search for Text Field, Text Area or Phone with country code. Drag the component into the frame. Select the outer instance in Layers to access its controls in the Design sidebar.</dd></div><div><dt>State</dt><dd>Choose Empty, Hover, Focused empty, Focused, Typing, Filled, or an applicable feedback, disabled or read-only state. A prototype depicts activation, not actual typing.</dd></div><div><dt>Label and value</dt><dd>Edit Label and Value. Edit Calling code separately for Phone. Text Area supports line breaks. Use Focused for a populated refocus and Filled or Typing for value only.</dd></div><div><dt>Icons and actions</dt><dd>Turn on Show leading icon or Show trailing action, then choose the matching Blui icon. For a password, use Lock and Eye.</dd></div><div><dt>Feedback</dt><dd>Turn on Show feedback and edit Message. Error, Success, Warning and Loading include a status icon and sample message. Select the message layer to override its text.</dd></div><div><dt>Responsive modes</dt><dd>Select the parent frame and apply matching device modes to Typography, Layout and Shape Semantics. Select Light or Dark in Color Semantics.</dd></div></dl></article><article><h3>Using Text Field in design</h3><dl><div><dt>Label placement</dt><dd>Use a short label: inline when empty, small on focus. Hide it visually during entry and when populated at rest. Reveal it on refocus. Use persistent external context where the field identity must remain visible.</dd></div><div><dt>Size and spacing</dt><dd>Keep the control at least 56 px high with 16 px horizontal padding, using the default control radius. Let the field grow for larger text and let messages wrap below.</dd></div><div><dt>Feedback and recovery</dt><dd>Place one actionable message below the border. Explain how to correct the value. Use a status icon and words as well as color. Show errors after meaningful validation.</dd></div><div><dt>Password requirements</dt><dd>Keep the checklist below the field. Use a check for satisfied rules and an empty circle for remaining rules. Show the count and update it while typing. The three example rules are illustrative.</dd></div><div><dt>Disabled and read-only</dt><dd>Use Disabled for unavailable actions. Use Read-only when the value should remain selectable. Explain unclear restrictions.</dd></div><div><dt>Touch and keyboard</dt><dd>Provide a 44 × 44 px target for interactive icons. Preserve visible keyboard focus and logical Tab order. Keep the control flat and use semantic field tokens.</dd></div></dl></article><article><h3>Using Text Field in code</h3><dl><div><dt>Implementation status</dt><dd>The React playground covers seven single-line input types and a multiline Text Area. Phone includes a country selector. The examples run locally; connect product validation and submission separately.</dd></div><div><dt>Input types</dt><dd>Use Text Area for messages. For Quantity, allow digits only and reject mixed pastes. Keep calling code separate from the local number. Preserve leading zeroes and common phone formatting.</dd></div><div><dt>Accessible label</dt><dd>Keep the associated label in the accessibility tree when visually hidden. Show it on focus or click, hide it on input and populated blur, and restore inline text when empty and blurred. Autofill uses the filled state.</dd></div><div><dt>Feedback semantics</dt><dd>Reference helper and error text with aria-describedby. Set aria-invalid for failed validation. Announce asynchronous results politely without moving focus or repeating every keystroke.</dd></div><div><dt>Password and search</dt><dd>Use new-password autocomplete for account creation. Give the visibility toggle an accessible name and preserve focus and selection. Name the search clear action and return focus to the input.</dd></div><div><dt>Loading and validation</dt><dd>Keep the value visible while checking. Ignore stale responses. Validate again on the server and use actual product rules for the checklist.</dd></div><div><dt>Responsive styling</dt><dd>Use Form/Input, Label/S and Form/Helper text styles with the field color tokens. Keep feedback outside the border. Respect reduced motion. Test both themes at all four reference widths.</dd></div></dl></article></div>";
-const v46FieldGuidance=[{"heading": "Using Text Field in Figma", "items": [{"label": "Insert an instance", "description": "Open Assets and search for Text Field, Text Area or Phone with country code. Drag the component into the frame. Select the outer instance in Layers to access its controls in the Design sidebar."}, {"label": "State", "description": "Choose Empty, Hover, Focused empty, Focused, Typing, Filled, or an applicable feedback, disabled or read-only state. A prototype depicts activation, not actual typing."}, {"label": "Label and value", "description": "Edit Label and Value. Edit Calling code separately for Phone. Text Area supports line breaks. Use Focused for a populated refocus and Filled or Typing for value only."}, {"label": "Icons and actions", "description": "Turn on Show leading icon or Show trailing action, then choose the matching Blui icon. For a password, use Lock and Eye."}, {"label": "Feedback", "description": "Turn on Show feedback and edit Message. Error, Success, Warning and Loading include a status icon and sample message. Select the message layer to override its text."}, {"label": "Responsive modes", "description": "Select the parent frame and apply matching device modes to Typography, Layout and Shape Semantics. Select Light or Dark in Color Semantics."}]}, {"heading": "Using Text Field in design", "items": [{"label": "Label placement", "description": "Use a short label: inline when empty, small on focus. Hide it visually during entry and when populated at rest. Reveal it on refocus. Use persistent external context where the field identity must remain visible."}, {"label": "Size and spacing", "description": "Keep the control at least 56 px high with 16 px horizontal padding, using the default control radius. Let the field grow for larger text and let messages wrap below."}, {"label": "Feedback and recovery", "description": "Place one actionable message below the border. Explain how to correct the value. Use a status icon and words as well as color. Show errors after meaningful validation."}, {"label": "Password requirements", "description": "Keep the checklist below the field. Use a check for satisfied rules and an empty circle for remaining rules. Show the count and update it while typing. The three example rules are illustrative."}, {"label": "Disabled and read-only", "description": "Use Disabled for unavailable actions. Use Read-only when the value should remain selectable. Explain unclear restrictions."}, {"label": "Touch and keyboard", "description": "Provide a 44 × 44 px target for interactive icons. Preserve visible keyboard focus and logical Tab order. Keep the control flat and use semantic field tokens."}]}, {"heading": "Using Text Field in code", "items": [{"label": "Implementation status", "description": "The React playground covers seven single-line input types and a multiline Text Area. Phone includes a country selector. The examples run locally; connect product validation and submission separately."}, {"label": "Input types", "description": "Use Text Area for messages. For Quantity, allow digits only and reject mixed pastes. Keep calling code separate from the local number. Preserve leading zeroes and common phone formatting."}, {"label": "Accessible label", "description": "Keep the associated label in the accessibility tree when visually hidden. Show it on focus or click, hide it on input and populated blur, and restore inline text when empty and blurred. Autofill uses the filled state."}, {"label": "Feedback semantics", "description": "Reference helper and error text with aria-describedby. Set aria-invalid for failed validation. Announce asynchronous results politely without moving focus or repeating every keystroke."}, {"label": "Password and search", "description": "Use new-password autocomplete for account creation. Give the visibility toggle an accessible name and preserve focus and selection. Name the search clear action and return focus to the input."}, {"label": "Loading and validation", "description": "Keep the value visible while checking. Ignore stale responses. Validate again on the server and use actual product rules for the checklist."}, {"label": "Responsive styling", "description": "Use Form/Input, Label/S and Form/Helper text styles with the field color tokens. Keep feedback outside the border. Respect reduced motion. Test both themes at all four reference widths."}]}];
+const v46FieldGuide="<div class=\"v46-guide\"><article><h3>Using Text Field in Figma</h3><dl><div><dt>Insert an instance</dt><dd>Open Assets and search for Text Field, Text Area or Phone with country code. Drag the component into the frame. Select the outer instance in Layers to access its controls in the Design sidebar.</dd></div><div><dt>State</dt><dd>Choose Empty, Hover, Focused empty, Focused, Typing, Filled, or an applicable feedback, disabled or read-only state. A prototype depicts activation, not actual typing.</dd></div><div><dt>Label and value</dt><dd>Edit Label and Value. Edit Calling code separately for Phone. Text Area supports line breaks. Use Focused for a populated refocus and Filled or Typing for value only.</dd></div><div><dt>Icons and actions</dt><dd>Turn on Show leading icon or Show trailing action, then choose the matching Blui icon. For a password, use Lock and Eye.</dd></div><div><dt>Feedback</dt><dd>Turn on Show feedback and edit Message. Error, Success, Warning and Loading include a status icon and sample message. Select the message layer to override its text.</dd></div><div><dt>Responsive modes</dt><dd>Select the parent frame and apply matching device modes to Typography, Layout and Shape Semantics. Select Light or Dark in Color Semantics.</dd></div></dl></article><article><h3>Using Text Field in design</h3><dl><div><dt>Label placement</dt><dd>Use a short label above the value in every state.</dd></div><div><dt>Size and spacing</dt><dd>Keep the control at least 56 px high with 16 px horizontal padding, using the default control radius. Let the field grow for larger text and let messages wrap below.</dd></div><div><dt>Feedback and recovery</dt><dd>Place one actionable message below the border. Explain how to correct the value. Use a status icon and words as well as color. Show errors after meaningful validation.</dd></div><div><dt>Password requirements</dt><dd>Keep the checklist below the field. Use a check for satisfied rules and an empty circle for remaining rules. Show the count and update it while typing. The three example rules are illustrative.</dd></div><div><dt>Disabled and read-only</dt><dd>Use Disabled for unavailable actions. Use Read-only when the value should remain selectable. Explain unclear restrictions.</dd></div><div><dt>Touch and keyboard</dt><dd>Provide a 44 × 44 px target for interactive icons. Preserve visible keyboard focus and logical Tab order. Keep the control flat and use semantic field tokens.</dd></div></dl></article><article><h3>Using Text Field in code</h3><dl><div><dt>Implementation status</dt><dd>The React playground covers seven single-line input types and a multiline Text Area. Phone includes a country selector. The examples run locally; connect product validation and submission separately.</dd></div><div><dt>Input types</dt><dd>Use Text Area for messages. For Quantity, allow digits only and reject mixed pastes. Keep calling code separate from the local number. Preserve leading zeroes and common phone formatting.</dd></div><div><dt>Accessible label</dt><dd>Keep the visible label associated with its control throughout entry and review.</dd></div><div><dt>Feedback semantics</dt><dd>Reference helper and error text with aria-describedby. Set aria-invalid for failed validation. Announce asynchronous results politely without moving focus or repeating every keystroke.</dd></div><div><dt>Password and search</dt><dd>Use new-password autocomplete for account creation. Give the visibility toggle an accessible name and preserve focus and selection. Name the search clear action and return focus to the input.</dd></div><div><dt>Loading and validation</dt><dd>Keep the value visible while checking. Ignore stale responses. Validate again on the server and use actual product rules for the checklist.</dd></div><div><dt>Responsive styling</dt><dd>Use Form/Input, Label/S and Form/Helper text styles with the field color tokens. Keep feedback outside the border. Respect reduced motion. Test both themes at all four reference widths.</dd></div></dl></article></div>";
+const v46FieldGuidance=[{"heading": "Using Text Field in Figma", "items": [{"label": "Insert an instance", "description": "Open Assets and search for Text Field, Text Area or Phone with country code. Drag the component into the frame. Select the outer instance in Layers to access its controls in the Design sidebar."}, {"label": "State", "description": "Choose Empty, Hover, Focused empty, Focused, Typing, Filled, or an applicable feedback, disabled or read-only state. A prototype depicts activation, not actual typing."}, {"label": "Label and value", "description": "Edit Label and Value. Edit Calling code separately for Phone. Text Area supports line breaks. Use Focused for a populated refocus and Filled or Typing for value only."}, {"label": "Icons and actions", "description": "Turn on Show leading icon or Show trailing action, then choose the matching Blui icon. For a password, use Lock and Eye."}, {"label": "Feedback", "description": "Turn on Show feedback and edit Message. Error, Success, Warning and Loading include a status icon and sample message. Select the message layer to override its text."}, {"label": "Responsive modes", "description": "Select the parent frame and apply matching device modes to Typography, Layout and Shape Semantics. Select Light or Dark in Color Semantics."}]}, {"heading": "Using Text Field in design", "items": [{"label": "Label placement", "description": "Use a short label above the value in every state."}, {"label": "Size and spacing", "description": "Keep the control at least 56 px high with 16 px horizontal padding, using the default control radius. Let the field grow for larger text and let messages wrap below."}, {"label": "Feedback and recovery", "description": "Place one actionable message below the border. Explain how to correct the value. Use a status icon and words as well as color. Show errors after meaningful validation."}, {"label": "Password requirements", "description": "Keep the checklist below the field. Use a check for satisfied rules and an empty circle for remaining rules. Show the count and update it while typing. The three example rules are illustrative."}, {"label": "Disabled and read-only", "description": "Use Disabled for unavailable actions. Use Read-only when the value should remain selectable. Explain unclear restrictions."}, {"label": "Touch and keyboard", "description": "Provide a 44 × 44 px target for interactive icons. Preserve visible keyboard focus and logical Tab order. Keep the control flat and use semantic field tokens."}]}, {"heading": "Using Text Field in code", "items": [{"label": "Implementation status", "description": "The React playground covers seven single-line input types and a multiline Text Area. Phone includes a country selector. The examples run locally; connect product validation and submission separately."}, {"label": "Input types", "description": "Use Text Area for messages. For Quantity, allow digits only and reject mixed pastes. Keep calling code separate from the local number. Preserve leading zeroes and common phone formatting."}, {"label": "Accessible label", "description": "Keep the visible label associated with its control throughout entry and review."}, {"label": "Feedback semantics", "description": "Reference helper and error text with aria-describedby. Set aria-invalid for failed validation. Announce asynchronous results politely without moving focus or repeating every keystroke."}, {"label": "Password and search", "description": "Use new-password autocomplete for account creation. Give the visibility toggle an accessible name and preserve focus and selection. Name the search clear action and return focus to the input."}, {"label": "Loading and validation", "description": "Keep the value visible while checking. Ignore stale responses. Validate again on the server and use actual product rules for the checklist."}, {"label": "Responsive styling", "description": "Use Form/Input, Label/S and Form/Helper text styles with the field color tokens. Keep feedback outside the border. Respect reduced motion. Test both themes at all four reference widths."}]}];
 const v46Covers={"button":"<svg class=\"v46-art\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"70 0 500 300\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"115\" y=\"44\" width=\"410\" height=\"212\" rx=\"22\" fill=\"#192F89\" class=\"\" opacity=\"0.22\"/><g class=\"p-back\"><rect x=\"146\" y=\"88\" width=\"258\" height=\"72\" rx=\"12\" fill=\"#192F89\" class=\"\" opacity=\"0.25\"/><rect x=\"138\" y=\"78\" width=\"258\" height=\"72\" rx=\"16\" fill=\"#DCE5FF\" class=\"\" opacity=\"1\"/><text x=\"267\" y=\"122\" fill=\"#192F89\" font-size=\"23\" font-weight=\"600\" text-anchor=\"middle\">Cancel</text></g><g class=\"p-press\"><rect x=\"226\" y=\"155\" width=\"284\" height=\"76\" rx=\"16\" fill=\"#192F89\" class=\"\" opacity=\"0.25\"/><rect x=\"218\" y=\"145\" width=\"284\" height=\"76\" rx=\"16\" fill=\"#FFFFFF\" class=\"\" opacity=\"1\"/><text x=\"360\" y=\"191\" fill=\"#2348D9\" font-size=\"23\" font-weight=\"600\" text-anchor=\"middle\">Save changes</text></g><g class=\"p-pointer\"><path d=\"M443 191l9 36 9 -12 14 10 5 -7 -14 -10 15 -5Z\" fill=\"#FFFFFF\" stroke=\"#192F89\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" class=\"\"/></g></svg>","input":"<svg class=\"v46-art\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"70 0 500 300\" xmlns=\"http://www.w3.org/2000/svg\"><g class=\"p-back\"><rect x=\"138\" y=\"60\" width=\"364\" height=\"180\" rx=\"20\" fill=\"#99B2FF\" class=\"\" opacity=\"0.45\"/></g><g class=\"p-lift\"><rect x=\"116\" y=\"98\" width=\"424\" height=\"120\" rx=\"18\" fill=\"#192F89\" class=\"\" opacity=\"0.25\"/><rect x=\"108\" y=\"88\" width=\"424\" height=\"120\" rx=\"18\" fill=\"#FFFFFF\" class=\"\" opacity=\"1\"/><rect x=\"130\" y=\"110\" width=\"380\" height=\"62\" rx=\"11\" fill=\"#FFFFFF\" stroke=\"#2348D9\" stroke-width=\"2\" class=\"\" opacity=\"1\"/><text x=\"146\" y=\"129\" fill=\"#404040\" font-size=\"12\" font-weight=\"500\" text-anchor=\"start\">Email address</text><text x=\"146\" y=\"153\" fill=\"#101010\" font-size=\"18\" font-weight=\"500\" text-anchor=\"start\">name@example.com</text><rect x=\"326\" y=\"139\" width=\"2\" height=\"23\" rx=\"0\" fill=\"#2348D9\" class=\"p-caret\" opacity=\"1\"/><text x=\"130\" y=\"194\" fill=\"#595959\" font-size=\"13\" font-weight=\"500\" text-anchor=\"start\">Use your work email</text></g></svg>","select":"<svg class=\"v46-art\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"70 0 500 300\" xmlns=\"http://www.w3.org/2000/svg\"><g class=\"p-top\"><rect x=\"150\" y=\"48\" width=\"356\" height=\"68\" rx=\"12\" fill=\"#192F89\" class=\"\" opacity=\"0.25\"/><rect x=\"142\" y=\"38\" width=\"356\" height=\"68\" rx=\"12\" fill=\"#FFFFFF\" class=\"\" opacity=\"1\"/><text x=\"163\" y=\"81\" fill=\"#101010\" font-size=\"20\" font-weight=\"500\" text-anchor=\"start\">Personal workspace</text><path d=\"M457 65l7 7 7 -7\" fill=\"none\" stroke=\"#2348D9\" stroke-width=\"2.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\" class=\"\"/></g><g class=\"p-menu\"><rect x=\"176\" y=\"123\" width=\"316\" height=\"151\" rx=\"12\" fill=\"#192F89\" class=\"\" opacity=\"0.25\"/><rect x=\"168\" y=\"113\" width=\"316\" height=\"151\" rx=\"14\" fill=\"#FFFFFF\" class=\"\" opacity=\"1\"/><rect x=\"179\" y=\"125\" width=\"294\" height=\"38\" rx=\"8\" fill=\"#DCE5FF\" class=\"p-selection\" opacity=\"1\"/><text x=\"198\" y=\"151\" fill=\"#192F89\" font-size=\"18\" font-weight=\"500\" text-anchor=\"start\">Personal</text><path d=\"M444 142l5 5 10 -11\" fill=\"none\" stroke=\"#2348D9\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\" class=\"\"/><text x=\"198\" y=\"195\" fill=\"#101010\" font-size=\"18\" font-weight=\"500\" text-anchor=\"start\">Team</text><text x=\"198\" y=\"239\" fill=\"#101010\" font-size=\"18\" font-weight=\"500\" text-anchor=\"start\">Organization</text></g></svg>","checkbox":"<svg class=\"v46-art\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"70 0 500 300\" xmlns=\"http://www.w3.org/2000/svg\"><g class=\"p-back\"><rect x=\"163\" y=\"58\" width=\"314\" height=\"184\" rx=\"20\" fill=\"#DCE5FF\" class=\"\" opacity=\"0.8\"/></g><g class=\"p-lift\"><rect x=\"134\" y=\"106\" width=\"388\" height=\"112\" rx=\"18\" fill=\"#192F89\" class=\"\" opacity=\"0.25\"/><rect x=\"126\" y=\"96\" width=\"388\" height=\"112\" rx=\"18\" fill=\"#FFFFFF\" class=\"\" opacity=\"1\"/><rect x=\"167\" y=\"127\" width=\"48\" height=\"48\" rx=\"9\" fill=\"#2348D9\" class=\"p-mark\" opacity=\"1\"/><path d=\"M179 151l10 10 18 -21\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\" class=\"p-tick\"/><text x=\"240\" y=\"156\" fill=\"#101010\" font-size=\"24\" font-weight=\"600\" text-anchor=\"start\">Remember me</text></g><g class=\"p-pointer\"><path d=\"M188 168l9 36 9 -12 14 10 5 -7 -14 -10 15 -5Z\" fill=\"#FFFFFF\" stroke=\"#192F89\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" class=\"\"/></g></svg>","checkbox-group":"<svg class=\"v46-art\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"70 0 500 300\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"136\" y=\"53\" width=\"384\" height=\"214\" rx=\"20\" fill=\"#192F89\" class=\"\" opacity=\"0.25\"/><rect x=\"128\" y=\"43\" width=\"384\" height=\"214\" rx=\"20\" fill=\"#FFFFFF\" class=\"\" opacity=\"1\"/><text x=\"156\" y=\"78\" fill=\"#101010\" font-size=\"20\" font-weight=\"600\" text-anchor=\"start\">Notifications</text><g class=\"p-row1\"><rect x=\"158\" y=\"98\" width=\"24\" height=\"24\" rx=\"5\" fill=\"#2348D9\" stroke=\"#2348D9\" stroke-width=\"2\" class=\"\" opacity=\"1\"/><path d=\"M163 110l5 5 10 -11\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\" class=\"\"/><text x=\"198\" y=\"116\" fill=\"#101010\" font-size=\"17\" font-weight=\"500\" text-anchor=\"start\">Email</text></g><g class=\"p-row2\"><rect x=\"158\" y=\"146\" width=\"24\" height=\"24\" rx=\"5\" fill=\"#2348D9\" stroke=\"#2348D9\" stroke-width=\"2\" class=\"\" opacity=\"1\"/><path d=\"M163 158l5 5 10 -11\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\" class=\"\"/><text x=\"198\" y=\"164\" fill=\"#101010\" font-size=\"17\" font-weight=\"500\" text-anchor=\"start\">Push</text></g><g class=\"p-row3\"><rect x=\"158\" y=\"194\" width=\"24\" height=\"24\" rx=\"5\" fill=\"#FFFFFF\" stroke=\"#2348D9\" stroke-width=\"2\" class=\"\" opacity=\"1\"/><text x=\"198\" y=\"212\" fill=\"#101010\" font-size=\"17\" font-weight=\"500\" text-anchor=\"start\">SMS</text></g><rect x=\"420\" y=\"61\" width=\"66\" height=\"30\" rx=\"15\" fill=\"#DCE5FF\" class=\"\" opacity=\"1\"/><text x=\"453\" y=\"81\" fill=\"#192F89\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\">2 of 3</text></svg>","radio-group":"<svg class=\"v46-art\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"70 0 500 300\" xmlns=\"http://www.w3.org/2000/svg\"><g class=\"p-option-a\"><rect x=\"111\" y=\"73\" width=\"209\" height=\"174\" rx=\"18\" fill=\"#192F89\" class=\"\" opacity=\"0.25\"/><rect x=\"103\" y=\"63\" width=\"209\" height=\"174\" rx=\"18\" fill=\"#FFFFFF\" class=\"\" opacity=\"1\"/><circle cx=\"207\" cy=\"122\" r=\"18\" fill=\"#2348D9\" stroke=\"#2348D9\" stroke-width=\"2\" class=\"\"/><circle cx=\"207\" cy=\"122\" r=\"8\" fill=\"#FFFFFF\" class=\"\"/><text x=\"207\" y=\"174\" fill=\"#101010\" font-size=\"21\" font-weight=\"600\" text-anchor=\"middle\">Personal</text><text x=\"207\" y=\"199\" fill=\"#595959\" font-size=\"14\" font-weight=\"400\" text-anchor=\"middle\">For yourself</text></g><g class=\"p-option-b\"><rect x=\"336\" y=\"73\" width=\"209\" height=\"174\" rx=\"18\" fill=\"#192F89\" class=\"\" opacity=\"0.25\"/><rect x=\"328\" y=\"63\" width=\"209\" height=\"174\" rx=\"18\" fill=\"#DCE5FF\" class=\"\" opacity=\"1\"/><circle cx=\"432\" cy=\"122\" r=\"18\" fill=\"#DCE5FF\" stroke=\"#192F89\" stroke-width=\"2\" class=\"\"/><text x=\"432\" y=\"174\" fill=\"#192F89\" font-size=\"21\" font-weight=\"600\" text-anchor=\"middle\">Team</text><text x=\"432\" y=\"199\" fill=\"#192F89\" font-size=\"14\" font-weight=\"400\" text-anchor=\"middle\">For a group</text></g></svg>","switch":"<svg class=\"v46-art\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"70 0 500 300\" xmlns=\"http://www.w3.org/2000/svg\"><g class=\"p-back\"><rect x=\"135\" y=\"72\" width=\"370\" height=\"155\" rx=\"78\" fill=\"#DCE5FF\" class=\"\" opacity=\"0.48\"/></g><g class=\"p-lift\"><rect x=\"203\" y=\"108\" width=\"250\" height=\"104\" rx=\"52\" fill=\"#192F89\" class=\"\" opacity=\"0.25\"/><rect x=\"195\" y=\"98\" width=\"250\" height=\"104\" rx=\"52\" fill=\"#FFFFFF\" class=\"\" opacity=\"1\"/><rect x=\"217\" y=\"118\" width=\"206\" height=\"64\" rx=\"32\" fill=\"#2348D9\" class=\"p-track\" opacity=\"1\"/><circle cx=\"389\" cy=\"150\" r=\"27\" fill=\"#FFFFFF\" class=\"p-thumb\"/></g><text x=\"320\" y=\"254\" fill=\"#FFFFFF\" font-size=\"21\" font-weight=\"600\" text-anchor=\"middle\">Notifications</text></svg>","signup":"<svg class=\"v46-art\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"70 0 500 300\" xmlns=\"http://www.w3.org/2000/svg\"><g class=\"p-back\"><rect x=\"182\" y=\"27\" width=\"276\" height=\"246\" rx=\"18\" fill=\"#DCE5FF\" class=\"\" opacity=\"0.7\"/></g><g class=\"p-lift\"><rect x=\"161\" y=\"44\" width=\"334\" height=\"232\" rx=\"18\" fill=\"#192F89\" class=\"\" opacity=\"0.25\"/><rect x=\"153\" y=\"34\" width=\"334\" height=\"232\" rx=\"18\" fill=\"#FFFFFF\" class=\"\" opacity=\"1\"/><text x=\"178\" y=\"71\" fill=\"#101010\" font-size=\"21\" font-weight=\"600\" text-anchor=\"start\">Create your account</text><rect x=\"178\" y=\"87\" width=\"284\" height=\"43\" rx=\"9\" fill=\"#F5F5F5\" stroke=\"#9A9A9A\" stroke-width=\"1\" class=\"\" opacity=\"1\"/><text x=\"192\" y=\"114\" fill=\"#404040\" font-size=\"16\" font-weight=\"500\" text-anchor=\"start\">Full name</text><rect x=\"178\" y=\"142\" width=\"284\" height=\"43\" rx=\"9\" fill=\"#F5F5F5\" stroke=\"#9A9A9A\" stroke-width=\"1\" class=\"\" opacity=\"1\"/><text x=\"192\" y=\"169\" fill=\"#404040\" font-size=\"16\" font-weight=\"500\" text-anchor=\"start\">Email address</text><rect x=\"178\" y=\"199\" width=\"284\" height=\"44\" rx=\"10\" fill=\"#2348D9\" class=\"\" opacity=\"1\"/><text x=\"320\" y=\"227\" fill=\"#FFFFFF\" font-size=\"16\" font-weight=\"600\" text-anchor=\"middle\">Create account</text></g></svg>","accordion":"<svg class=\"v46-art\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"70 0 500 300\" xmlns=\"http://www.w3.org/2000/svg\"><g class=\"p-back\"><rect x=\"129\" y=\"54\" width=\"382\" height=\"192\" rx=\"18\" fill=\"#99B2FF\" class=\"\" opacity=\"0.5\"/></g><g class=\"p-lift\"><rect x=\"116\" y=\"85\" width=\"424\" height=\"153\" rx=\"17\" fill=\"#192F89\" class=\"\" opacity=\"0.25\"/><rect x=\"108\" y=\"75\" width=\"424\" height=\"153\" rx=\"17\" fill=\"#FFFFFF\" class=\"\" opacity=\"1\"/><rect x=\"108\" y=\"75\" width=\"424\" height=\"62\" rx=\"16\" fill=\"#DCE5FF\" class=\"\" opacity=\"1\"/><rect x=\"108\" y=\"119\" width=\"424\" height=\"18\" rx=\"0\" fill=\"#DCE5FF\" class=\"\" opacity=\"1\"/><text x=\"134\" y=\"113\" fill=\"#192F89\" font-size=\"20\" font-weight=\"600\" text-anchor=\"start\">How does it work?</text><g class=\"p-chevron\"><path d=\"M479 102l7 7 7 -7\" fill=\"none\" stroke=\"#2348D9\" stroke-width=\"2.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\" class=\"\"/></g><g class=\"p-disclosure\"><text x=\"134\" y=\"165\" fill=\"#101010\" font-size=\"18\" font-weight=\"500\" text-anchor=\"start\">Open the section to reveal details.</text><rect x=\"134\" y=\"185\" width=\"250\" height=\"7\" rx=\"3\" fill=\"#C7CBD5\" class=\"\" opacity=\"1\"/><rect x=\"134\" y=\"201\" width=\"174\" height=\"7\" rx=\"3\" fill=\"#D0D4DF\" class=\"\" opacity=\"1\"/></g></g></svg>","accordion-group":"<svg class=\"v46-art\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"70 0 500 300\" xmlns=\"http://www.w3.org/2000/svg\"><g class=\"p-row1\"><rect x=\"133\" y=\"54\" width=\"390\" height=\"58\" rx=\"12\" fill=\"#192F89\" class=\"\" opacity=\"0.25\"/><rect x=\"125\" y=\"44\" width=\"390\" height=\"58\" rx=\"10\" fill=\"#DCE5FF\" class=\"\" opacity=\"1\"/><text x=\"148\" y=\"80\" fill=\"#192F89\" font-size=\"19\" font-weight=\"600\" text-anchor=\"start\">General</text><path d=\"M473 66l7 7 7 -7\" fill=\"none\" stroke=\"#2348D9\" stroke-width=\"2.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\" class=\"\"/></g><g class=\"p-row2\"><rect x=\"133\" y=\"120\" width=\"390\" height=\"98\" rx=\"12\" fill=\"#192F89\" class=\"\" opacity=\"0.25\"/><rect x=\"125\" y=\"110\" width=\"390\" height=\"98\" rx=\"10\" fill=\"#FFFFFF\" class=\"\" opacity=\"1\"/><text x=\"148\" y=\"145\" fill=\"#101010\" font-size=\"19\" font-weight=\"500\" text-anchor=\"start\">Privacy</text><path d=\"M473 131l7 7 7 -7\" fill=\"none\" stroke=\"#2348D9\" stroke-width=\"2.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\" class=\"\"/><rect x=\"148\" y=\"164\" width=\"264\" height=\"7\" rx=\"3\" fill=\"#AEB8D9\" class=\"\" opacity=\"1\"/><rect x=\"148\" y=\"180\" width=\"190\" height=\"7\" rx=\"3\" fill=\"#D0D4DF\" class=\"\" opacity=\"1\"/></g><g class=\"p-row3\"><rect x=\"133\" y=\"226\" width=\"390\" height=\"50\" rx=\"12\" fill=\"#192F89\" class=\"\" opacity=\"0.25\"/><rect x=\"125\" y=\"216\" width=\"390\" height=\"50\" rx=\"10\" fill=\"#DCE5FF\" class=\"\" opacity=\"1\"/><text x=\"148\" y=\"248\" fill=\"#192F89\" font-size=\"19\" font-weight=\"500\" text-anchor=\"start\">Notifications</text><path d=\"M473 233l7 7 7 -7\" fill=\"none\" stroke=\"#2348D9\" stroke-width=\"2.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\" class=\"\"/></g></svg>","alert":"<svg class=\"v46-art\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"70 0 500 300\" xmlns=\"http://www.w3.org/2000/svg\"><g class=\"p-back\"><rect x=\"155\" y=\"70\" width=\"330\" height=\"160\" rx=\"19\" fill=\"#DCE5FF\" class=\"\" opacity=\"0.6\"/></g><g class=\"p-alert\"><rect x=\"113\" y=\"115\" width=\"430\" height=\"96\" rx=\"16\" fill=\"#192F89\" class=\"\" opacity=\"0.25\"/><rect x=\"105\" y=\"105\" width=\"430\" height=\"96\" rx=\"16\" fill=\"#DCFCE7\" class=\"\" opacity=\"1\"/><circle cx=\"151\" cy=\"143\" r=\"18\" fill=\"#166534\" class=\"\"/><path d=\"M143 144l5 5 10 -11\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\" class=\"\"/><text x=\"184\" y=\"141\" fill=\"#166534\" font-size=\"21\" font-weight=\"600\" text-anchor=\"start\">Changes saved</text><text x=\"184\" y=\"170\" fill=\"#166534\" font-size=\"17\" font-weight=\"500\" text-anchor=\"start\">Your changes are ready.</text><path d=\"M496 127l12 12m0 -12l-12 12\" fill=\"none\" stroke=\"#166534\" stroke-width=\"2.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\" class=\"\"/></g></svg>","alert-dialog":"<svg class=\"v46-art\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"70 0 500 300\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"92\" y=\"41\" width=\"456\" height=\"218\" rx=\"20\" fill=\"#192F89\" class=\"\" opacity=\"1\"/><rect x=\"118\" y=\"62\" width=\"404\" height=\"28\" rx=\"8\" fill=\"#99B2FF\" class=\"\" opacity=\"0.35\"/><rect x=\"118\" y=\"106\" width=\"150\" height=\"124\" rx=\"9\" fill=\"#99B2FF\" class=\"\" opacity=\"0.23\"/><rect x=\"282\" y=\"106\" width=\"240\" height=\"124\" rx=\"9\" fill=\"#99B2FF\" class=\"\" opacity=\"0.23\"/><g class=\"p-dialog\"><rect x=\"181\" y=\"78\" width=\"294\" height=\"177\" rx=\"18\" fill=\"#192F89\" class=\"\" opacity=\"0.25\"/><rect x=\"173\" y=\"68\" width=\"294\" height=\"177\" rx=\"18\" fill=\"#FFFFFF\" class=\"\" opacity=\"1\"/><circle cx=\"202\" cy=\"101\" r=\"12\" fill=\"#FEE2E2\" class=\"\"/><text x=\"202\" y=\"106\" fill=\"#B91C1C\" font-size=\"15\" font-weight=\"700\" text-anchor=\"middle\">!</text><text x=\"224\" y=\"107\" fill=\"#101010\" font-size=\"19\" font-weight=\"600\" text-anchor=\"start\">Remove member?</text><text x=\"192\" y=\"140\" fill=\"#404040\" font-size=\"16\" font-weight=\"500\" text-anchor=\"start\">This person will lose access.</text><rect x=\"192\" y=\"168\" width=\"119\" height=\"50\" rx=\"10\" fill=\"#F5F5F5\" class=\"\" opacity=\"1\"/><text x=\"251\" y=\"199\" fill=\"#101010\" font-size=\"17\" font-weight=\"600\" text-anchor=\"middle\">Cancel</text><rect x=\"323\" y=\"168\" width=\"124\" height=\"50\" rx=\"10\" fill=\"#B91C1C\" class=\"\" opacity=\"1\"/><text x=\"385\" y=\"199\" fill=\"#FFFFFF\" font-size=\"17\" font-weight=\"600\" text-anchor=\"middle\">Remove</text></g></svg>","avatar":"<svg class=\"v46-art\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"70 0 500 300\" xmlns=\"http://www.w3.org/2000/svg\"><g class=\"p-avatar-a\"><circle cx=\"195\" cy=\"156\" r=\"70\" fill=\"#DCE5FF\" class=\"\"/><text x=\"195\" y=\"169\" fill=\"#192F89\" font-size=\"35\" font-weight=\"600\" text-anchor=\"middle\">AL</text></g><g class=\"p-avatar-b\"><circle cx=\"445\" cy=\"156\" r=\"70\" fill=\"#99B2FF\" class=\"\"/><text x=\"445\" y=\"169\" fill=\"#192F89\" font-size=\"35\" font-weight=\"600\" text-anchor=\"middle\">JD</text></g><g class=\"p-avatar-main\"><circle cx=\"320\" cy=\"145\" r=\"92\" fill=\"#FFFFFF\" class=\"\"/><circle cx=\"320\" cy=\"145\" r=\"82\" fill=\"#192F89\" class=\"\"/><circle cx=\"320\" cy=\"125\" r=\"27\" fill=\"#DCE5FF\" class=\"\"/><path d=\"M267 203q2 -55 53 -55t53 55\" fill=\"#DCE5FF\" stroke=\"#DCE5FF\" stroke-width=\"0\" stroke-linejoin=\"round\" stroke-linecap=\"round\" class=\"\"/><circle cx=\"380\" cy=\"204\" r=\"19\" fill=\"#FFFFFF\" class=\"\"/><circle cx=\"380\" cy=\"204\" r=\"14\" fill=\"#16A34A\" class=\"\"/></g></svg>"};
 function d42OpenComponent(entry){
  const doc=d42Doc[entry.slug];
  $('componentTitle').textContent=entry.name;$('componentLead').textContent=entry.purpose;$('componentGroup').textContent='';
- $('dsComponentSource').innerHTML='<div class="v46-banner" data-cover="'+entry.slug+'" aria-hidden="true">'+v46Covers[entry.slug]+'</div><div class="d45-cover-nav">'+d42Toc([['d42Overview','Usage'],['d42Anatomy','Anatomy'],['d42Variants','Variants and states'],['d42Playground','Interactive preview'],['d42Guidelines','Best practices'],...(entry.slug==='input'?[['v46FieldUsage','Usage guide']]:[]),['d42Specs','Specs and accessibility'],['dsCodeReference','Code']])+'<div class="d42-hero-links"><a href="'+dsSource(entry.file)+'" target="_blank" rel="noopener noreferrer">React source '+d45Arrow+'</a>'+(entry.figma?'<a href="'+dsFigma+'" target="_blank" rel="noopener noreferrer">Figma reference '+d45Arrow+'</a>':'')+'</div></div>';
+ $('dsComponentSource').innerHTML='<div class="v46-banner" data-cover="'+entry.slug+'" aria-hidden="true">'+v46Covers[entry.slug]+'</div><div class="d45-cover-nav">'+d42Toc([['d42Overview','Usage'],['d42Anatomy','Anatomy'],['d42Variants','Variants and states'],['d42Playground','Interactive preview'],['d42Guidelines','Best practices'],['uxRationale','UX principles'],...(entry.slug==='input'?[['v46FieldUsage','Usage guide']]:[]),['d42Specs','Specs and accessibility'],['dsCodeReference','Code']])+'<div class="d42-hero-links"><a href="'+dsSource(entry.file)+'" target="_blank" rel="noopener noreferrer">React source</a>'+'</div></div>';
  $('d42ComponentBefore').innerHTML='<section id="d42Overview" class="ref-block"><h2>When to use</h2><p>'+entry.usage+'</p><p>'+doc.intro+'</p></section><section id="d42Anatomy" class="ref-block"><h2>Anatomy</h2><div class="d42-anatomy"><div class="d42-hero-art">'+d42Specimen(entry.slug)+'</div><ol class="d42-anatomy-list">'+doc.anatomy.map((x,i)=>'<li><span class="d42-num">'+(i+1)+'</span>'+x+'</li>').join('')+'</ol></div></section><section id="d42Variants" class="ref-block"><h2>Variants and states</h2><p>'+entry.states+'. Configure '+entry.properties.toLowerCase()+'.</p>'+d42VariantContent(entry)+'</section>';
- $('componentGuide').innerHTML='<section class="ref-block" id="d42Guidelines"><h2>Best practices</h2>'+d42BestPractices(doc)+'</section>'+(entry.slug==='input'?'<section class="ref-block" id="v46FieldUsage"><h2>Using Text Field</h2><p>The label reveals on focus and disappears on entry. Feedback sits below the control.</p>'+v46FieldGuide+'</section>':'')+'<section class="ref-block" id="d42Specs"><h2>Specifications and accessibility</h2>'+d42SizingTable(entry)+d42TokenTable(doc.tokens)+'<h3>Accessibility</h3><p>'+entry.access+'</p><p>The token bindings are documentation guidance; the live preview is a native HTML demonstration. Refer to the linked React file for the implementation API.</p><div class="d42-inline-links"><a href="#semantics">Design tokens →</a><a href="#spacing">Spacing and sizing →</a><a href="#color">Color and contrast →</a></div></section>';
+ $('componentGuide').innerHTML='<section class="ref-block" id="d42Guidelines"><h2>Best practices</h2>'+d42BestPractices(doc)+'</section>'+(entry.slug==='input'?'<section class="ref-block" id="v46FieldUsage"><h2>Using Text Field</h2><p>The label stays visible above the value. Feedback sits below the control.</p>'+v46FieldGuide+'</section>':'')+'<section class="ref-block" id="d42Specs"><h2>Specifications and accessibility</h2>'+d42SizingTable(entry)+d42TokenTable(doc.tokens)+'<h3>Accessibility</h3><p>'+entry.access+'</p><p>The token bindings are documentation guidance; the live preview is a native HTML demonstration. Refer to the linked React file for the implementation API.</p><div class="d42-inline-links"><a href="#semantics">Design tokens</a><a href="#spacing">Spacing and sizing</a><a href="#color">Color and contrast</a></div></section>';
+ $('componentGuide').insertAdjacentHTML('afterbegin',uxGuide(entry.slug));
  $('dsCodeReference').hidden=false;
  const configure=()=>{
+   $('cp').oninput=$('cp').onchange=null;
    dsActive=entry.preview==='legacy'?null:entry;
    if(dsActive)dsSetup(entry);
    else{
@@ -1217,6 +1265,16 @@ function d42OpenComponent(entry){
 
 // New components from the local React source snapshot.
 const v51New=[
+ ['panel-group','Panel Group','Layout.tsx','LayoutGrid','Divide a workspace into two resizable panels.','Use two named panels. Stack them when the available width is below 864 px.','First panel, resize handle, second panel','Horizontal and vertical','children, initialSize','Keep the first panel before the separator in keyboard order.'],
+ ['resizable-panel','Resizable Panel','Layout.tsx','Layers','Keep content usable as a panel changes size.','Place a named panel in Panel Group. Each panel scrolls independently.','Panel id, label, scrollable content','Side by side or stacked','id, label, children','Use unique IDs and accessible names for both regions.'],
+ ['resize-handle','Resize Handle','Layout.tsx','Layers','Change the split between adjacent panels.','Drag or use the arrow keys. Home and End move to the limits. Double-click resets the split.','Separator, chevrons, focus outline','Vertical and horizontal, hover, pressed and focus','orientation, controls, label, value, min, max, onChange, onReset','Keep the separator focusable and announce its current percentage.'],
+ ['scroll-area','Scroll Area','Layout.tsx','Layers','Keep overflowing content accessible within a named region.','Use a bounded viewport for a long list or a row of shortcuts.','Region label, viewport, content','Vertical and horizontal','label, orientation, children, className','Tab to the region, scroll with arrow keys and use Home or End to reach the edges. Keep child controls reachable.'],
+ ["divider", "Divider", "Layout.tsx", "Layers", "Separate related content with a theme-aware rule.", "Use a horizontal line between sections or a vertical line between items in a row.", "Orientation, thickness, color", "Horizontal, vertical and decorative", "orientation, decorative, className", "Expose a separator for meaningful boundaries. Hide decorative rules."],
+ ["spacer", "Spacer", "Layout.tsx", "LayoutGrid", "Add one responsive gap along a single axis.", "Choose Form, Group or Section. Set the parent gap to zero where the spacer defines the distance.", "Orientation, gap, empty space", "Horizontal and vertical, form, group and section gaps", "orientation, gap", "Keep empty space out of the focus order and accessibility tree."],
+ ["box", "Box", "Layout.tsx", "Square", "Group content in a plain or padded surface.", "Use Surface to separate related information from its surroundings.", "Container, optional surface, content", "Plain and surface", "tone, className, children", "Keep headings and landmarks inside the wrapper."],
+ ["flex", "Flex", "Layout.tsx", "Layers", "Arrange content along one axis.", "Use a row for related actions or a column for a sequence. Horizontal rows wrap.", "Direction, gap, children", "Horizontal and vertical, form, group and section gaps", "direction, gap, className, children", "Keep reading and keyboard order consistent."],
+ ["grid", "Grid", "Layout.tsx", "LayoutGrid", "Align items on responsive columns.", "Place Grid Items directly inside Grid. Use adaptive spans for the sign-up form and Calendar.", "Column tracks, gutter, items", "12, 8 or 4 columns by device", "className, children", "Keep the form before Calendar in the document order."],
+ ["grid-item", "Grid Item", "Layout.tsx", "LayoutGrid", "Choose how much of a grid row an item occupies.", "Use Adaptive for two columns on wide screens. Use Full for a single row at every width.", "Grid parent, span, content", "Adaptive and full", "span, className, children", "Keep items in source order and leave focus outlines visible."],
  ['calendar','Calendar','Calendar.tsx','Calendar','Choose a date and optionally a time.','Use date selection when users need to schedule an event or pick a day.','Month heading, navigation, weekday grid, date cells and optional time selector.','Selected, today, unavailable, event indicators; month and year picker','value, onChange, events, unavailable, time, onTimeChange','Calendar dates must have meaningful accessible names; keyboard navigation and disabled dates must be supported.'],
  ['container','Container','Layout.tsx','LayoutGrid','Constrain content to a responsive page or reading width.','Use a page container for overall layout and a reading container for prose.','Centered content, maximum width, responsive inline padding and safe-area inset.','Page and reading width','width, className, standard div attributes','Preserve logical reading order and allow content to reflow at narrower widths.'],
  ['stack','Stack','Layout.tsx','Layers','Compose related content with predictable gaps and alignment.','Use stacks for form groups, horizontal actions and section spacing.','Flex direction, gap, alignment, wrap and child elements.','Horizontal and vertical; wrapping or no wrap','direction, gap, align, wrap, as, className','Keep DOM order logical. Use fieldset and legend for related form controls; allow wrapping where appropriate.']
@@ -1229,7 +1287,23 @@ for(const [slug,name,file,icon,purpose,usage,anatomy,states,properties,access] o
 const v54Svg=(body)=>'<svg class="v46-art v54-art" aria-hidden="true" focusable="false" viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg">'+body+'</svg>';
 const v54Rect=(x,y,w,h,r,cl)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" class="'+cl+'"/>';
 const v54Text=(x,y,label,cl,sz=13)=>'<text x="'+x+'" y="'+y+'" class="'+cl+'" font-size="'+sz+'" text-anchor="middle">'+label+'</text>';
+const panelPreviews = ['panel-group','resizable-panel','resize-handle'];
+const layoutPreviews = ['box','flex','grid','grid-item','divider','spacer','scroll-area','panel-group','resizable-panel','resize-handle'];
+const layoutArt = (slug) => {
+ if(slug==='divider')return v54Svg(v54Rect(150,45,340,84,12,'v54-secondary')+v54Rect(150,149,340,2,0,'v54-primary')+v54Rect(150,171,340,84,12,'v54-secondary'));
+ if(slug==='spacer')return v54Svg(v54Rect(130,80,132,140,12,'v54-secondary')+v54Rect(378,80,132,140,12,'v54-secondary')+v54Rect(276,144,88,12,6,'v54-primary'));
+ if(slug==='scroll-area')return v54Svg(v54Rect(160,30,320,240,16,'v54-panel')+v54Rect(184,52,230,48,10,'v54-secondary')+v54Rect(184,114,230,48,10,'v54-secondary')+v54Rect(184,176,230,48,10,'v54-secondary')+v54Rect(440,52,8,196,4,'v54-secondary')+v54Rect(440,52,8,74,4,'v54-primary'));
+ if(panelPreviews.includes(slug))return v54Svg(v54Rect(100,45,180,210,12,slug==='resizable-panel'?'v54-primary':'v54-secondary')+v54Rect(360,45,180,210,12,'v54-secondary')+v54Rect(298,128,44,44,8,'v54-primary'));
+ const tiles = {
+   box:[[180,60,280,180]],
+   flex:[[136,100,104,100],[268,100,104,100],[400,100,104,100]],
+   grid:[[156,50,152,88],[332,50,152,88],[156,162,152,88],[332,162,152,88]],
+   'grid-item':[[156,50,152,88],[332,50,152,88],[156,162,328,88]]
+ };
+ return v54Svg(tiles[slug].map(([x,y,w,h],i)=>v54Rect(x,y,w,h,12,i===0?'v54-primary':'v54-secondary')).join(''));
+};
 const v51Art={
+ ...Object.fromEntries(layoutPreviews.map(slug=>[slug,layoutArt(slug)])),
  calendar:v54Svg(
   v54Rect(182,37,276,243,20,'v54-shadow')+
   '<g class="v54-calendar-card">'+v54Rect(168,23,304,244,18,'v54-panel')+
@@ -1257,29 +1331,209 @@ const v51Art={
 for(const key of Object.keys(v51Art))v46Covers[key]='<div class="v51-component-art" data-art="'+key+'">'+v51Art[key]+'</div>';
 const v51OriginalSpecimen=d42Specimen;
 d42Specimen=(slug,...args)=>v51Art[slug]?'<div class="v51-mini-art" aria-hidden="true">'+v51Art[slug]+'</div>':v51OriginalSpecimen(slug,...args);
+const layoutStats = mode => ({
+ ...mode,
+ padding:btValue('06','space/layout/card-padding',mode.name),
+ radius:btValue('08','radius/card',mode.name),
+ section:btValue('06','space/layout/section-gap',mode.name),
+ form:btValue('06','space/layout/form-gap',mode.name)
+});
+d42Doc.box.tokens=[['Surface','color/surface/default'],['Padding','space/layout/card-padding'],['Radius','radius/card']];
+for (const slug of ['grid','grid-item']) d42Doc[slug].tokens=[['Columns','layout/grid/columns'],['Gutter','layout/grid/gutter']];
+d42Doc.divider.tokens=[['Rule','color/border/divider'],['Thickness','border/width/divider']];
+d42Doc.divider.best=['Use a single line between related groups.','Stretch vertical rules inside a row.','Set decorative for visual boundaries.'];
+d42Doc.spacer.tokens=[['Form','space/layout/form-gap'],['Group','space/layout/group-gap'],['Section','space/layout/section-gap']];
+d42Doc.spacer.best=['Use a single gap between blocks.','Choose the axis that matches the surrounding layout.','Use a parent gap for repeated spacing.'];
+function spacingPreview(slug,panel,host){
+ const rule=slug==='divider';
+ panel.innerHTML='<h3>Preview controls</h3>'+sel('layoutDevice','Device',btModes)+
+   sel('layoutDirection','Orientation',['Horizontal','Vertical'],rule?0:1)+
+   (rule?sel('layoutRole','Purpose',['Separator','Decorative']):sel('layoutGap','Gap',['Group','Form','Section']));
+ const draw=()=>{
+   const mode=layoutStats(bluiLayoutModes.find(m=>m.name===$('layoutDevice').value));
+   const orientation=$('layoutDirection').value.toLowerCase();
+   const vertical=orientation==='vertical';
+   const decorative=rule&&$('layoutRole').value==='Decorative';
+   const size=rule?btValue('08','border/width/divider',mode.name):{Group:mode.gutter,Form:mode.form,Section:mode.section}[$('layoutGap').value];
+   const semantics=rule&&!decorative?'role="separator" aria-orientation="'+orientation+'"':'aria-hidden="true"';
+   const status=rule?size+' px · '+$('layoutRole').value:$('layoutGap').value+' · '+size+' px';
+   host.innerHTML='<div class="layout-sample" data-layout="'+slug+'" data-vertical="'+vertical+'" style="--sample-size:'+size+'px;--sample-radius:'+mode.radius+'px;--sample-gap:'+mode.form+'px"><div><span>Profile</span><i '+semantics+'></i><span>Schedule</span></div><small role="status">'+status+'</small></div>';
+ };
+ panel.onchange=draw;
+ draw();
+}
+d42Doc['scroll-area'].tokens=[['Focus','color/border/focus'],['Content inset','space/stack/sm']];
+d42Doc['scroll-area'].best=['Give each region a descriptive name.','Keep the first and last controls reachable.','Leave room for focus outlines.'];
+d42Doc['scroll-area'].avoid=['Avoid nesting scroll areas on the same axis.','Keep the scrollbar available.'];
+function scrollPreview(panel,host){
+ panel.innerHTML='<h3>Preview controls</h3>'+sel('layoutDevice','Device',btModes)+sel('layoutDirection','Orientation',['Vertical','Horizontal']);
+ const draw=()=>{
+  const mode=layoutStats(bluiLayoutModes.find(m=>m.name===$('layoutDevice').value));
+  const horizontal=$('layoutDirection').value==='Horizontal';
+  const labels=['Profile','Email','Password','Phone','Workspace','Delivery method','Email alerts','Schedule'];
+  host.innerHTML='<div class="layout-sample" data-layout="scroll-area"><div role="region" tabindex="0" aria-label="Account sections" data-direction="'+(horizontal?'horizontal':'vertical')+'" style="--sample-radius:'+mode.radius+'px;--sample-gap:'+mode.form+'px;max-width:'+Math.min(440,mode.reference-2*mode.margin)+'px">'+labels.map(name=>'<span>'+name+'</span>').join('')+'</div><small>Use arrow keys to scroll. Home and End jump to either edge.</small></div>';
+  const region=host.querySelector('[role=region]');
+  region.onkeydown=e=>{
+   if(e.key!=='Home'&&e.key!=='End')return;
+   e.preventDefault();
+   const axis=horizontal?'scrollLeft':'scrollTop';
+   region[axis]=e.key==='Home'?0:horizontal?region.scrollWidth:region.scrollHeight;
+  };
+ };
+ panel.onchange=draw;
+ draw();
+}
+for(const slug of panelPreviews){
+ d42Doc[slug].tokens=[['Handle','size/target/minimum'],['Focus','color/border/focus'],['Corners','radius/control/default']];
+ d42Doc[slug].best=['Keep the form first in reading order.','Give both panels distinct names.','Keep a visible focus ring around the handle.'];
+}
+function panelPreview(panel,host){
+ panel.innerHTML='<h3>Preview controls</h3>'+sel('layoutDevice','Device',btModes);
+ const draw=()=>{
+  const mode=layoutStats(bluiLayoutModes.find(m=>m.name===$('layoutDevice').value));
+  const content=mode.reference-2*mode.margin;
+  const wide=content>=864;
+  const target=fdVal('size/target/minimum',btModes.indexOf(mode.name));
+  const min=wide?Math.ceil(38000/(content-target)):30;
+  const max=100-min;
+  host.innerHTML='<div class="layout-sample" data-layout="panel-group" data-wide="'+wide+'" style="--sample-size:'+target+'px;--sample-radius:'+mode.radius+'px"><div><span id="panelProfile">Profile</span><div role="separator" tabindex="0" aria-label="Profile" aria-controls="panelProfile" aria-orientation="'+(wide?'vertical':'horizontal')+'" aria-valuemin="'+min+'" aria-valuemax="'+max+'">'+ic(wide?'ChevronLeft':'ChevronUp')+ic(wide?'ChevronRight':'ChevronDown')+'</div><span>Schedule</span></div><small role="status"></small></div>';
+  const handle=host.querySelector('[role=separator]'),group=handle.parentElement;
+  let value=50,drag;
+  const change=next=>{
+   value=Math.min(max,Math.max(min,Math.round(next)));
+   handle.setAttribute('aria-valuenow',value);
+   handle.setAttribute('aria-valuetext',value+'%');
+   group.style[wide?'gridTemplateColumns':'gridTemplateRows']='minmax(0,'+value+'fr) auto minmax(0,'+(100-value)+'fr)';
+   host.querySelector('small').textContent=value+'% profile · '+(100-value)+'% schedule';
+  };
+  handle.onkeydown=e=>{
+   const next={Home:min,End:max,[wide?'ArrowLeft':'ArrowUp']:value-5,[wide?'ArrowRight':'ArrowDown']:value+5}[e.key];
+   if(next===undefined)return;
+   e.preventDefault();change(next);
+  };
+  handle.onpointerdown=e=>{
+   if(e.button!==0||!e.isPrimary)return;
+   handle.setPointerCapture(e.pointerId);
+   drag={start:wide?e.clientX:e.clientY,value,extent:(wide?group.clientWidth:group.clientHeight)-target};
+  };
+  handle.onpointermove=e=>{if(drag&&drag.extent>0)change(drag.value+100*((wide?e.clientX:e.clientY)-drag.start)/drag.extent)};
+  handle.onlostpointercapture=()=>{drag=null};
+  handle.ondblclick=()=>change(50);
+  change(50);
+ };
+ panel.onchange=draw;
+ draw();
+}
+function layoutPreview(slug,panel,host){
+ if(panelPreviews.includes(slug))return panelPreview(panel,host);
+ if(slug==='scroll-area')return scrollPreview(panel,host);
+ if(slug==='divider'||slug==='spacer')return spacingPreview(slug,panel,host);
+ const grid=slug==='grid'||slug==='grid-item';
+ panel.innerHTML='<h3>Preview controls</h3>'+sel('layoutDevice','Device',btModes)+(
+  slug==='box'?sel('layoutTone','Tone',['Plain','Surface'],1):
+  slug==='flex'?sel('layoutDirection','Direction',['Horizontal','Vertical'])+sel('layoutGap','Gap',['Section','Group','Form']):
+  sel('layoutSpan','Span',['Adaptive','Full']));
+ const draw=()=>{
+  const mode=layoutStats(bluiLayoutModes.find(m=>m.name===$('layoutDevice').value));
+  const surface=slug==='box'&&$('layoutTone').value==='Surface';
+  const full=grid&&($('layoutSpan').value==='Full'||mode.columns<12);
+  const vertical=slug==='flex'&&$('layoutDirection').value==='Vertical';
+  const gap=slug==='flex'?{Section:mode.section,Group:mode.gutter,Form:mode.form}[$('layoutGap').value]:mode.gutter;
+  const detail=grid?mode.columns+' columns · '+(full?mode.columns:6)+' per item · '+gap+' px gutter':
+    slug==='flex'?$('layoutDirection').value+' · '+gap+' px gap':surface?mode.padding+' px inset · '+mode.radius+' px radius':'Plain · no inset';
+  const content=slug==='box'?'<strong>Account settings</strong><span>Manage your profile and preferences.</span>':
+    ['Sign-up form','Calendar'].map(label=>'<span>'+label+'</span>').join('');
+  host.innerHTML='<div class="layout-sample" data-layout="'+slug+'" data-surface="'+surface+'" data-full="'+full+'" data-vertical="'+vertical+'" data-compact="'+(mode.columns<12)+'" style="--sample-gap:'+gap+'px;--sample-padding:'+mode.padding+'px;--sample-radius:'+mode.radius+'px"><div>'+content+'</div><small role="status">'+detail+'</small></div>';
+ };
+ panel.onchange=draw;
+ draw();
+}
 const v51OriginalSetup=dsSetup;
 dsSetup=function(entry){
  if(!v51Art[entry.slug])return v51OriginalSetup(entry);
  const panel=$('cp'),host=$('cs');panel.oninput=panel.onchange=null;
+ if(layoutPreviews.includes(entry.slug))return layoutPreview(entry.slug,panel,host);
  if(entry.slug==='calendar'){
   panel.innerHTML='<h3>Preview controls</h3><label class="ds-check"><input id="v51events" type="checkbox" checked> Show event markers</label><label class="ds-check"><input id="v51blocked" type="checkbox" checked> Disable weekends</label><label class="ds-check"><input id="v51time" type="checkbox"> Show time selector</label>';
-  let selected=new Date(),month=new Date(selected.getFullYear(),selected.getMonth(),1);
-  const draw=()=>{
-   const days=new Date(month.getFullYear(),month.getMonth()+1,0).getDate(),start=month.getDay();
-   host.innerHTML='<div class="v51-calendar"><div class="v51-cal-head"><strong aria-live="polite">'+month.toLocaleDateString('en-US',{month:'long',year:'numeric'})+'</strong><button type="button" id="v51prev" aria-label="Previous month">‹</button><button type="button" id="v51next" aria-label="Next month">›</button></div><div class="v51-cal-grid">'+['Su','Mo','Tu','We','Th','Fr','Sa'].map(d=>'<small>'+d+'</small>').join('')+'<span></span>'.repeat(start)+Array.from({length:days},(_,i)=>{let d=new Date(month.getFullYear(),month.getMonth(),i+1),on=d.toDateString()===selected.toDateString(),blocked=$('v51blocked').checked&&[0,6].includes(d.getDay());return '<button type="button" data-day="'+(i+1)+'" aria-label="'+d.toDateString()+'" aria-pressed="'+on+'" '+(blocked?'disabled':'')+' '+($('v51events').checked&&[5,12,20].includes(i+1)?'data-event="true"':'')+'>'+ (i+1)+'</button>'}).join('')+'</div><p role="status">Selected: '+selected.toLocaleDateString('en-US',{dateStyle:'medium'})+'</p>'+($('v51time').checked?'<label>Time <input type="time" value="09:00"></label>':'')+'</div>';
-   $('v51prev').onclick=()=>{month.setMonth(month.getMonth()-1);draw();$('v51prev').focus()};
-   $('v51next').onclick=()=>{month.setMonth(month.getMonth()+1);draw();$('v51next').focus()};
-   host.querySelectorAll('[data-day]').forEach(b=>{b.onkeydown=e=>{const delta={ArrowLeft:-1,ArrowRight:1,ArrowUp:-7,ArrowDown:7}[e.key];if(!delta)return;e.preventDefault();let next=Number(b.dataset.day)+delta;while(next>=1&&next<=days){const target=host.querySelector('[data-day="'+next+'"]');if(target&&!target.disabled){target.focus();break}next+=Math.sign(delta)}};b.onclick=()=>{selected=new Date(month.getFullYear(),month.getMonth(),Number(b.dataset.day));draw();host.querySelector('[data-day="'+selected.getDate()+'"]').focus()}});
-  }; panel.onchange=draw;draw();
+  const today=new Date();
+  let selected=today,month=new Date(today.getFullYear(),today.getMonth(),1),time='09:00';
+  const blocked=date=>$('v51blocked').checked&&[0,6].includes(date.getDay());
+  const moveMonth=(delta,focus)=>{
+    month.setMonth(month.getMonth()+delta);
+    draw();
+    $(focus).focus();
+  };
+  const draw=(focusDay)=>{
+    const year=month.getFullYear(),index=month.getMonth();
+    const last=new Date(month);last.setMonth(index+1,0);const days=last.getDate();
+    const heading=month.toLocaleDateString('en-US',{month:'long',year:'numeric'});
+    const date=day=>{const d=new Date(month);d.setDate(day);return d};
+    const inMonth=selected.getFullYear()===year&&selected.getMonth()===index;
+    const preferred=focusDay||(inMonth?selected.getDate():1);
+    const active=Array.from({length:days},(_,i)=>i+1).filter(day=>!blocked(date(day)))
+      .sort((a,b)=>Math.abs(a-preferred)-Math.abs(b-preferred))[0];
+    host.innerHTML='<div class="v51-calendar"><div class="v51-cal-head"><button type="button" id="v51period" aria-expanded="false">'+heading+'</button><button type="button" id="v51prev" aria-label="Previous month">‹</button><button type="button" id="v51next" aria-label="Next month">›</button></div><div class="v51-picker" hidden></div><div class="v51-cal-grid" role="group" aria-label="'+heading+'">'+['Su','Mo','Tu','We','Th','Fr','Sa'].map(d=>'<small>'+d+'</small>').join('')+'<span></span>'.repeat(month.getDay())+Array.from({length:days},(_,i)=>{
+      const day=i+1,d=date(day);
+      return '<button type="button" tabindex="'+(day===active?0:-1)+'" data-day="'+day+'" aria-label="'+d.toDateString()+'" aria-pressed="'+(d.toDateString()===selected.toDateString())+'" '+(blocked(d)?'disabled':'')+' '+(d.toDateString()===today.toDateString()?'aria-current="date"':'')+' '+($('v51events').checked&&[5,12,20].includes(day)?'data-event="true"':'')+'>'+day+'</button>';
+    }).join('')+'</div><div class="v51-cal-footer"><p role="status">Selected: '+selected.toLocaleDateString('en-US',{dateStyle:'medium'})+'</p><button type="button" id="v51today">Today</button></div>'+($('v51time').checked?'<label>Time <input type="time" value="'+time+'"></label>':'')+'</div>';
+    const input=host.querySelector('input[type=time]');
+    if(input)input.oninput=()=>{time=input.value};
+    $('v51prev').onclick=()=>moveMonth(-1,'v51prev');
+    $('v51next').onclick=()=>moveMonth(1,'v51next');
+    $('v51today').onclick=()=>{
+      month=new Date(today.getFullYear(),today.getMonth(),1);
+      if(!blocked(today))selected=today;
+      draw(today.getDate());
+      $('v51today').focus();
+    };
+    const picker=host.querySelector('.v51-picker'),grid=host.querySelector('.v51-cal-grid');
+    $('v51period').onclick=()=>{
+      const open=picker.hidden;
+      picker.hidden=!open;
+      grid.hidden=open;
+      $('v51period').setAttribute('aria-expanded',String(open));
+      if(!open)return;
+      picker.innerHTML=sel('v51month','Month',Array.from({length:12},(_,i)=>new Date(2000,i,1).toLocaleDateString('en-US',{month:'long'})),index)+'<label>Year<input type="number" id="v51year" min="1" max="9999" value="'+year+'"></label><button type="button" id="v51show">Show dates</button>';
+      $('v51show').onclick=()=>{
+        if(!$('v51year').reportValidity()||!$('v51year').value)return;
+        month.setFullYear(Number($('v51year').value),$('v51month').selectedIndex,1);
+        draw();
+        $('v51period').focus();
+      };
+    };
+    const focus=day=>grid.querySelector('[data-day="'+day+'"]')?.focus();
+    grid.querySelectorAll('[data-day]').forEach(button=>{
+      const day=Number(button.dataset.day);
+      button.onfocus=()=>{
+        grid.querySelector('[tabindex="0"]').tabIndex=-1;
+        button.tabIndex=0;
+      };
+      button.onkeydown=e=>{
+        const delta={ArrowLeft:-1,ArrowRight:1,ArrowUp:-7,ArrowDown:7}[e.key];
+        if(!delta)return;
+        e.preventDefault();
+        const next=date(day+delta);
+        while(blocked(next))next.setDate(next.getDate()+delta);
+        if(next.getMonth()!==index){
+          month=new Date(next);month.setDate(1);
+          draw(next.getDate());
+        }
+        focus(next.getDate());
+      };
+      button.onclick=()=>{selected=date(day);draw(day);focus(day)};
+    });
+  };
+  panel.onchange=()=>{if(blocked(selected)){selected=new Date(selected);while(blocked(selected))selected.setDate(selected.getDate()+1)}draw()};
+  panel.onchange();
  }else{
   panel.innerHTML='<h3>Preview controls</h3>'+(entry.slug==='container'?sel('v51width','Width',['Page','Reading'])+sel('v51device','Device',['Desktop','Laptop','Tablet','Mobile']):sel('v51dir','Direction',['Vertical','Horizontal'])+sel('v51gap','Gap',['Group','Form','Section'])+sel('v51align','Alignment',['Stretch','Start','Center','End'])+'<label class="ds-check"><input id="v51wrap" type="checkbox" checked> Wrap children</label>');
   const draw=()=>{
    if(entry.slug==='container'){
     const mode=$('v51device').value,reading=$('v51width').value==='Reading',vals={Desktop:[1440,64,720],Laptop:[1200,48,720],Tablet:[960,32,640],Mobile:[768,16,720]}[mode]||[1440,64,720];
-    host.innerHTML='<div class="v51-layout-demo" style="max-width:'+({Desktop:1440,Laptop:1024,Tablet:768,Mobile:390}[mode]||1440)+'px"><div class="v51-container-demo" style="max-width:'+(reading?vals[2]+2*vals[1]:vals[0])+'px;padding-inline:'+vals[1]+'px"><div><h3>Content area</h3><p>Responsive layout with protected inline spacing.</p><span></span><span></span></div></div><p>'+vals[1]+' px inline inset · '+(reading?vals[2]+' px reading content':vals[0]+' px page maximum')+'</p></div>';
+    host.innerHTML='<div class="v51-layout-demo" style="max-width:'+({Desktop:1440,Laptop:1280,Tablet:768,Mobile:360}[mode]||1440)+'px"><div class="v51-container-demo" style="max-width:'+(reading?vals[2]+2*vals[1]:vals[0])+'px;padding-inline:'+vals[1]+'px"><div><h3>Content area</h3><p>Responsive layout with protected inline spacing.</p><span></span><span></span></div></div><p>'+vals[1]+' px inline inset · '+(reading?vals[2]+' px reading content':vals[0]+' px page maximum')+'</p></div>';
    }else{
-    const direction=$('v51dir').value==='Horizontal'?'row':'column',gap={Group:16,Form:16,Section:32}[$('v51gap').value]||16,align={Stretch:'stretch',Start:'flex-start',Center:'center',End:'flex-end'}[$('v51align').value]||'stretch';
-    host.innerHTML='<div class="v51-stack-demo" style="flex-direction:'+direction+';gap:'+gap+'px;align-items:'+align+';flex-wrap:'+($('v51wrap').checked?'wrap':'nowrap')+'"><span>First item</span><span>Second item</span><span>Third item</span></div>';
+    const direction=$('v51dir').value==='Horizontal'?'row':'column',gap='var(--preview-'+$('v51gap').value.toLowerCase()+'-gap)',align={Stretch:'stretch',Start:'flex-start',Center:'center',End:'flex-end'}[$('v51align').value]||'stretch';
+    host.innerHTML='<div class="v51-stack-demo" style="flex-direction:'+direction+';gap:'+gap+';align-items:'+align+';flex-wrap:'+($('v51wrap').checked?'wrap':'nowrap')+'"><span>First item</span><span>Second item</span><span>Third item</span></div>';
    }
   };panel.onchange=draw;draw();
  }
@@ -1288,7 +1542,7 @@ const v51OrigOpen=d42OpenComponent;
 d42OpenComponent=function(entry){
  v51OrigOpen(entry);
  const item=window.BLUI_SOURCE.components[entry.slug]; if(!item)return;
- $('dsComponentSource').querySelector('.d42-hero-links').innerHTML='<button type="button" class="v51-link" data-source="'+entry.slug+'">React source '+d45Arrow+'</button>';
+ $('dsComponentSource').querySelector('.d42-hero-links').innerHTML='<a href="'+dsFigma(entry.slug)+'" target="_blank" rel="noopener noreferrer">Figma reference</a>';
  $('refName').textContent='React example';$('usage').textContent='A minimal example from the downloadable source bundle.';$('notes').textContent='Includes the actual React implementation, shared styles and a pinned dependency lockfile.';
  $('code').textContent=item.example;$('copyCode').onclick=()=>v51Copy(item.example,$('copyCode'));
  $('v51CodeActions').innerHTML='<button type="button" data-source="'+entry.slug+'">View source files</button><a class="v51-button v51-primary" download href="'+item.download+'">Download component ZIP</a>';
@@ -1314,13 +1568,533 @@ $('v51Close').onclick=()=>v51Dialog.close();v51Dialog.addEventListener('close',(
 $('v51Copy').onclick=()=>v51Copy($('v51SourceCode').textContent,$('v51Copy'));
 document.addEventListener('click',e=>{const b=e.target.closest('[data-source]');if(b){e.preventDefault();v51OpenSource(b.dataset.source,b)}});
 // v55: one alphabetical order for design, developer and agent catalogues.
+const uxTopics = [
+ {
+  "title": "Buttons",
+  "slugs": [
+   "button"
+  ],
+  "why": [
+   "A button makes an action discoverable and gives people a predictable way to start it.",
+   "A clear verb tells people what will happen before they press it.",
+   "Shared states keep feedback consistent across forms, dialogs and toolbars."
+  ],
+  "principles": [
+   "Fitts’s law links target size and distance to the effort of reaching an action.",
+   "The isolation effect helps a distinct action stand out among similar choices.",
+   "Visible feedback tells people whether a press registered."
+  ],
+  "examples": [
+   "Mobile small buttons are 44 px tall. Medium and large buttons are 48 px tall.",
+   "The icon-only small button has a 44 × 44 px target.",
+   "The primary action stands out against secondary actions.",
+   "Loading keeps the action visible while work is pending."
+  ],
+  "checks": [
+   "Compare the small icon button with the text button in Mobile · Button sizes.",
+   "Check the focus ring with Tab and activate with Enter or Space.",
+   "Check that a pending action blocks a second submission."
+  ],
+  "notes": [
+   "Use one primary action per task.",
+   "Give icon-only actions an accessible name."
+  ]
+ },
+ {
+  "title": "Text Fields",
+  "slugs": [
+   "input"
+  ],
+  "why": [
+   "A field gives people a place to enter information in their own words.",
+   "A persistent accessible name keeps the purpose clear even when the visible label moves.",
+   "Feedback below the field keeps the value readable while people correct mistakes."
+  ],
+  "principles": [
+   "Recognition over recall keeps the purpose of each value easy to identify.",
+   "Proximity links feedback to the field that needs attention.",
+   "Error recovery works best when the message offers a next step."
+  ],
+  "examples": [
+   "The email example says “Enter a valid email address.”",
+   "Password checks sit under the password field and show progress.",
+   "Phone keeps the calling code separate from the local number.",
+   "Text Area gives long answers room to wrap."
+  ],
+  "checks": [
+   "Compare the empty, focused and filled examples.",
+   "Check whether people can identify each value when reviewing a completed form.",
+   "Verify the visible label matches the accessible name."
+  ],
+  "notes": [
+   "Keep the label visible when reviewing filled fields.",
+   "A persistent small label helps reduce the need to remember field order."
+  ]
+ },
+ {
+  "title": "Select",
+  "slugs": [
+   "select"
+  ],
+  "why": [
+   "Select keeps a known set of choices compact and makes the current choice visible.",
+   "Stable options prevent spelling differences from creating duplicate values.",
+   "Search helps people find an option in a long list."
+  ],
+  "principles": [
+   "Hick’s law relates decision time to the number and complexity of choices.",
+   "Recognition over recall favors visible choices over memorized codes.",
+   "Feedback helps people understand the result of a search."
+  ],
+  "examples": [
+   "Workspace offers a short list of named options.",
+   "The country picker filters by name or calling code.",
+   "Countries sharing a code retain separate names.",
+   "The selected value remains visible after closing the list."
+  ],
+  "checks": [
+   "Search for +1 and compare the country names.",
+   "Try a search with no matches and check the empty message.",
+   "Dismiss the menu and verify focus returns to the trigger."
+  ],
+  "notes": [
+   "Keep search for lists that benefit from filtering.",
+   "For a few options, consider showing them together as radio buttons."
+  ]
+ },
+ {
+  "title": "Choice controls",
+  "slugs": [
+   "checkbox",
+   "checkbox-group",
+   "radio-group",
+   "switch"
+  ],
+  "why": [
+   "Choice controls make the number of allowed selections clear.",
+   "Checkboxes allow independent choices. Radio buttons communicate exclusivity.",
+   "A switch shows the current state of a setting that changes immediately."
+  ],
+  "principles": [
+   "Gestalt proximity helps people see which options belong together.",
+   "Jakob’s law favors familiar controls with predictable meanings.",
+   "Fitts’s law favors a generous target around each choice."
+  ],
+  "examples": [
+   "Checkboxes indicate independent choices. A group shares a label.",
+   "Radio buttons group mutually exclusive choices under Delivery method.",
+   "A switch shows the current state of Email alerts.",
+   "The mobile form uses 48 px rows for radio options and the switch."
+  ],
+  "checks": [
+   "Compare the selected radio with the checked box.",
+   "Use the label to toggle a choice and check keyboard focus.",
+   "Confirm disabled options remain distinguishable."
+  ],
+  "notes": [
+   "Use a switch when a change takes effect immediately.",
+   "Give the group a meaningful label and explain errors below it."
+  ]
+ },
+ {
+  "title": "Sign-up form",
+  "slugs": [
+   "signup"
+  ],
+  "why": [
+   "A sign-up flow shows how individual controls work together in a real task.",
+   "The order of fields helps people complete the form without losing their place.",
+   "Clear errors make it possible to correct a submission and try again."
+  ],
+  "principles": [
+   "Proximity groups related questions and their supporting information.",
+   "Recognition over recall keeps password requirements available during entry.",
+   "Error recovery preserves effort when a submission needs correction."
+  ],
+  "examples": [
+   "The mobile form places three checks below Create password.",
+   "The phone field says optional before a delivery method requires it.",
+   "Delivery options share one heading. Consent appears before the action.",
+   "Create account gives the form a clear endpoint."
+  ],
+  "checks": [
+   "Submit with an empty name and check the first focus destination.",
+   "Check that an incorrect password leaves the checklist visible.",
+   "Try a failed submission and verify the values remain available."
+  ],
+  "notes": [
+   "Keep field labels visible when reviewing the form.",
+   "Compare the ease of reviewing similar values with persistent labels."
+  ]
+ },
+ {
+  "title": "Accordion",
+  "slugs": [
+   "accordion",
+   "accordion-group"
+  ],
+  "why": [
+   "Accordion keeps related answers together and lets people reveal detail as needed.",
+   "A visible heading gives each section a clear entry point.",
+   "Expansion preserves the surrounding context and the reader’s place."
+  ],
+  "principles": [
+   "Progressive disclosure keeps secondary details available on demand.",
+   "Jakob’s law favors a familiar heading and expansion indicator.",
+   "Visibility of system status makes the open section easy to identify."
+  ],
+  "examples": [
+   "An accordion item pairs its heading with the content it opens.",
+   "The group keeps related questions in one sequence.",
+   "The expanded example exposes the answer below its heading.",
+   "The indicator changes with the open state."
+  ],
+  "checks": [
+   "Compare a collapsed item with the expanded one.",
+   "Check keyboard activation and whether focus remains on the trigger.",
+   "Check that readers can find essential information before expanding."
+  ],
+  "notes": [
+   "Keep headings specific enough to predict the answer.",
+   "Use a visible section for information everyone needs."
+  ]
+ },
+ {
+  "title": "Alert and Alert Dialog",
+  "slugs": [
+   "alert",
+   "alert-dialog"
+  ],
+  "why": [
+   "An alert communicates a change in status near the task it affects.",
+   "An alert dialog pauses the task when a decision needs explicit confirmation.",
+   "Clear wording helps people understand the consequence and the next action."
+  ],
+  "principles": [
+   "Visibility of system status makes results clear close to the task.",
+   "Error prevention gives people a chance to reconsider a destructive action.",
+   "The isolation effect draws attention to an action with consequences."
+  ],
+  "examples": [
+   "The inline Alert pairs an icon and message with a semantic tone.",
+   "The Alert Dialog asks “Delete this draft?” before removing it.",
+   "The description explains that attachments will also be lost.",
+   "The cancel action offers a way out before committing."
+  ],
+  "checks": [
+   "Compare the inline alert with the confirmation dialog.",
+   "Check that the message conveys meaning without color.",
+   "Check cancel, Escape and focus return in the interactive version."
+  ],
+  "notes": [
+   "Use confirmation for consequential decisions.",
+   "Keep routine feedback close to the action."
+  ]
+ },
+ {
+  "title": "Avatar",
+  "slugs": [
+   "avatar"
+  ],
+  "why": [
+   "An avatar helps people recognize a person or account quickly.",
+   "A consistent shape makes identity easy to scan in a dense list.",
+   "A fallback keeps the account recognizable when a photo is unavailable."
+  ],
+  "principles": [
+   "Recognition over recall helps people identify an account at a glance.",
+   "Gestalt similarity groups people through repeated shapes and sizes.",
+   "Redundant cues keep identity clear when imagery is missing."
+  ],
+  "examples": [
+   "The circular footprint stays consistent across photo and fallback variants.",
+   "Initials give a clue when a portrait is unavailable.",
+   "The generic icon represents an account without a known name.",
+   "The same identity cues appear in both themes."
+  ],
+  "checks": [
+   "Compare a photo with an initials fallback.",
+   "Check that the visible name or accessible label identifies the person.",
+   "Test two people with the same initials."
+  ],
+  "notes": [
+   "Keep a text name nearby when identity matters.",
+   "Use a separate status cue for availability."
+  ]
+ },
+ {
+  "title": "Cards",
+  "slugs": [],
+  "why": [
+   "A card groups related information into a single readable unit.",
+   "A consistent hierarchy helps people compare items across a collection.",
+   "A clear action gives the reader a direct next step."
+  ],
+  "principles": [
+   "Gestalt common region groups content inside a shared boundary.",
+   "Proximity links an action to the item it affects.",
+   "The isolation effect makes the main action easier to spot."
+  ],
+  "examples": [
+   "The card surface groups a heading, description and associated action.",
+   "Repeated layouts help people compare summaries.",
+   "Media and text share the same content boundary.",
+   "The action remains visually associated with its own card."
+  ],
+  "checks": [
+   "Compare the compact and media examples.",
+   "Check whether a long heading still leaves the action visible.",
+   "Check text contrast over imagery in both themes."
+  ],
+  "notes": [
+   "Design example · React implementation is deferred.",
+   "Validate keyboard order and action targets during implementation."
+  ]
+ },
+ {
+  "title": "Calendar",
+  "slugs": [
+   "calendar"
+  ],
+  "why": [
+   "Calendar gives dates a familiar spatial context.",
+   "People can compare weekdays, available dates and events before choosing.",
+   "Separate navigation and selection keep the current choice predictable."
+  ],
+  "principles": [
+   "Jakob’s law favors familiar month and weekday arrangements.",
+   "Fitts’s law relates target size to the effort of selecting a date.",
+   "Visibility of system status helps distinguish today from the chosen date."
+  ],
+  "examples": [
+   "Seven weekday columns give dates predictable positions.",
+   "Mobile day targets measure 44 × 44 px.",
+   "Today has a separate 72 × 44 px target below the date grid.",
+   "Month navigation sits beside the month heading."
+  ],
+  "checks": [
+   "Compare January and February with the month and year picker.",
+   "Try changing months without changing the selected date.",
+   "Check that unavailable dates are identifiable without color alone."
+  ],
+  "notes": [
+   "Keep Today separate from navigation arrows.",
+   "Check date selection and time entry independently."
+  ]
+ },
+ {
+  "title": "Carousel",
+  "slugs": [],
+  "why": [
+   "A carousel lets people inspect several views of one subject in a limited space.",
+   "Thumbnails help people find a specific view without stepping through every image.",
+   "A visible selection indicator makes the current position clear."
+  ],
+  "principles": [
+   "Recognition over recall lets people identify views through thumbnails.",
+   "Visibility of system status shows which view is active.",
+   "User control makes it possible to move in either direction."
+  ],
+  "examples": [
+   "The in-place gallery uses arrows and a position indicator.",
+   "A selected thumbnail has a distinct outline.",
+   "The enlarged view keeps the navigation controls nearby.",
+   "The thumbnail strip offers direct access to a specific view."
+  ],
+  "checks": [
+   "Compare the selected and unselected thumbnail states.",
+   "Check that the active image stays identifiable without color alone.",
+   "Check keyboard navigation and return focus after closing the larger view."
+  ],
+  "notes": [
+   "Design example · React implementation is deferred.",
+   "Test gestures and accessible names when implementing the gallery."
+  ]
+ },
+ {
+  "title": "Container and Stack",
+  "slugs": [
+   "container",
+   "stack"
+  ],
+  "why": [
+   "Container keeps content centered and readable across screen sizes.",
+   "Stack gives related items a consistent rhythm.",
+   "Together they let teams reuse page spacing without duplicating measurements."
+  ],
+  "principles": [
+   "Gestalt proximity makes related items easier to identify.",
+   "Consistency makes the same layout familiar across screens.",
+   "Readable line lengths help people follow long content."
+  ],
+  "examples": [
+   "Container centers a page and limits its width.",
+   "Reading width keeps prose in a narrower column.",
+   "Stack separates fields with a shared form gap.",
+   "Horizontal Stack lets actions wrap in reading order."
+  ],
+  "checks": [
+   "Compare the desktop and mobile form layouts.",
+   "Check that safe-area padding preserves access to the edges.",
+   "Verify keyboard order when a row wraps."
+  ],
+  "notes": [
+   "Use a larger gap between unrelated sections.",
+   "Keep the same reading sequence at every width."
+  ]
+ },
+ {
+  "title": "Box, Flex, Grid and Grid Item",
+  "slugs": [
+   "box",
+   "flex",
+   "grid",
+   "grid-item"
+  ],
+  "why": [
+   "Box groups content and can give it a surface with responsive padding.",
+   "Flex arranges children along one axis. Grid aligns items across columns.",
+   "Grid Item describes how much space each child occupies."
+  ],
+  "principles": [
+   "Gestalt common region makes content on one surface feel related.",
+   "Alignment helps readers compare items across a grid.",
+   "Proximity makes a row of related actions easier to scan."
+  ],
+  "examples": [
+   "Box can give related content a single padded surface.",
+   "Flex wraps the form and Calendar when space runs out.",
+   "Grid uses 12 columns on wide screens, 8 on tablet and 4 on mobile.",
+   "Adaptive Grid Items use half the wide layout or the full narrow row."
+  ],
+  "checks": [
+   "Compare Flex and Grid at the same device width.",
+   "Check reading order as content moves from columns to rows.",
+   "Check that focus outlines fit inside the available space."
+  ],
+  "notes": [
+   "Use full span for a heading across both columns.",
+   "Check the actual content width before choosing a split."
+  ]
+ },
+ {
+  "title": "Divider and Spacer",
+  "slugs": [
+   "divider",
+   "spacer"
+  ],
+  "why": [
+   "Divider gives related sections a visible boundary.",
+   "Spacer gives a particular break a predictable size.",
+   "Shared spacing tokens keep the distance consistent across device modes."
+  ],
+  "principles": [
+   "Gestalt proximity links closely spaced items.",
+   "A visible boundary helps readers distinguish adjacent groups.",
+   "Consistent spacing makes the hierarchy easier to recognize."
+  ],
+  "examples": [
+   "The vertical Divider separates Profile and Schedule.",
+   "Horizontal Spacers give the two shortcuts room around the line.",
+   "A horizontal Divider separates shortcuts from the form and Calendar.",
+   "The vertical Spacer uses a single Group gap below the line."
+  ],
+  "checks": [
+   "Compare the mobile and desktop examples.",
+   "Check that the parent gap does not duplicate the Spacer.",
+   "Verify that Tab skips the decorative line and empty space."
+  ],
+  "notes": [
+   "Use a meaningful heading when a line alone is ambiguous.",
+   "Reserve the semantic separator for a meaningful boundary."
+  ]
+ },
+ {
+  "title": "Scroll Area",
+  "slugs": [
+   "scroll-area"
+  ],
+  "why": [
+   "A scroll area gives long content a bounded space inside a larger layout.",
+   "People can reach the remaining content while nearby tools stay in place.",
+   "A named region gives keyboard and screen reader users a clear destination."
+  ],
+  "principles": [
+   "User control means people can reach content at either end of a region.",
+   "Visibility of system status helps people notice that more content is available.",
+   "Recognition over recall makes named destinations easier to find."
+  ],
+  "examples": [
+   "The shortcut strip scrolls horizontally from Profile to Schedule.",
+   "The form and Calendar share a vertical viewport.",
+   "The content inset leaves room for focus outlines.",
+   "The mobile example keeps the controls within the viewport width."
+  ],
+  "checks": [
+   "Compare the visible shortcuts on desktop and mobile.",
+   "Try Home, End and arrow keys while the region has focus.",
+   "Use Tab to reach the controls and leave the region."
+  ],
+  "notes": [
+   "Check that the last shortcut is discoverable on mobile.",
+   "Test actual scrolling in Present or the React playground."
+  ]
+ },
+ {
+  "title": "Panel Group, Resizable Panel and Resize Handle",
+  "slugs": [
+   "panel-group",
+   "resizable-panel",
+   "resize-handle"
+  ],
+  "why": [
+   "A panel group keeps two related tasks visible in one workspace.",
+   "Resizable panels let people give more room to the task they are using.",
+   "The handle makes the adjustment discoverable by touch, pointer and keyboard."
+  ],
+  "principles": [
+   "Fitts’s law favors a generous target for dragging.",
+   "User control lets people adapt the workspace to their task.",
+   "Continuity keeps the relationship between panels clear as they resize."
+  ],
+  "examples": [
+   "Panel Group places the form next to Calendar on wide screens.",
+   "Each Resizable Panel can scroll independently.",
+   "The Resize Handle measures 44 × 44 px, increasing to 48 × 48 px on mobile.",
+   "Opposing chevrons indicate the direction of movement."
+  ],
+  "checks": [
+   "Compare the equal and 60/40 desktop splits.",
+   "Check that the form retains its values after a resize.",
+   "Test arrow keys, limits and focus order in the live example."
+  ],
+  "notes": [
+   "Keep the form first when the panels stack.",
+   "Figma shows split positions. React handles live resizing."
+  ]
+ }
+];
+const uxBySlug = Object.fromEntries(uxTopics.flatMap(topic=>topic.slugs.map(slug=>[slug,topic])));
+function uxGuide(slug){
+ const topic=uxBySlug[slug];
+ const list=items=>'<ul>'+items.map(item=>'<li>'+item+'</li>').join('')+'</ul>';
+ return '<section class="ref-block ux-guide" id="uxRationale"><h2>Why this component exists</h2><p>'+topic.why.join(' ')+'</p><h3>UX laws and principles</h3>'+list(topic.principles)+'<h3>In the design</h3>'+list(topic.examples)+'<h3>What to check</h3>'+list(topic.checks)+'<h3>Review notes</h3>'+list(topic.notes)+'</section>';
+}
+function uxDirectory(){
+ const chevron=semanticsSource.querySelector('.semantic-chevron').outerHTML;
+ $('uxDirectory').innerHTML=uxTopics.map(topic=>{
+  const links=topic.slugs.map(slug=>'<a href="#component/'+slug+'">'+componentRegistry.find(entry=>entry.slug===slug).name+'</a>').join('');
+  return '<details><summary><span>'+topic.title+'</span>'+chevron+'</summary><p>'+topic.why.join(' ')+'</p><p>'+topic.principles.join(' ')+'</p><p>'+topic.examples.join(' ')+'</p><p>'+topic.checks.join(' ')+'</p><p>'+topic.notes.join(' ')+'</p><div class="d42-inline-links">'+links+'</div></details>';
+ }).join('');
+}
 componentRegistry.sort((a,b)=>a.name.localeCompare(b.name,'en',{sensitivity:'base'}));
 inventory.components = componentRegistry.length;
 inventory.contracts = Object.keys(window.BLUI_SOURCE.components).length;
 updateCounts(document);
+uxDirectory();
 const v55AgentQuery=$('v55AgentQuery');
-function v55RenderAgents(){const q=v55AgentQuery.value.trim().toLowerCase(), rows=componentRegistry.filter(x=>[x.name,x.slug,x.purpose].join(' ').toLowerCase().includes(q));$('v55AgentCount').textContent=rows.length+(rows.length===1?' component reference':' component references');$('v55AgentList').innerHTML=rows.map(x=>'<article><div><h3>'+x.name+'</h3><p>'+x.purpose+'</p><small>CRD publication pending</small></div><div class="v55-agent-actions"><a class="v51-button v53-outline" href="#component/'+x.slug+'">Usage guide</a></div></article>').join('');}v55AgentQuery.addEventListener('input',v55RenderAgents);v55RenderAgents();
-$('v51DevelopList').innerHTML=componentRegistry.map(x=>'<article><div><h3>'+x.name+'</h3><p>'+x.purpose+'</p></div><div class="v51-actions"><a class="v51-button v53-outline" href="#component/'+x.slug+'">Usage guide</a><button class="v53-secondary" type="button" data-source="'+x.slug+'">View source</button><a class="v51-button v51-primary" download href="'+window.BLUI_SOURCE.components[x.slug].download+'">Download ZIP</a></div></article>').join('');
+function v55RenderAgents(){const q=v55AgentQuery.value.trim().toLowerCase(), rows=componentRegistry.filter(x=>[x.name,x.slug,x.purpose,uxBySlug[x.slug].principles.join(' ')].join(' ').toLowerCase().includes(q));$('v55AgentCount').textContent=rows.length+(rows.length===1?' component reference':' component references');$('v55AgentList').innerHTML=rows.map(x=>'<article><div><h3>'+x.name+'</h3><p>'+x.purpose+'</p><small>'+uxBySlug[x.slug].principles[0]+'</small><small>CRD publication pending</small></div><div class="v55-agent-actions"><a class="v51-button v53-outline" href="#component/'+x.slug+'">Usage and UX guide</a></div></article>').join('');}v55AgentQuery.addEventListener('input',v55RenderAgents);v55RenderAgents();
+$('v51DevelopList').innerHTML=componentRegistry.map(x=>'<article><div><h3>'+x.name+'</h3><p>'+x.purpose+'</p><small>'+uxBySlug[x.slug].why[0]+'</small></div><div class="v51-actions"><a class="v51-button v53-outline" href="#component/'+x.slug+'">Usage and UX guide</a><button class="v53-secondary" type="button" data-source="'+x.slug+'">View source</button><a class="v51-button v51-primary" download href="'+window.BLUI_SOURCE.components[x.slug].download+'">Download ZIP</a></div></article>').join('');
 document.querySelectorAll('[data-copy-command]').forEach(b=>b.onclick=()=>v51Copy(b.previousElementSibling.textContent,b));
 
 for(const e of componentRegistry)e.category=d42Category[e.slug];
@@ -1328,13 +2102,13 @@ function componentDirectory(){d42ComponentDirectory()}
 function openComponent(entry){d42OpenComponent(entry)}
 componentDirectory();d42PatternDirectory();
 d42BindToc($('semantics'));d42BindToc($('screens'));
-manifest.componentIndex=componentRegistry.map(({slug,name,category,purpose,usage,anatomy,access,file,figma,variants,states,properties})=>({slug,name,category,purpose,usage,anatomy,access,variants,states,properties,status:file?'React source available; HTML preview':'Design listed; specs pending',reactSource:file?'downloads/blui-'+slug+'.zip':null,figmaReference:figma?dsFigma:null}));
+manifest.componentIndex=componentRegistry.map(({slug,name,category,purpose,usage,anatomy,access,file,figma,variants,states,properties})=>({slug,name,category,purpose,usage,anatomy,access,variants,states,properties,status:file?'React source available; HTML preview':'Design listed; specs pending',reactSource:file?'downloads/blui-'+slug+'.zip':null,figmaReference:dsFigma(slug)}));
 manifest.sourceBranch=dsBranch;manifest.textFieldUsage=v46FieldGuidance;
-manifest.componentIndex=manifest.componentIndex.map(x=>({...x,guidance:d42Doc[x.slug],status:'React source available; native HTML preview'}));
+manifest.componentIndex=manifest.componentIndex.map(x=>({...x,guidance:d42Doc[x.slug],ux:uxBySlug[x.slug],status:'React source available; native HTML preview'}));
 manifest.components=d42Patterns.map(p=>({slug:p.slug,name:p.name,uses:p.uses,anatomy:p.anatomy,behavior:p.behavior,best:p.best,avoid:p.avoid}));
 manifest.screens=[{name:'Team access',uses:['invite','access','bulk-edit'],componentSlugs:['input','select','button','checkbox','checkbox-group','alert','alert-dialog','avatar'],modes:btModes},{name:'Sign-up flow',uses:['signup'],componentSlugs:['signup'],reference:'#component/signup'}];
 downloads['manifest.json']=JSON.stringify(manifest,null,2);
-downloads['components.md']+='\n\n# Component directory\n\nSource: local component downloads\n\n'+manifest.componentIndex.map(x=>'## '+x.name+'\n\n'+x.purpose+'\n\nStatus: '+x.status+'\n\nUsage: '+x.usage+'\n\nAnatomy: '+x.anatomy+'\n\nAccessibility: '+x.access+(x.variants?'\n\nVariants: '+x.variants+'\n\nStates: '+x.states+'\n\nConfiguration: '+x.properties:'')+(x.reactSource?'\n\n[Source]('+x.reactSource+')':'')+(x.figmaReference?'\n\n[Figma reference]('+x.figmaReference+')':'')).join('\n\n');
+downloads['components.md']+='\n\n# Component directory\n\nSource: local component downloads\n\n'+manifest.componentIndex.map(x=>'## '+x.name+'\n\n'+x.purpose+'\n\nStatus: '+x.status+'\n\nUsage: '+x.usage+'\n\nAnatomy: '+x.anatomy+'\n\nAccessibility: '+x.access+'\n\nUX principles: '+x.ux.principles.join(' ')+'\n\nIn the design: '+x.ux.examples.join(' ')+(x.variants?'\n\nVariants: '+x.variants+'\n\nStates: '+x.states+'\n\nConfiguration: '+x.properties:'')+(x.reactSource?'\n\n[Source]('+x.reactSource+')':'')+(x.figmaReference?'\n\n[Figma reference]('+x.figmaReference+')':'')).join('\n\n');
 downloads['components.md']+='\n\n# Text Field usage and implementation\n'+v46FieldGuidance.map(group=>'\n## '+group.heading+'\n'+group.items.map(row=>'- **'+row.label+':** '+row.description).join('\n')).join('\n');
 downloads['llms.txt']+='\n\n[React downloads](#develop)\n\nThe component directory in manifest.json lists the available reference components. Pattern and screen entries describe compositions of those components.';
 renderBluiTokenExplorer();
@@ -1345,14 +2119,17 @@ const d42CollectionGroups=[
  ['Surfaces and shapes','Shapes','Radii, borders, opacity and elevation effects.',['07','08','09'],'shapes'],
  ['Motion','Activity','Timing, easing and semantic interactions.',['10','11'],'motion']
 ];
-$('d42Collections').innerHTML=d42CollectionGroups.map(([name,icon,description,collections,foundation])=>'<article class="d42-collection"><div class="d42-collection-art">'+ic(icon)+'</div><div><strong>'+name+'</strong><p>'+description+' · '+(collections.length?collections.reduce((n,id)=>n+inventory[id],0):inventory['01']+inventory['02'])+' variables'+'</p><div class="d42-collection-links">'+collections.map(id=>'<button type="button" data-d42-collection="'+id+'">'+bluiTokenCollections[id].name.replace(/^\d+ · /,'')+' ↗</button>').join('')+'<a href="#'+foundation+'">Foundation →</a></div></div></article>').join('');
+$('d42Collections').innerHTML=d42CollectionGroups.map(([name,icon,description,collections,foundation])=>'<article class="d42-collection"><div class="d42-collection-art">'+ic(icon)+'</div><div><strong>'+name+'</strong><p>'+description+' · '+(collections.length?collections.reduce((n,id)=>n+inventory[id],0):inventory['01']+inventory['02'])+' variables'+'</p><div class="d42-collection-links">'+collections.map(id=>'<button type="button" data-d42-collection="'+id+'">'+bluiTokenCollections[id].name.replace(/^\d+ · /,'')+'</button>').join('')+'<a href="#'+foundation+'">Foundation</a></div></div></article>').join('');
 $('d42Collections').querySelectorAll('[data-d42-collection]').forEach(b=>b.onclick=()=>{$('btCollection').value=b.dataset.d42Collection;$('btSearch').value='';$('btCollection').dispatchEvent(new Event('change'));$('btTokenCatalog').scrollIntoView({block:'start'})});
 foundation(0);controls(0)
-const searchIndex=[{n:'Develop · React starter and downloads',target:'develop',keywords:'npm install source code React components developer'},...f.map((n,i)=>({n,target:ids[i],keywords:['palette','fonts typography','grid','shadows','icons','duration','surfaces','radius dimensions'][i]})),...componentRegistry.map(x=>({n:x.name,target:'component/'+x.slug,keywords:x.purpose+' '+x.category})),{n:'Components',target:'primitives',keywords:'directory controls'},...d42Patterns.map(p=>({n:p.name,target:'patterns/'+p.slug,keywords:p.summary})),{n:'Interaction patterns',target:'components'},{n:'Screens',target:'screens'},{n:'For agents',target:'agents'},{n:'About',target:'about'},{n:'Roadmap',target:'roadmap'},{n:'Design tokens · Semantic architecture',target:'semantics'},{n:'Design principles',target:'principles'},{n:'Foundations',target:'foundations'},{n:'Design system',target:'design-system'},{n:'Resources',target:'resources'}];
+const searchIndex=[{n:'Develop · React starter and downloads',target:'develop',keywords:'npm install source code React components developer'},...f.map((n,i)=>({n,target:ids[i],keywords:['palette','fonts typography','grid','shadows','icons','duration','surfaces','radius dimensions'][i]})),...componentRegistry.map(x=>({n:x.name,target:'component/'+x.slug,keywords:x.purpose+' '+x.category+' '+uxBySlug[x.slug].principles.join(' ')})),{n:'Components',target:'primitives',keywords:'directory controls'},...d42Patterns.map(p=>({n:p.name,target:'patterns/'+p.slug,keywords:p.summary})),{n:'Interaction patterns',target:'components'},{n:'Screens',target:'screens'},{n:'For agents',target:'agents'},{n:'About',target:'about'},{n:'Roadmap',target:'roadmap'},{n:'Design tokens · Semantic architecture',target:'semantics'},{n:'Design principles',target:'principles',keywords:'UX laws Fitts Hick Jakob proximity recognition feedback error prevention'},{n:'Foundations',target:'foundations'},{n:'Design system',target:'design-system'},{n:'Resources',target:'resources'}];
 function search(){$('results').replaceChildren();for(const item of searchIndex){if(!(item.n+' '+(item.keywords||'')).toLowerCase().includes(v('query').toLowerCase()))continue;let a=document.createElement('a');a.href='#'+item.target;a.textContent=item.n;a.onclick=()=>{$('dialog').close();if(item.pattern!==undefined)pattern(item.pattern)};$('results').append(a)}if(!$('results').children.length)$('results').textContent='No results'}
 $('find').onclick=()=>{$('query').value='';search();$('dialog').showModal();$('query').focus()};$('query').oninput=search;$('closeSearch').onclick=()=>$('dialog').close();document.onkeydown=e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();$('find').click()}if(e.key==='Enter'&&document.activeElement===$('query'))$('results').firstElementChild?.click()}
 
-document.querySelectorAll('summary').forEach(el=>el.insertAdjacentHTML('beforeend',ic('ChevronDown')))
+// Only plain summaries need a generated indicator.
+document.querySelectorAll('summary').forEach(el=>{
+ if(!el.querySelector('svg'))el.insertAdjacentHTML('beforeend',ic('ChevronDown'));
+})
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
 function animateIcon(el){
  if(reduced.matches||!el)return

@@ -1,0 +1,7 @@
+# BLUI
+
+Discovery preview. No agentic installable release yet.
+
+- [Manifest](https://blui.itssky.co.in/registry/v0.4.0/manifest.json)
+- [Catalogue](https://blui.itssky.co.in/registry/v0.4.0/components.md)
+- [CRD schema](https://blui.itssky.co.in/registry/v0.4.0/schemas/component.crd.schema.json)
